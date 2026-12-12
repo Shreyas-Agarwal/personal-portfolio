@@ -18,7 +18,6 @@ export {
   Tradeoff,
 } from "./blocks";
 export { CodeBlock } from "./blocks/CodeBlock";
-export { Publication } from "./Publication";
 export { PublicationContent, publicationComponents } from "./PublicationContent/PublicationContent";
 export { PublicationFooter } from "./PublicationFooter/PublicationFooter";
 export { PublicationHeader } from "./PublicationHeader/PublicationHeader";

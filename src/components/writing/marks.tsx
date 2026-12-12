@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { WRITING_KINDS, type WritingKind } from "@/lib/writing";
+import { WRITING_KINDS, type WritingKind } from "@/lib/writing-kinds";
 
 /** Kind pill: mono uppercase label in the kind's colour on its tint. */
 export function Pill({

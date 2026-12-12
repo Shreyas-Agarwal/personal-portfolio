@@ -11,7 +11,6 @@
  */
 
 import { useEffect, useState } from "react";
-import { plexMono, serif } from "@/lib/fonts";
 import type { TocHeading } from "@/lib/publication/types";
 
 interface PublicationTOCProps {
@@ -56,63 +55,33 @@ export function PublicationTOC({ headings }: PublicationTOCProps) {
 
   if (headings.length === 0) return null;
 
-  return (
-    <nav aria-label="Table of contents" className="w-full">
-      {/* Label */}
-      <div className="mb-5 flex items-center gap-3">
-        <div className="h-px flex-1 bg-[#2C2E32]" />
-        <span
-          className={`${plexMono.className} text-[9px] uppercase tracking-[0.22em] text-[#E6E1D6]/25`}
-        >
-          Contents
-        </span>
-        <div className="h-px flex-1 bg-[#2C2E32]" />
-      </div>
+  let n = 0;
 
-      {/* Heading list */}
-      <ol className="space-y-0" aria-label="Document headings">
+  return (
+    <nav aria-label="Table of contents" className="mt-6 w-full">
+      <span className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink">
+        On this page
+      </span>
+      <ol className="mt-2 border-t-2 border-ink" aria-label="Document headings">
         {headings.map((heading) => {
           const isActive = heading.id === activeId;
-          const indent = heading.level === 3 ? "pl-3" : heading.level === 4 ? "pl-6" : "";
-
+          const top = heading.level <= 2;
+          if (top) n += 1;
+          const indent = heading.level === 3 ? "pl-5" : heading.level === 4 ? "pl-9" : "";
           return (
             <li key={heading.id}>
               <button
                 type="button"
                 onClick={() => handleClick(heading.id)}
-                className={[
-                  "group w-full text-left transition-colors duration-200",
-                  "py-1.5",
-                  indent,
-                  "focus-visible:outline-none",
-                ].join(" ")}
                 aria-current={isActive ? "location" : undefined}
+                className={`flex w-full gap-[0.7rem] border-b border-[#d8d3c6] py-2 text-left text-[0.95rem] leading-snug hover:text-pub ${indent} ${
+                  isActive ? "text-pub" : "text-ink"
+                }`}
               >
-                <span
-                  className={[
-                    serif.className,
-                    "block text-[13px] leading-snug transition-colors duration-200",
-                    heading.level === 1
-                      ? "font-normal"
-                      : heading.level === 2
-                        ? "font-normal"
-                        : "font-light",
-                    isActive
-                      ? "text-[#E6E1D6]/90"
-                      : "text-[#E6E1D6]/28 group-hover:text-[#E6E1D6]/60",
-                  ].join(" ")}
-                >
-                  {/* Active indicator line */}
-                  <span
-                    className={`${plexMono.className} mr-1.5 transition-opacity duration-200 text-[#DE4B31] text-[9px] ${
-                      isActive ? "opacity-100" : "opacity-0"
-                    }`}
-                    aria-hidden="true"
-                  >
-                    ›
-                  </span>
-                  {heading.text}
+                <span className="font-mono text-[0.72rem] leading-[1.6] text-pub">
+                  {top ? String(n).padStart(2, "0") : "·"}
                 </span>
+                <span>{heading.text}</span>
               </button>
             </li>
           );

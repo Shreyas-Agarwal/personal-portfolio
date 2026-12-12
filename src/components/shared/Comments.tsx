@@ -1,7 +1,6 @@
 "use client";
 
 import GiscusComments from "@giscus/react";
-import { plexMono } from "@/lib/fonts";
 
 interface CommentsProps {
   term: string;
@@ -20,11 +19,7 @@ export function Comments({ term, className }: CommentsProps) {
 
   return (
     <div className={className}>
-      <span
-        className={`${plexMono.className} block text-[9px] uppercase tracking-wider text-[#8A8F99] mb-4`}
-      >
-        Discussion
-      </span>
+      <h2 className="mb-3 font-serif text-[1.6rem] font-normal text-ink">Discussion</h2>
       <GiscusComments
         repo={GISCUS_REPO as `${string}/${string}`}
         repoId={GISCUS_REPO_ID}
@@ -35,7 +30,7 @@ export function Comments({ term, className }: CommentsProps) {
         reactionsEnabled="1"
         emitMetadata="0"
         inputPosition="top"
-        theme="transparent_dark"
+        theme="light"
         lang="en"
         loading="lazy"
       />

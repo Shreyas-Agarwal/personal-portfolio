@@ -54,11 +54,11 @@ export function FadingScrollContainer({
       {/* ── Top 24-30px Fade & Blur Mask ── */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 right-0 z-20 backdrop-blur-[2px] transition-opacity duration-300 ease-out"
+        className="pointer-events-none absolute top-0 left-0 right-0 z-20  transition-opacity duration-300 ease-out"
         style={{
           height: `${fadeHeight}px`,
           opacity: showTopFade ? 1 : 0,
-          background: "linear-gradient(to bottom, #1B1D1F 20%, rgba(27, 29, 31, 0) 100%)",
+          background: "linear-gradient(to bottom, #f4f1ea 20%, rgba(244, 241, 234, 0) 100%)",
         }}
       />
 
@@ -81,11 +81,11 @@ export function FadingScrollContainer({
       {/* ── Bottom 24-30px Fade & Blur Mask ── */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 right-0 z-20 backdrop-blur-[2px] transition-opacity duration-300 ease-out"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 z-20  transition-opacity duration-300 ease-out"
         style={{
           height: `${fadeHeight + 6}px`,
           opacity: showBottomFade ? 1 : 0,
-          background: "linear-gradient(to top, #1B1D1F 20%, rgba(27, 29, 31, 0) 100%)",
+          background: "linear-gradient(to top, #f4f1ea 20%, rgba(244, 241, 234, 0) 100%)",
         }}
       />
     </div>

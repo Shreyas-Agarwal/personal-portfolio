@@ -63,8 +63,8 @@ export function CopyButton({ text, theme = "paper" }: { text: string; theme?: "p
         copied
           ? "text-emerald-700 font-bold"
           : isPaper
-            ? "text-[#1B1D1F]/60 hover:text-[#1B1D1F]"
-            : "text-[#E6E1D6]/40 hover:text-[#E6E1D6]"
+            ? "text-[#161616]/60 hover:text-[#161616]"
+            : "text-[#3d3a34] hover:text-[#3d3a34]"
       }`}
     >
       <CopyIcon done={copied} />

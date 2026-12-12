@@ -35,7 +35,7 @@ export function DryReadDownloadActions({
       <button
         type="button"
         onClick={() => downloadTextFile(plainText, `${filenameBase}.txt`)}
-        className={`${plexMono.className} text-[10px] uppercase tracking-[0.18em] text-[#E6E1D6]/45 transition-colors hover:text-[#DE4B31]`}
+        className={`${plexMono.className} text-[10px] uppercase tracking-[0.18em] text-ink-2 transition-colors hover:text-[#1d4f9c]`}
       >
         Download .txt
       </button>
@@ -45,7 +45,7 @@ export function DryReadDownloadActions({
           const { downloadSelectableTextPdf } = await import("@/lib/publication/text-pdf");
           await downloadSelectableTextPdf(blocks, title, `${filenameBase}.pdf`);
         }}
-        className={`${plexMono.className} text-[10px] uppercase tracking-[0.18em] text-[#E6E1D6]/45 transition-colors hover:text-[#DE4B31]`}
+        className={`${plexMono.className} text-[10px] uppercase tracking-[0.18em] text-ink-2 transition-colors hover:text-[#1d4f9c]`}
       >
         Download PDF
       </button>

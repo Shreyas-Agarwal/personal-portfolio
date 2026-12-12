@@ -8,11 +8,11 @@
  *   IBM Plex Mono          → metadata, labels, code
  *   Inter                  → UI chrome only
  *
- *   #1B1D1F charcoal       → the desk surface
- *   #ECE5D4 cream          → paper inserts
- *   #E6E1D6                → primary text on charcoal
- *   #DE4B31                → red-orange accent (field notes, emphasis)
- *   #25282A                → elevated surface (tooltips, code)
+ *   #161616 charcoal       → the desk surface
+ *   #ebe6da cream          → paper inserts
+ *   ink on paper
+ *   #c8102e                → red-orange accent (field notes, emphasis)
+ *   #ebe6da                → elevated surface (tooltips, code)
  */
 
 import Link from "next/link";
@@ -28,7 +28,7 @@ export function PubH1({ children, id }: { children?: ReactNode; id?: string }) {
   return (
     <h1
       id={id}
-      className={`${serif.className} mt-14 mb-6 text-3xl font-normal italic leading-[1.15] tracking-tight text-[#E6E1D6]/95 md:text-4xl scroll-mt-24`}
+      className={`${serif.className} mt-12 mb-4 text-[2.4rem] font-normal leading-[1.1] tracking-[-0.01em] text-ink scroll-mt-24`}
     >
       {children}
     </h1>
@@ -39,7 +39,7 @@ export function PubH2({ children, id }: { children?: ReactNode; id?: string }) {
   return (
     <h2
       id={id}
-      className={`${serif.className} mt-14 mb-5 text-2xl font-normal italic leading-tight tracking-tight text-[#E6E1D6]/90 scroll-mt-24`}
+      className={`${serif.className} pub-h2 mt-12 mb-4 flex items-baseline gap-[0.9rem] border-t border-ink pt-5 text-[1.9rem] font-normal leading-[1.15] tracking-[-0.01em] text-ink scroll-mt-24`}
     >
       {children}
     </h2>
@@ -50,7 +50,7 @@ export function PubH3({ children, id }: { children?: ReactNode; id?: string }) {
   return (
     <h3
       id={id}
-      className={`${serif.className} mt-10 mb-4 text-xl font-normal leading-snug text-[#E6E1D6]/85 scroll-mt-24`}
+      className={`${serif.className} mt-9 mb-3 text-[1.4rem] font-normal leading-snug text-ink scroll-mt-24`}
     >
       {children}
     </h3>
@@ -61,7 +61,7 @@ export function PubH4({ children, id }: { children?: ReactNode; id?: string }) {
   return (
     <h4
       id={id}
-      className={`${plexMono.className} mt-8 mb-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#E6E1D6]/50 scroll-mt-24`}
+      className={`${plexMono.className} mt-8 mb-3 text-[0.72rem] font-medium uppercase tracking-[0.12em] text-ink-3 scroll-mt-24`}
     >
       {children}
     </h4>
@@ -74,7 +74,7 @@ export function PubH4({ children, id }: { children?: ReactNode; id?: string }) {
 
 export function PubParagraph({ children }: { children?: ReactNode }) {
   return (
-    <p className={`${serif.className} mb-6 text-[17px] leading-[1.9] text-[#E6E1D6]/75`}>
+    <p className={`${serif.className} mb-5 text-[1.2rem] leading-[1.7] text-[#25231f]`}>
       {children}
     </p>
   );
@@ -82,25 +82,22 @@ export function PubParagraph({ children }: { children?: ReactNode }) {
 
 export function PubBlockquote({ children }: { children?: ReactNode }) {
   return (
-    <blockquote className="my-8 border-l-2 border-[#DE4B31]/60 pl-6">
-      <div className={`${serif.className} text-lg italic leading-relaxed text-[#E6E1D6]/70`}>
-        {children}
-      </div>
+    <blockquote className="my-8 border-l-4 border-signal bg-paper-2 px-5 py-4">
+      <div className={`${serif.className} text-[1.3rem] leading-[1.45] text-ink`}>{children}</div>
     </blockquote>
   );
 }
 
 export function PubStrong({ children }: { children?: ReactNode }) {
-  return <strong className="font-semibold text-[#E6E1D6]/90">{children}</strong>;
+  return <strong className="font-semibold text-ink">{children}</strong>;
 }
 
 export function PubEm({ children }: { children?: ReactNode }) {
-  return <em className="italic text-[#E6E1D6]/80">{children}</em>;
+  return <em className="italic">{children}</em>;
 }
 
 export function PubA({ href, id, children }: { href?: string; id?: string; children?: ReactNode }) {
-  const cls =
-    "border-b border-[#E6E1D6]/25 text-[#E6E1D6]/80 transition-colors hover:border-[#DE4B31]/60 hover:text-[#E6E1D6]";
+  const cls = "border-b border-pub text-ink transition-colors hover:bg-pub-tint";
 
   // External links → new tab
   if (!href || href.startsWith("http") || href.startsWith("mailto:")) {
@@ -151,10 +148,10 @@ export function PubLi({ id, children }: { id?: string; children?: ReactNode }) {
   return (
     <li
       id={id}
-      className={`${serif.className} relative flex gap-3 text-[16px] leading-[1.85] text-[#E6E1D6]/70`}
+      className={`${serif.className} relative flex gap-3 text-[1.12rem] leading-[1.7] text-[#25231f]`}
     >
       <span
-        className={`${plexMono.className} mt-1 shrink-0 text-[10px] text-[#DE4B31]/70`}
+        className={`${plexMono.className} mt-1 shrink-0 text-[10px] text-pub`}
         aria-hidden="true"
       >
         —
@@ -171,11 +168,11 @@ export function PubLi({ id, children }: { id?: string; children?: ReactNode }) {
 export function PubHr() {
   return (
     <div className="my-14 flex items-center gap-4">
-      <div className="h-px flex-1 bg-[#E6E1D6]/10" />
-      <span className={`${plexMono.className} text-xs text-[#E6E1D6]/20`} aria-hidden="true">
+      <div className="h-px flex-1 bg-ink" />
+      <span className={`${plexMono.className} text-xs text-ink-3`} aria-hidden="true">
         §
       </span>
-      <div className="h-px flex-1 bg-[#E6E1D6]/10" />
+      <div className="h-px flex-1 bg-ink" />
     </div>
   );
 }
@@ -193,7 +190,7 @@ export function PubCode({ children, className, ...props }: ComponentPropsWithout
   if (isInline) {
     return (
       <code
-        className={`${plexMono.className} rounded border border-[#363A3E] bg-[#25282A] px-1.5 py-0.5 text-[13px] font-medium text-[#DE4B31]`}
+        className={`${plexMono.className} bg-paper-2 px-[0.35rem] py-[0.05rem] text-[0.84em] text-ink`}
         {...props}
       >
         {children}
@@ -260,21 +257,21 @@ export function PubPre({ children, ...props }: ComponentPropsWithoutRef<"pre">) 
   }
 
   return (
-    <div className="group/pre my-8 overflow-hidden border border-[#D9D0BC] bg-[#ECE5D4] shadow-sm">
+    <div className="group/pre my-8 overflow-hidden border border-[#161616] bg-[#ebe6da] ">
       {/* ── Header Bar ── */}
-      <div className="flex items-center justify-between border-b border-[#D9D0BC] bg-[#E5DCCB] px-4 py-2.5">
+      <div className="flex items-center justify-between border-b border-[#161616] bg-[#e0dacb] px-4 py-2.5">
         <div className="flex items-center gap-3">
           <span
-            className={`${plexMono.className} text-[9px] font-bold uppercase tracking-[0.18em] text-[#1B1D1F]/70`}
+            className={`${plexMono.className} text-[9px] font-bold uppercase tracking-[0.18em] text-[#161616]/70`}
           >
             {language}
           </span>
           {filename && (
             <>
-              <span className="text-[#1B1D1F]/25" aria-hidden="true">
+              <span className="text-[#161616]/25" aria-hidden="true">
                 /
               </span>
-              <span className={`${plexMono.className} text-[11px] font-semibold text-[#1B1D1F]/90`}>
+              <span className={`${plexMono.className} text-[11px] font-semibold text-[#161616]/90`}>
                 {filename}
               </span>
             </>
@@ -285,7 +282,7 @@ export function PubPre({ children, ...props }: ComponentPropsWithoutRef<"pre">) 
       </div>
 
       <pre
-        className={`${plexMono.className} overflow-x-auto bg-[#ECE5D4] p-5 text-[13px] leading-relaxed text-[#1B1D1F] whitespace-pre`}
+        className={`${plexMono.className} overflow-x-auto bg-[#ebe6da] p-5 text-[13px] leading-relaxed text-[#161616] whitespace-pre`}
         {...props}
       >
         {children}
@@ -307,7 +304,7 @@ export function PubTable({ children }: { children?: ReactNode }) {
 }
 
 export function PubThead({ children }: { children?: ReactNode }) {
-  return <thead className="border-b border-[#2C2E32]">{children}</thead>;
+  return <thead className="border-b-2 border-ink">{children}</thead>;
 }
 
 export function PubTbody({ children }: { children?: ReactNode }) {
@@ -315,13 +312,13 @@ export function PubTbody({ children }: { children?: ReactNode }) {
 }
 
 export function PubTr({ children }: { children?: ReactNode }) {
-  return <tr className="border-b border-[#2C2E32]/50 last:border-0">{children}</tr>;
+  return <tr className="border-b border-[#d8d3c6] last:border-0">{children}</tr>;
 }
 
 export function PubTh({ children }: { children?: ReactNode }) {
   return (
     <th
-      className={`${plexMono.className} px-4 py-3 text-left text-[10px] font-medium uppercase tracking-[0.18em] text-[#E6E1D6]/40`}
+      className={`${plexMono.className} px-4 py-3 text-left text-[10px] font-medium uppercase tracking-[0.14em] text-ink-3`}
     >
       {children}
     </th>
@@ -330,7 +327,7 @@ export function PubTh({ children }: { children?: ReactNode }) {
 
 export function PubTd({ children }: { children?: ReactNode }) {
   return (
-    <td className={`${serif.className} px-4 py-3 text-[15px] leading-relaxed text-[#E6E1D6]/70`}>
+    <td className={`${serif.className} px-4 py-3 text-[15px] leading-relaxed text-ink-2`}>
       {children}
     </td>
   );

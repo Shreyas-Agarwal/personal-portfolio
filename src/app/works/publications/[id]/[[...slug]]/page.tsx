@@ -167,6 +167,7 @@ export default async function ProjectPublicationPage({ params, searchParams }: P
   return (
     <PublicationShell
       readerMode={readerMode}
+      active={slug.length === 0 ? "publications" : "articles"}
       sidebar={
         readerMode ? null : (
           <PublicationSidebar
@@ -204,18 +205,20 @@ export default async function ProjectPublicationPage({ params, searchParams }: P
 
             <Comments
               term={`publications/${id}${slug.length ? `/${slug.join("/")}` : ""}`}
-              className="mt-16 border-t border-[#2C2E32] pt-10"
+              className="mt-14 border-t-2 border-ink pt-5"
             />
           </div>
         </>
       }
       rightRail={
-        <div className="sticky top-24 max-h-[calc(100vh-7rem)]">
-          <FadingScrollContainer className="max-h-[calc(100vh-7rem)] pb-6" fadeHeight={26}>
-            <PublicationMetadata manifest={manifest} />
-            <div className="mt-8 border-t border-[#2C2E32] pt-6">
-              <PublicationTOC headings={toc} />
-            </div>
+        <div className="lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)]">
+          <FadingScrollContainer className="pb-6 lg:max-h-[calc(100vh-8rem)]" fadeHeight={26}>
+            <PublicationMetadata
+              manifest={manifest}
+              currentPath={currentPath}
+              partTitle={slug.length === 0 ? undefined : current.title}
+            />
+            <PublicationTOC headings={toc} />
           </FadingScrollContainer>
         </div>
       }
