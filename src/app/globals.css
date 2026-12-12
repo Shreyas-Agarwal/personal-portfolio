@@ -49,6 +49,15 @@
   --color-dark-label: #aaa497;
   --color-dark-body: #c9c4b8;
 
+  /* Writing kinds: publications (blue), articles (teal), field notes (amber), each with a tint */
+  --color-pub: #1d4f9c;
+  --color-pub-tint: #dde7f5;
+  --color-art: #0b6b66;
+  --color-art-tint: #d5ebe7;
+  --color-note: #a85d0a;
+  --color-note-tint: #f5e3c4;
+  --color-tag-line: #bdb8ab;
+
   /* Two layout breakpoints: tablet from 640px, desktop from 1100px. */
   --breakpoint-lg: 68.75rem;
 }
