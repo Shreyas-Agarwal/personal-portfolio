@@ -27,12 +27,42 @@ function PhotoSlot({
   fill,
   aspect,
   className,
+  src,
+  credit,
+  position,
 }: {
   label: string;
   fill: string;
   aspect: string;
   className?: string;
+  /** Path under /public; without it the labelled stand-in shows */
+  src?: string;
+  /** Attribution line shown under the photo */
+  credit?: { text: string; href: string };
+  /** CSS object-position for the crop */
+  position?: string;
 }) {
+  if (src) {
+    return (
+      <figure className={`m-0 w-full ${className ?? ""}`}>
+        {/* biome-ignore lint/performance/noImgElement: static photograph */}
+        <img
+          src={src}
+          alt={label}
+          loading="lazy"
+          className="block w-full border border-ink object-cover"
+          style={{ aspectRatio: aspect, objectPosition: position }}
+        />
+        {credit && (
+          <figcaption className="mt-2 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-ink-3">
+            <a href={credit.href} target="_blank" rel="noopener noreferrer" className="underline">
+              {credit.text}
+            </a>
+          </figcaption>
+        )}
+      </figure>
+    );
+  }
   return (
     <div
       role="img"
@@ -57,7 +87,13 @@ interface ChapterProps {
   textFirst: boolean;
   figure: ReactNode;
   /** Photo under the text, or beside the figure when `photoBesideFigure` */
-  photo: { label: string; aspect: string };
+  photo: {
+    label: string;
+    aspect: string;
+    src?: string;
+    credit?: { text: string; href: string };
+    position?: string;
+  };
   photoBesideFigure?: boolean;
 }
 
@@ -108,6 +144,9 @@ function Chapter({
           label={photo.label}
           fill={theme.photo}
           aspect={photo.aspect}
+          src={photo.src}
+          credit={photo.credit}
+          position={photo.position}
           className="mt-[1.8rem]"
         />
       )}
@@ -116,7 +155,14 @@ function Chapter({
 
   const visual = photoBesideFigure ? (
     <div className="grid grid-cols-1 items-center gap-8 sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      <PhotoSlot label={photo.label} fill={theme.photo} aspect={photo.aspect} />
+      <PhotoSlot
+        label={photo.label}
+        fill={theme.photo}
+        aspect={photo.aspect}
+        src={photo.src}
+        credit={photo.credit}
+        position={photo.position}
+      />
       {figure}
     </div>
   ) : (
@@ -175,7 +221,12 @@ export function Chapters() {
         theme={t.movement}
         textFirst
         photoBesideFigure
-        photo={{ label: "Photo · you, mid-dance", aspect: "4 / 5" }}
+        photo={{
+          label: "Mid-dance, laughing",
+          aspect: "4 / 5",
+          src: "/images/about/dancing.jpg",
+          position: "32% 50%",
+        }}
         scene="A social floor, a partner I had never met, a song neither of us chose. Four minutes later we had made something that looked rehearsed. Nobody agreed on it. We negotiated it, through weight, timing and a little tension, one beat at a time."
         took="Coordination is not agreed up front. It is negotiated continuously, and a good system leaves room for that."
         shows={
@@ -195,7 +246,12 @@ export function Chapters() {
         name="Ecology"
         theme={t.ecology}
         textFirst={false}
-        photo={{ label: "Photo · ETH, lab or field", aspect: "3 / 2" }}
+        photo={{
+          label: "On a field visit, by a waterfall with the research team",
+          aspect: "3 / 2",
+          src: "/images/about/field.jpg",
+          position: "50% 58%",
+        }}
         scene="At ETH Zürich I would remove one insect from a simulated meadow and watch. Usually nothing happened. Sometimes a single removal took plants with it, because they had nobody else to rely on."
         took="A system’s strength lives in its connections, not its parts. Find the keystones before they find you."
         shows={
@@ -214,7 +270,15 @@ export function Chapters() {
         name="Cities"
         theme={t.cities}
         textFirst
-        photo={{ label: "Photo · a platform, a city you walked", aspect: "3 / 2" }}
+        photo={{
+          label: "A platform at Zürich Oerlikon station",
+          aspect: "3 / 2",
+          src: "/images/about/platform-oerlikon.jpg",
+          credit: {
+            text: "Zürich Oerlikon · Roland zh, CC BY-SA 3.0",
+            href: "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_-_Oerlikon_Bahnhof_IMG_4797.JPG",
+          },
+        }}
         scene="On a platform in Zürich, the train left on the second it was promised. It struck me that a timetable is a contract between millions of strangers who will never meet, and that it only works because someone decided, years ago, how all of them would behave."
         took="Infrastructure is frozen decisions about people. So decide carefully what you freeze."
         shows={
