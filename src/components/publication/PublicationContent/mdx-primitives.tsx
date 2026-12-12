@@ -96,7 +96,19 @@ export function PubEm({ children }: { children?: ReactNode }) {
   return <em className="italic">{children}</em>;
 }
 
-export function PubA({ href, id, children }: { href?: string; id?: string; children?: ReactNode }) {
+export function PubA({
+  href: rawHref,
+  id,
+  children,
+  resolveHref,
+}: {
+  href?: string;
+  id?: string;
+  children?: ReactNode;
+  /** Resolves relative links against the document being rendered (see the publication page) */
+  resolveHref?: (href: string) => string;
+}) {
+  const href = rawHref && resolveHref ? resolveHref(rawHref) : rawHref;
   const cls = "border-b border-pub text-ink transition-colors hover:bg-pub-tint";
 
   // External links → new tab

@@ -306,7 +306,12 @@ export function Chapters() {
         name="Fiction"
         theme={t.fiction}
         textFirst={false}
-        photo={{ label: "Photo · your bookshelf", aspect: "3 / 4" }}
+        photo={{
+          label: "My bookshelf at home, beside a lamp and a bamboo plant",
+          aspect: "3 / 4",
+          src: "/images/about/bookshelf.jpg",
+          position: "60% 50%",
+        }}
         scene="I have always read fantasy for the map at the front of the book. The plot was fine. I wanted to know how the economy worked, who collected the taxes, and why the border sat exactly where it did."
         took="Good worlds and good architecture run on the same thing: rules that hold everywhere, even where nobody is looking."
         shows="This site. Every page is a sheet, every colour has one job, and the register holds everything together."

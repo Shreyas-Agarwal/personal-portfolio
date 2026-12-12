@@ -50,9 +50,14 @@ import { PublicationSidebar } from "@/components/publication/PublicationSidebar/
 import { PublicationTOC } from "@/components/publication/PublicationTOC/PublicationTOC";
 import { Comments } from "@/components/shared/Comments";
 import { accessCookieName, isValidAccessToken } from "@/lib/publication/access";
-import { loadPublicationDocument, resolvePublicationSource } from "@/lib/publication/loader";
+import {
+  getAllPublications,
+  loadPublicationDocument,
+  resolvePublicationSource,
+} from "@/lib/publication/loader";
 import { blocksToPlainText, parsePublicationPlainText } from "@/lib/publication/plain-text";
 import { isReaderMode, withPublicationQuery } from "@/lib/publication/query";
+import type { PublicationSection } from "@/lib/publication/types";
 import { AUTHOR, absolute } from "@/lib/site";
 
 interface PageProps {
@@ -99,7 +104,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 }
 
-const MDX_COMPONENTS = {
+const baseComponents = {
   h1: PubH1,
   h2: PubH2,
   h3: PubH3,
@@ -114,7 +119,6 @@ const MDX_COMPONENTS = {
   hr: PubHr,
   strong: PubStrong,
   em: PubEm,
-  a: PubA,
   table: PubTable,
   thead: PubThead,
   tbody: PubTbody,
@@ -123,6 +127,43 @@ const MDX_COMPONENTS = {
   td: PubTd,
   ...publicationComponents,
 } as const;
+
+/**
+ * Relative links in the MDX are written two ways: relative to the publication's directory
+ * (`01-ssrf`, `./data/x`) and relative to the page URL (`the-silicon-ceiling`, a sibling
+ * publication). Browsers only do the second, so the first would 404. Pick whichever resolves
+ * to a real page, preferring the directory reading.
+ */
+function makeHrefResolver(
+  docPath: string,
+  isIndex: boolean,
+  basePath: string,
+  sections: PublicationSection[],
+) {
+  const flat = (xs: PublicationSection[]): string[] =>
+    xs.flatMap((x) => [...(x.href ? [x.href] : []), ...flat(x.children ?? [])]);
+  const valid = new Set([basePath, ...flat(sections).map((h) => `${basePath}/${h}`)]);
+  for (const pub of getAllPublications()) valid.add(`/works/publications/${pub.id}`);
+
+  const at = (href: string, base: string) => {
+    const u = new URL(href, new URL(base, "http://doc.local"));
+    return { path: u.pathname.replace(/\/$/, ""), full: `${u.pathname}${u.search}${u.hash}` };
+  };
+
+  return (href: string): string => {
+    if (/^(https?:|mailto:|tel:|\/|#)/.test(href)) return href;
+    const asDirectory = at(href, isIndex ? `${docPath}/` : `${docPath}/../`);
+    if (valid.has(asDirectory.path)) return asDirectory.full;
+    return at(href, docPath).full;
+  };
+}
+
+function mdxComponentsFor(resolveHref: (href: string) => string) {
+  return {
+    ...baseComponents,
+    a: (props: React.ComponentProps<typeof PubA>) => <PubA {...props} resolveHref={resolveHref} />,
+  };
+}
 
 export default async function ProjectPublicationPage({ params, searchParams }: PageProps) {
   const { id, slug = [] } = await params;
@@ -177,7 +218,9 @@ export default async function ProjectPublicationPage({ params, searchParams }: P
         rehypePlugins: [rehypeSlug, [rehypeAutolinkHeadings, { behavior: "wrap" }], rehypeKatex],
       },
     },
-    components: MDX_COMPONENTS,
+    components: mdxComponentsFor(
+      makeHrefResolver(currentPath, slug.length === 0, basePath, manifest.sections),
+    ),
   });
 
   const isIndexPage = slug.length === 0;
