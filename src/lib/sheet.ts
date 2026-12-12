@@ -78,13 +78,13 @@ export function getSheetMeta(pathname: string): SheetMeta {
           "R-12",
           "Article",
           "writing",
-          "Disagree with the argument? That is useful. Write to me.",
+          "Disagree with the argument? That is useful. Comment above, or write to me.",
         )
       : sheet(
           "R-11",
           "Publication",
           "writing",
-          "Disagree with the argument? That is useful. Write to me.",
+          "Disagree with the argument? That is useful. Comment above, or write to me.",
         );
   }
   if (path === "/writing/articles")
@@ -102,7 +102,12 @@ export function getSheetMeta(pathname: string): SheetMeta {
       "Have a note that should be a publication? Tell me which.",
     );
   if (path.startsWith("/writing/field-notes/"))
-    return sheet("R-21", "Field note", "writing", "Think this note is wrong? Tell me why.");
+    return sheet(
+      "R-21",
+      "Field note",
+      "writing",
+      "Think this note is wrong? Tell me why: comment above, or write to me.",
+    );
   if (path.startsWith("/writing"))
     return sheet("R-00", "Library", "writing", "Spotted a hole in an argument? Write to me.");
 

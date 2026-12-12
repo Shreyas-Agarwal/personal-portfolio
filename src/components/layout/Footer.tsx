@@ -52,6 +52,13 @@ export function Footer() {
             >
               LinkedIn
             </a>
+            <a
+              href="/feed.xml"
+              type="application/rss+xml"
+              className="inline-flex min-h-12 flex-1 items-center justify-center border border-ink font-semibold hover:text-alert sm:min-h-11 sm:flex-none sm:border-0 sm:font-medium"
+            >
+              RSS
+            </a>
           </div>
         </div>
 

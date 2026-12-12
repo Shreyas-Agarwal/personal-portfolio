@@ -13,8 +13,17 @@ const GISCUS_CATEGORY = process.env.NEXT_PUBLIC_GISCUS_CATEGORY;
 const GISCUS_CATEGORY_ID = process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID;
 
 export function Comments({ term, className }: CommentsProps) {
+  // Without the four NEXT_PUBLIC_GISCUS_* variables (see .env.example) the widget cannot load,
+  // so say how to reach me instead of leaving the discussion slot empty.
   if (!GISCUS_REPO || !GISCUS_REPO_ID || !GISCUS_CATEGORY || !GISCUS_CATEGORY_ID) {
-    return null;
+    return (
+      <div className={className}>
+        <h2 className="mb-3 font-serif text-[1.6rem] font-normal text-ink">Discussion</h2>
+        <p className="m-0 border border-dashed border-[#8a857a] p-[1.4rem] text-[0.98rem] text-ink-3">
+          Comments are not switched on here. Disagreements and corrections are welcome by email.
+        </p>
+      </div>
+    );
   }
 
   return (
