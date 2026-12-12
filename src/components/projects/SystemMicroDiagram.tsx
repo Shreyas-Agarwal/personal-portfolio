@@ -31,8 +31,8 @@ function Node({
         width={w}
         height={20}
         rx={2.5}
-        fill={accent ? "rgba(147,197,253,0.12)" : "rgba(255,255,255,0.04)"}
-        stroke={accent ? "rgba(147,197,253,0.4)" : "rgba(255,255,255,0.12)"}
+        fill={accent ? "rgba(29,79,156,0.28)" : "rgba(22,22,22,0.06)"}
+        stroke={accent ? "rgba(29,79,156,0.7)" : "rgba(22,22,22,0.28)"}
         strokeWidth={0.75}
       />
       <text
@@ -40,7 +40,7 @@ function Node({
         y={y + 4}
         textAnchor="middle"
         fontSize={5}
-        fill={accent ? "rgba(147,197,253,0.9)" : "rgba(255,255,255,0.5)"}
+        fill={accent ? "rgba(29,79,156,0.95)" : "rgba(22,22,22,0.85)"}
         fontFamily="monospace"
         letterSpacing={0.3}
       >
@@ -59,8 +59,8 @@ function Badge({ x, y, label }: { x: number; y: number; label: string }) {
         width={48}
         height={13}
         rx={6}
-        fill="rgba(251,191,36,0.10)"
-        stroke="rgba(251,191,36,0.35)"
+        fill="rgba(168,93,10,0.25)"
+        stroke="rgba(168,93,10,0.62)"
         strokeWidth={0.6}
       />
       <text
@@ -68,7 +68,7 @@ function Badge({ x, y, label }: { x: number; y: number; label: string }) {
         y={y + 4}
         textAnchor="middle"
         fontSize={4.5}
-        fill="rgba(251,191,36,0.85)"
+        fill="rgba(168,93,10,0.95)"
         fontFamily="monospace"
         letterSpacing={0.3}
       >
@@ -84,7 +84,7 @@ function Edge({
   x2,
   y2,
   dashed = false,
-  color = "rgba(255,255,255,0.1)",
+  color = "rgba(22,22,22,0.25)",
 }: {
   x1: number;
   y1: number;
@@ -111,7 +111,7 @@ function Arrow({
   y1,
   x2,
   y2,
-  color = "rgba(255,255,255,0.15)",
+  color = "rgba(22,22,22,0.32)",
 }: {
   x1: number;
   y1: number;
@@ -140,7 +140,7 @@ function Dot({
   x,
   y,
   pulse = false,
-  color = "rgba(147,197,253,0.6)",
+  color = "rgba(29,79,156,0.95)",
 }: {
   x: number;
   y: number;
@@ -152,7 +152,7 @@ function Dot({
       cx={x}
       cy={y}
       r={2.5}
-      fill={pulse ? color : "rgba(255,255,255,0.2)"}
+      fill={pulse ? color : "rgba(22,22,22,0.4)"}
       className={pulse ? "animate-pulse" : undefined}
     />
   );
@@ -164,7 +164,7 @@ function Label({ x, y, text }: { x: number; y: number; text: string }) {
       x={x}
       y={y}
       fontSize={4}
-      fill="rgba(255,255,255,0.18)"
+      fill="rgba(22,22,22,0.37)"
       fontFamily="monospace"
       letterSpacing={0.3}
     >
@@ -200,8 +200,8 @@ function Diagram4DSim() {
         width={68}
         height={22}
         rx={2}
-        fill="rgba(147,197,253,0.06)"
-        stroke="rgba(147,197,253,0.25)"
+        fill="rgba(29,79,156,0.09)"
+        stroke="rgba(29,79,156,0.47)"
         strokeWidth={0.75}
       />
       <text
@@ -209,7 +209,7 @@ function Diagram4DSim() {
         y={85}
         textAnchor="middle"
         fontSize={5}
-        fill="rgba(147,197,253,0.8)"
+        fill="rgba(29,79,156,0.95)"
         fontFamily="monospace"
       >
         Web Worker
@@ -219,7 +219,7 @@ function Diagram4DSim() {
         y={93}
         textAnchor="middle"
         fontSize={4}
-        fill="rgba(147,197,253,0.4)"
+        fill="rgba(29,79,156,0.7)"
         fontFamily="monospace"
       >
         date interpolation · off-thread
@@ -235,7 +235,7 @@ function Diagram4DSim() {
 
       {/* 60 FPS badge */}
       <Badge x={130} y={120} label="60 FPS" />
-      <Edge x1={80} y1={120} x2={106} y2={120} dashed color="rgba(251,191,36,0.2)" />
+      <Edge x1={80} y1={120} x2={106} y2={120} dashed color="rgba(168,93,10,0.4)" />
 
       {/* Zero dependency label */}
       <Label x={8} y={148} text="ZERO EXTERNAL MIDDLEWARE" />
@@ -255,8 +255,8 @@ function DiagramPowerBI() {
       <Node x={105} y={16} label="ACC Data Connector" w={58} />
 
       {/* Flow down to PowerQuery */}
-      <Arrow x1={35} y1={26} x2={55} y2={42} color="rgba(147,197,253,0.3)" />
-      <Arrow x1={105} y1={26} x2={85} y2={42} color="rgba(147,197,253,0.3)" />
+      <Arrow x1={35} y1={26} x2={55} y2={42} color="rgba(29,79,156,0.55)" />
+      <Arrow x1={105} y1={26} x2={85} y2={42} color="rgba(29,79,156,0.55)" />
 
       {/* PowerQuery / M */}
       <rect
@@ -265,8 +265,8 @@ function DiagramPowerBI() {
         width={102}
         height={24}
         rx={2}
-        fill="rgba(147,197,253,0.07)"
-        stroke="rgba(147,197,253,0.3)"
+        fill="rgba(29,79,156,0.11)"
+        stroke="rgba(29,79,156,0.55)"
         strokeWidth={0.75}
       />
       <text
@@ -274,7 +274,7 @@ function DiagramPowerBI() {
         y={51}
         textAnchor="middle"
         fontSize={5}
-        fill="rgba(147,197,253,0.8)"
+        fill="rgba(29,79,156,0.95)"
         fontFamily="monospace"
       >
         PowerQuery (M)
@@ -284,7 +284,7 @@ function DiagramPowerBI() {
         y={58}
         textAnchor="middle"
         fontSize={4}
-        fill="rgba(147,197,253,0.4)"
+        fill="rgba(29,79,156,0.7)"
         fontFamily="monospace"
       >
         schema harmonization & join
@@ -330,8 +330,8 @@ function DiagramFSM() {
         width={84}
         height={28}
         rx={2}
-        fill="rgba(147,197,253,0.06)"
-        stroke="rgba(147,197,253,0.3)"
+        fill="rgba(29,79,156,0.09)"
+        stroke="rgba(29,79,156,0.55)"
         strokeWidth={0.75}
       />
       <text
@@ -339,25 +339,25 @@ function DiagramFSM() {
         y={47}
         textAnchor="middle"
         fontSize={5}
-        fill="rgba(147,197,253,0.9)"
+        fill="rgba(29,79,156,0.95)"
         fontFamily="monospace"
       >
         RBAC FSM Engine
       </text>
       {/* State flow inside */}
-      <text x={16} y={58} fontSize={4} fill="rgba(255,255,255,0.3)" fontFamily="monospace">
+      <text x={16} y={58} fontSize={4} fill="rgba(22,22,22,0.55)" fontFamily="monospace">
         REVIEWER →
       </text>
-      <text x={50} y={58} fontSize={4} fill="rgba(255,255,255,0.3)" fontFamily="monospace">
+      <text x={50} y={58} fontSize={4} fill="rgba(22,22,22,0.55)" fontFamily="monospace">
         AUTHORITY →
       </text>
-      <text x={78} y={58} fontSize={4} fill="rgba(147,197,253,0.7)" fontFamily="monospace">
+      <text x={78} y={58} fontSize={4} fill="rgba(29,79,156,0.95)" fontFamily="monospace">
         STAMPED
       </text>
       <Dot x={50} y={48} pulse />
 
       {/* Rejection dashed */}
-      <Edge x1={92} y1={52} x2={130} y2={70} dashed color="rgba(248,113,113,0.3)" />
+      <Edge x1={92} y1={52} x2={130} y2={70} dashed color="rgba(200,16,46,0.55)" />
       <Node x={133} y={76} label="REJECTED" w={44} />
       <Label x={100} y={62} text="dashed=reject" />
 
@@ -406,8 +406,8 @@ function DiagramWhatsApp() {
         width={88}
         height={52}
         rx={2}
-        fill="rgba(147,197,253,0.05)"
-        stroke="rgba(147,197,253,0.2)"
+        fill="rgba(29,79,156,0.08)"
+        stroke="rgba(29,79,156,0.4)"
         strokeWidth={0.75}
       />
       <text
@@ -415,7 +415,7 @@ function DiagramWhatsApp() {
         y={71}
         textAnchor="middle"
         fontSize={4.5}
-        fill="rgba(147,197,253,0.5)"
+        fill="rgba(29,79,156,0.85)"
         fontFamily="monospace"
       >
         3-TIER AGENTIC PIPELINE
@@ -423,7 +423,7 @@ function DiagramWhatsApp() {
 
       {/* Tier 1 */}
       <Node x={50} y={80} label="Intent Parser" w={54} />
-      <Arrow x1={50} y1={90} x2={50} y2={99} color="rgba(255,255,255,0.12)" />
+      <Arrow x1={50} y1={90} x2={50} y2={99} color="rgba(22,22,22,0.28)" />
       {/* Tier 2 */}
       <Node x={50} y={107} label="Query Constructor" w={62} />
       <Dot x={50} y={107} />
@@ -435,8 +435,8 @@ function DiagramWhatsApp() {
         width={48}
         height={14}
         rx={2}
-        fill="rgba(248,113,113,0.08)"
-        stroke="rgba(248,113,113,0.3)"
+        fill="rgba(200,16,46,0.12)"
+        stroke="rgba(200,16,46,0.55)"
         strokeWidth={0.6}
         strokeDasharray="3 2"
       />
@@ -445,7 +445,7 @@ function DiagramWhatsApp() {
         y={105}
         textAnchor="middle"
         fontSize={4}
-        fill="rgba(248,113,113,0.8)"
+        fill="rgba(200,16,46,0.95)"
         fontFamily="monospace"
       >
         AIR-GAP
@@ -455,12 +455,12 @@ function DiagramWhatsApp() {
         y={111}
         textAnchor="middle"
         fontSize={3.8}
-        fill="rgba(248,113,113,0.5)"
+        fill="rgba(200,16,46,0.85)"
         fontFamily="monospace"
       >
         LLM ≠ API
       </text>
-      <Edge x1={94} y1={107} x2={100} y2={107} dashed color="rgba(248,113,113,0.3)" />
+      <Edge x1={94} y1={107} x2={100} y2={107} dashed color="rgba(200,16,46,0.55)" />
 
       {/* Secure server call */}
       <Arrow x1={50} y1={117} x2={50} y2={127} />
@@ -502,8 +502,8 @@ function DiagramBroker() {
         width={80}
         height={20}
         rx={2}
-        fill="rgba(251,191,36,0.07)"
-        stroke="rgba(251,191,36,0.3)"
+        fill="rgba(168,93,10,0.11)"
+        stroke="rgba(168,93,10,0.55)"
         strokeWidth={0.75}
       />
       <text
@@ -511,7 +511,7 @@ function DiagramBroker() {
         y={101}
         textAnchor="middle"
         fontSize={5}
-        fill="rgba(251,191,36,0.9)"
+        fill="rgba(168,93,10,0.95)"
         fontFamily="monospace"
       >
         Compliance Audit
@@ -521,12 +521,12 @@ function DiagramBroker() {
         y={108}
         textAnchor="middle"
         fontSize={4}
-        fill="rgba(251,191,36,0.45)"
+        fill="rgba(168,93,10,0.78)"
         fontFamily="monospace"
       >
         folder permission check
       </text>
-      <Dot x={50} y={101} pulse color="rgba(251,191,36,0.7)" />
+      <Dot x={50} y={101} pulse color="rgba(168,93,10,0.95)" />
 
       {/* Fan out: compliant → channels, non-compliant → admin alert */}
       <Arrow x1={50} y1={112} x2={28} y2={126} />
@@ -536,15 +536,15 @@ function DiagramBroker() {
       <Node x={72} y={133} label="Email Alert" w={48} />
 
       {/* DLQ branch */}
-      <Edge x1={90} y1={100} x2={130} y2={114} dashed color="rgba(248,113,113,0.25)" />
+      <Edge x1={90} y1={100} x2={130} y2={114} dashed color="rgba(200,16,46,0.47)" />
       <rect
         x={108}
         y={114}
         width={44}
         height={14}
         rx={2}
-        fill="rgba(255,255,255,0.02)"
-        stroke="rgba(255,255,255,0.08)"
+        fill="rgba(22,22,22,0.03)"
+        stroke="rgba(22,22,22,0.12)"
         strokeWidth={0.75}
         strokeDasharray="3 2"
       />
@@ -553,7 +553,7 @@ function DiagramBroker() {
         y={119}
         textAnchor="middle"
         fontSize={4.5}
-        fill="rgba(255,255,255,0.3)"
+        fill="rgba(22,22,22,0.55)"
         fontFamily="monospace"
       >
         Dead Letter
@@ -563,7 +563,7 @@ function DiagramBroker() {
         y={125}
         textAnchor="middle"
         fontSize={4}
-        fill="rgba(255,255,255,0.2)"
+        fill="rgba(22,22,22,0.4)"
         fontFamily="monospace"
       >
         auto-backoff
@@ -600,12 +600,7 @@ export function SystemMicroDiagram({ variant, className, ...props }: SystemMicro
       {/* Background grid */}
       <defs>
         <pattern id={`grid-${variant}`} width={16} height={16} patternUnits="userSpaceOnUse">
-          <path
-            d="M 16 0 L 0 0 0 16"
-            fill="none"
-            stroke="rgba(255,255,255,0.03)"
-            strokeWidth={0.5}
-          />
+          <path d="M 16 0 L 0 0 0 16" fill="none" stroke="rgba(22,22,22,0.04)" strokeWidth={0.5} />
         </pattern>
       </defs>
       <rect width={160} height={155} fill={`url(#grid-${variant})`} />

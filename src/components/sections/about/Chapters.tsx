@@ -271,13 +271,10 @@ export function Chapters() {
         theme={t.cities}
         textFirst
         photo={{
-          label: "A platform at Zürich Oerlikon station",
+          label: "A platform at Zürich Altstetten station, at night",
           aspect: "3 / 2",
-          src: "/images/about/platform-oerlikon.jpg",
-          credit: {
-            text: "Zürich Oerlikon · Roland zh, CC BY-SA 3.0",
-            href: "https://commons.wikimedia.org/wiki/File:Z%C3%BCrich_-_Oerlikon_Bahnhof_IMG_4797.JPG",
-          },
+          src: "/images/about/platform-altstetten.jpg",
+          position: "58% 50%",
         }}
         scene="On a platform in Zürich, the train left on the second it was promised. It struck me that a timetable is a contract between millions of strangers who will never meet, and that it only works because someone decided, years ago, how all of them would behave."
         took="Infrastructure is frozen decisions about people. So decide carefully what you freeze."
