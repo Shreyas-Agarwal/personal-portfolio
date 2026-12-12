@@ -50,8 +50,8 @@ function PhotoSlot({
           src={src}
           alt={label}
           loading="lazy"
-          className="block w-full border border-ink object-cover"
-          style={{ aspectRatio: aspect, objectPosition: position }}
+          className="block aspect-[3/2] w-full border border-ink object-cover sm:aspect-[var(--photo-aspect)]"
+          style={{ ["--photo-aspect" as string]: aspect, objectPosition: position }}
         />
         {credit && (
           <figcaption className="mt-2 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-ink-3">
@@ -86,7 +86,7 @@ interface ChapterProps {
   /** Whether the text column comes first (true) or the figure does */
   textFirst: boolean;
   figure: ReactNode;
-  /** Photo under the text, or beside the figure when `photoBesideFigure` */
+  /** Photo shown beside the figure; `aspect` applies from tablet up (phones use 3 / 2) */
   photo: {
     label: string;
     aspect: string;
@@ -94,7 +94,6 @@ interface ChapterProps {
     credit?: { text: string; href: string };
     position?: string;
   };
-  photoBesideFigure?: boolean;
 }
 
 function Chapter({
@@ -108,10 +107,10 @@ function Chapter({
   textFirst,
   figure,
   photo,
-  photoBesideFigure,
 }: ChapterProps) {
   const text = (
-    <div>
+    // On phone and tablet the words always come first, whichever side they take on desktop.
+    <div className="max-lg:order-first">
       <div className="flex items-end gap-[1.2rem]">
         <span
           className="font-serif text-[4rem] font-normal leading-[0.8] sm:text-[5rem] lg:text-[7rem]"
@@ -139,34 +138,41 @@ function Chapter({
         </span>
         <p className="m-0 mb-4 text-base sm:mb-0 sm:text-[1.05rem]">{shows}</p>
       </div>
-      {!photoBesideFigure && (
-        <PhotoSlot
-          label={photo.label}
-          fill={theme.photo}
-          aspect={photo.aspect}
-          src={photo.src}
-          credit={photo.credit}
-          position={photo.position}
-          className="mt-[1.8rem]"
-        />
-      )}
     </div>
   );
 
-  const visual = photoBesideFigure ? (
-    <div className="grid grid-cols-1 items-center gap-8 sm:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      <PhotoSlot
-        label={photo.label}
-        fill={theme.photo}
-        aspect={photo.aspect}
-        src={photo.src}
-        credit={photo.credit}
-        position={photo.position}
-      />
-      {figure}
+  // The photo always sits beside the figure, on the side facing the text, so every
+  // chapter reads as text | photo + figure (or its mirror) and no column outgrows the other.
+  const photoEl = (
+    <PhotoSlot
+      label={photo.label}
+      fill={theme.photo}
+      aspect={photo.aspect}
+      src={photo.src}
+      credit={photo.credit}
+      position={photo.position}
+    />
+  );
+  const visual = (
+    <div
+      className={`grid grid-cols-1 items-center gap-8 ${
+        textFirst
+          ? "sm:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]"
+          : "sm:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]"
+      }`}
+    >
+      {textFirst ? (
+        <>
+          {photoEl}
+          {figure}
+        </>
+      ) : (
+        <>
+          {figure}
+          {photoEl}
+        </>
+      )}
     </div>
-  ) : (
-    figure
   );
 
   return (
@@ -176,7 +182,13 @@ function Chapter({
       style={{ background: theme.ground }}
     >
       <Wrap>
-        <div className="grid grid-cols-1 gap-[2.4rem] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-[4.5rem]">
+        <div
+          className={`grid grid-cols-1 gap-[2.4rem] lg:items-center lg:gap-[4.5rem] ${
+            textFirst
+              ? "lg:grid-cols-[minmax(0,9fr)_minmax(0,15fr)]"
+              : "lg:grid-cols-[minmax(0,15fr)_minmax(0,9fr)]"
+          }`}
+        >
           {textFirst ? (
             <>
               {text}
@@ -220,10 +232,9 @@ export function Chapters() {
         name="Movement"
         theme={t.movement}
         textFirst
-        photoBesideFigure
         photo={{
           label: "Mid-dance, laughing",
-          aspect: "4 / 5",
+          aspect: "3 / 4",
           src: "/images/about/dancing.jpg",
           position: "32% 50%",
         }}
@@ -248,7 +259,7 @@ export function Chapters() {
         textFirst={false}
         photo={{
           label: "On a field visit, by a waterfall with the research team",
-          aspect: "3 / 2",
+          aspect: "3 / 4",
           src: "/images/about/field.jpg",
           position: "50% 58%",
         }}
@@ -272,9 +283,9 @@ export function Chapters() {
         textFirst
         photo={{
           label: "A platform at Zürich Altstetten station, at night",
-          aspect: "3 / 2",
+          aspect: "3 / 4",
           src: "/images/about/platform-altstetten.jpg",
-          position: "58% 50%",
+          position: "87% 50%",
         }}
         scene="On a platform in Zürich, the train left on the second it was promised. It struck me that a timetable is a contract between millions of strangers who will never meet, and that it only works because someone decided, years ago, how all of them would behave."
         took="Infrastructure is frozen decisions about people. So decide carefully what you freeze."
@@ -295,7 +306,7 @@ export function Chapters() {
         name="Fiction"
         theme={t.fiction}
         textFirst={false}
-        photo={{ label: "Photo · your bookshelf", aspect: "3 / 2" }}
+        photo={{ label: "Photo · your bookshelf", aspect: "3 / 4" }}
         scene="I have always read fantasy for the map at the front of the book. The plot was fine. I wanted to know how the economy worked, who collected the taxes, and why the border sat exactly where it did."
         took="Good worlds and good architecture run on the same thing: rules that hold everywhere, even where nobody is looking."
         shows="This site. Every page is a sheet, every colour has one job, and the register holds everything together."

@@ -11,6 +11,7 @@ import rehypeKatex from "rehype-katex";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
+import { JsonLd } from "@/components/JsonLd";
 import { FadingScrollContainer } from "@/components/publication/FadingScrollContainer";
 import {
   PubA,
@@ -52,6 +53,7 @@ import { accessCookieName, isValidAccessToken } from "@/lib/publication/access";
 import { loadPublicationDocument, resolvePublicationSource } from "@/lib/publication/loader";
 import { blocksToPlainText, parsePublicationPlainText } from "@/lib/publication/plain-text";
 import { isReaderMode, withPublicationQuery } from "@/lib/publication/query";
+import { AUTHOR, absolute } from "@/lib/site";
 
 interface PageProps {
   params: Promise<{ id: string; slug?: string[] }>;
@@ -73,9 +75,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       };
     }
 
+    const title = isIndex ? doc.manifest.title : `${doc.current.title} — ${doc.manifest.title}`;
+    const description = doc.manifest.abstract ?? doc.manifest.subtitle;
+    const path = `/works/publications/${id}${slug.length ? `/${slug.join("/")}` : ""}`;
     return {
-      title: isIndex ? doc.manifest.title : `${doc.current.title} — ${doc.manifest.title}`,
-      description: doc.manifest.abstract ?? doc.manifest.subtitle,
+      title,
+      description,
+      // ?view=text and ?sidebar=false are the same page: one canonical URL.
+      alternates: { canonical: path },
+      openGraph: {
+        type: "article",
+        title,
+        description,
+        url: path,
+        publishedTime: doc.manifest.date,
+        authors: [doc.manifest.author ?? AUTHOR],
+        tags: doc.manifest.domains,
+      },
     };
   } catch (err) {
     console.error("METADATA LOAD ERROR:", err);
@@ -164,6 +180,23 @@ export default async function ProjectPublicationPage({ params, searchParams }: P
     components: MDX_COMPONENTS,
   });
 
+  const isIndexPage = slug.length === 0;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": isIndexPage ? "Article" : "TechArticle",
+    headline: isIndexPage ? manifest.title : `${current.title} — ${manifest.title}`,
+    description: manifest.abstract ?? manifest.subtitle,
+    datePublished: manifest.date,
+    dateModified: manifest.date,
+    author: { "@type": "Person", name: manifest.author ?? AUTHOR },
+    keywords: manifest.domains,
+    url: absolute(currentPath),
+    mainEntityOfPage: absolute(currentPath),
+    isPartOf: isIndexPage
+      ? undefined
+      : { "@type": "CreativeWorkSeries", name: manifest.title, url: absolute(basePath) },
+  };
+
   return (
     <PublicationShell
       readerMode={readerMode}
@@ -179,6 +212,7 @@ export default async function ProjectPublicationPage({ params, searchParams }: P
       }
       document={
         <>
+          <JsonLd data={jsonLd} />
           <div id="publication-pdf-source">
             <PublicationHeader
               manifest={manifest}

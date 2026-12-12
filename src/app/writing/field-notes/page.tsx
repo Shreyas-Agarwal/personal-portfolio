@@ -9,6 +9,7 @@ import type { FieldNoteStage } from "@/lib/field-notes/types";
 import { getAllPublications } from "@/lib/publication/loader";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/writing/field-notes" },
   title: "Field Notes",
   description: "Short, unfinished observations from engineering, product, and systems work.",
   openGraph: {

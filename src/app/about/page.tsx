@@ -5,6 +5,7 @@ import { Now } from "@/components/sections/about/Now";
 import { Thread } from "@/components/sections/about/Thread";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About",
   description:
     "A data and systems engineer in Kolkata, and the four parts of life that taught me how to build: movement, ecology, cities and fiction.",

@@ -6,14 +6,21 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { HeaderProvider } from "@/components/layout/HeaderContext";
 import { inter, plexMono, serif } from "@/lib/fonts";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Shreyas Agarwal | Data & Systems Engineer",
     template: "%s | Shreyas Agarwal",
   },
-  description:
-    "Portfolio and research archive of Shreyas Agarwal, specializing in data systems, operational architecture, and backend engineering.",
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_GB",
+  },
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
 };
 
 export default function RootLayout({
@@ -27,6 +34,14 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${inter.variable} ${serif.variable} ${plexMono.variable} h-full antialiased`}
     >
+      <head>
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title={`${SITE_NAME}: writing`}
+          href="/feed.xml"
+        />
+      </head>
       <body className="flex min-h-full flex-col font-sans">
         <Analytics />
         <SpeedInsights />

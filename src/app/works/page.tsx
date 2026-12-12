@@ -7,6 +7,7 @@ import { OriginAndLabs } from "@/components/sections/work/OriginAndLabs";
 import { Register } from "@/components/sections/work/Register";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/works" },
   title: "Works",
   description:
     "Pipelines, engines and agents in production, one published customer story, and the research underneath.",

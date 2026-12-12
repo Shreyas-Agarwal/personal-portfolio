@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/data/projects";
 import { getAllFieldNotes } from "@/lib/field-notes/loader";
 import { getAllArticles, getAllPublications } from "@/lib/publication/loader";
 
@@ -30,14 +29,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  // Dynamic project/case studies (/works/[id])
-  const projectRoutes = projects.map((project) => ({
-    url: `${baseUrl}/works/${project.id}`,
-    lastModified: new Date(), // These are defined in code/data
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
-
   // Dynamic individual articles — each chapter within a series
   // (/works/publications/[id]/[...slug])
   const articleRoutes = getAllArticles().map((article) => ({
@@ -55,11 +46,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  return [
-    ...staticRoutes,
-    ...publicationRoutes,
-    ...articleRoutes,
-    ...fieldNoteRoutes,
-    ...projectRoutes,
-  ];
+  return [...staticRoutes, ...publicationRoutes, ...articleRoutes, ...fieldNoteRoutes];
 }

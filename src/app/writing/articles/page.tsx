@@ -7,6 +7,7 @@ import { WritingTabs } from "@/components/writing/WritingTabs";
 import { getAllArticles, getAllPublications } from "@/lib/publication/loader";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/writing/articles" },
   title: "Articles",
   description:
     "Every individual article and chapter from every publication series, listed and searchable on its own.",

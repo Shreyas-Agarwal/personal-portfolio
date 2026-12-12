@@ -12,6 +12,7 @@ import { WritingTabs } from "@/components/writing/WritingTabs";
 import { getAllArticles, getAllPublications } from "@/lib/publication/loader";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/works/publications" },
   title: "Publications",
   description:
     "Engineering case studies, technical specifications, and research notes on data systems, local-first computing, and architecture.",

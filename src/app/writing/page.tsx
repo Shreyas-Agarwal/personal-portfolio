@@ -10,6 +10,7 @@ import {
 import { WritingTabs } from "@/components/writing/WritingTabs";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/writing" },
   title: "Writing",
   description:
     "Publications, individual articles, and Field Notes — finished essays and ideas still in motion.",

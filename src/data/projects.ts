@@ -1,3 +1,6 @@
+// Content for the case-study pages. The /works/[id] routes were removed pending a proper rebuild;
+// this data and the media under public/{images,videos,presentations} are kept for that.
+
 export interface ImpactMetric {
   label: string;
   value: string;

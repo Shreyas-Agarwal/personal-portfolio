@@ -4,6 +4,7 @@ import { compileMDX } from "next-mdx-remote/rsc";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
+import { JsonLd } from "@/components/JsonLd";
 import { NOTE_MDX_COMPONENTS } from "@/components/sections/notes/mdx";
 import { NoteView } from "@/components/sections/notes/NoteView";
 import { Comments } from "@/components/shared/Comments";
@@ -12,6 +13,7 @@ import { WritingTabs } from "@/components/writing/WritingTabs";
 import { getAllFieldNotes, getFieldNote } from "@/lib/field-notes/loader";
 import { getNoteStage } from "@/lib/field-notes/stage";
 import { getAllPublications } from "@/lib/publication/loader";
+import { AUTHOR, absolute } from "@/lib/site";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -21,9 +23,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   try {
     const note = getFieldNote(slug);
+    const path = `/writing/field-notes/${slug}`;
     return {
       title: note.title,
       description: note.excerpt,
+      alternates: { canonical: path },
+      openGraph: {
+        type: "article",
+        title: note.title,
+        description: note.excerpt,
+        url: path,
+        publishedTime: note.date,
+        tags: note.tags,
+      },
     };
   } catch {
     return { title: "Not Found" };
@@ -63,6 +75,20 @@ export default async function FieldNotePage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          headline: note.title,
+          description: note.excerpt,
+          datePublished: note.date,
+          dateModified: note.date,
+          author: { "@type": "Person", name: AUTHOR },
+          keywords: note.tags,
+          url: absolute(`/writing/field-notes/${note.slug}`),
+          mainEntityOfPage: absolute(`/writing/field-notes/${note.slug}`),
+        }}
+      />
       <WritingTabs active="field-notes" />
       <Wrap className="pt-8 pb-16 sm:pt-10 lg:pb-20">
         <NoteView

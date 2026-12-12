@@ -8,6 +8,7 @@ import { WorkRegister } from "@/components/sections/home/WorkRegister";
 import { WritingTeaser } from "@/components/sections/home/WritingTeaser";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/" },
   title: "Home",
   description:
     "Product and Data Engineer building decision engines, automation pipelines, and platforms that keep operating under real-world constraints.",
