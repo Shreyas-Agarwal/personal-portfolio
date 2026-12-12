@@ -1,238 +1,147 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { plexMono, serif } from "@/lib/fonts";
+import { useEffect, useId, useState } from "react";
+import { getSheetMeta, NAV, REVISION } from "@/lib/sheet";
 import { cn } from "@/lib/utils";
-import { useHeaderTitle } from "./HeaderContext";
-
-const nav = [
-  { to: "/works", label: "Works" },
-  { to: "/writing", label: "Writing" },
-  { to: "/systems", label: "Systems" },
-  { to: "/about", label: "About" },
-];
-
-const ROUTE_TITLE_MAP: Record<string, string> = {
-  "/": "Collected Engineering Works",
-  "/works": "Works",
-  "/systems": "Systems Architecture",
-  "/works/publications": "Engineering Library",
-  "/about": "Author & Monograph",
-  "/works/publications/architecture-of-information-systems": "Architecture of Information Systems",
-  "/works/publications/desktop-connector": "Desktop Synchronization Architecture",
-  "/works/publications/bim-paradox": "The BIM Data Paradox",
-  "/works/publications/semantic-models": "Canonical Semantic Models",
-  "/works/publications/context-systems": "Context Systems & Memory Boundaries",
-  "/works/publications/mcp-context-rot": "Context Rot in LLM Agents",
-  "/works/publications/the-silicon-ceiling": "The Silicon Ceiling",
-  "/works/publications/ecology-and-ai": "Ecology and AI Systems",
-  "/works/publications/evolution-vs-software": "Software vs Biological Evolution",
-  "/works/publications/transformer-vs-qubit": "Transformer vs Qubit Architectures",
-  "/works/publications/network-dynamics": "Network Dynamics & Latency",
-  "/writing": "Writing",
-  "/writing/field-notes": "Field Notes",
-};
-
-function activeNavTo(pathname: string): string | undefined {
-  const matches = nav.filter((n) => pathname === n.to || pathname.startsWith(`${n.to}/`));
-  if (matches.length === 0) return undefined;
-  return matches.reduce((longest, n) => (n.to.length > longest.to.length ? n : longest)).to;
-}
 
 export function Header() {
   const pathname = usePathname();
-  const { activeTitle } = useHeaderTitle();
-  const currentNavTo = activeNavTo(pathname);
-  const [isMastheadVisible, setIsMastheadVisible] = useState(true);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const lastScrollY = useRef(0);
+  const meta = getSheetMeta(pathname);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuId = useId();
 
-  // Dynamic publication title resolution
-  const resolvedWorkTitle =
-    activeTitle ||
-    ROUTE_TITLE_MAP[pathname] ||
-    (pathname.startsWith("/works/publications")
-      ? "Technical Publication"
-      : pathname.startsWith("/works")
-        ? "Engineering Work"
-        : pathname.startsWith("/writing/field-notes")
-          ? "Field Note"
-          : pathname.startsWith("/writing")
-            ? "Writing"
-            : pathname.startsWith("/systems")
-              ? "Systems Architecture"
-              : "Engineering Systems");
-
-  // Editorial scroll choreography: hide masthead on scroll down, show on scroll up / top
+  // Close the phone menu on navigation, and lock page scroll while it is open.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: close on every route change
   useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-
-      if (currentScrollY <= 60) {
-        setIsMastheadVisible(true);
-      } else {
-        if (currentScrollY > lastScrollY.current + 10) {
-          // Scrolling down -> hide masthead
-          setIsMastheadVisible(false);
-        } else if (currentScrollY < lastScrollY.current - 10) {
-          // Scrolling up -> show masthead
-          setIsMastheadVisible(true);
-        }
-      }
-      lastScrollY.current = currentScrollY;
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Close mobile menu on route change
-  // biome-ignore lint/correctness/useExhaustiveDependencies: pathname is needed to close mobile menu on route changes
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
+    setMenuOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    const close = () => setMenuOpen(false);
+    window.addEventListener("hashchange", close);
+    return () => window.removeEventListener("hashchange", close);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#0B0D10] text-[#E6E1D6] print:hidden">
-      {/* ── LAYER 1: PRIMARY MASTHEAD ── */}
-      <AnimatePresence initial={false}>
-        {isMastheadVisible && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden border-b border-[#2C2E32]/70 bg-[#0B0D10]"
+    <>
+      <header className="sticky top-0 z-40 border-b border-ink bg-paper print:hidden">
+        <div className="flex min-h-[3.75rem] items-stretch sm:min-h-[4.2rem] lg:min-h-[4.4rem]">
+          <Link
+            href="/"
+            className="flex flex-1 flex-col justify-center gap-[0.05rem] px-5 py-2 sm:flex-none sm:gap-[0.1rem] sm:px-6 sm:py-[0.6rem] lg:px-12"
           >
-            <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-5 md:px-8">
-              {/* PUBLICATION IMPRINT BRANDING */}
-              <Link href="/" className="group flex flex-col gap-0.5">
-                <span
-                  className={cn(
-                    serif.className,
-                    "text-base md:text-lg font-normal tracking-[0.22em] uppercase text-[#E6E1D6] transition-colors group-hover:text-white",
-                  )}
-                >
-                  Shreyas Agarwal
-                </span>
-                <span
-                  className={cn(
-                    plexMono.className,
-                    "text-[10px] tracking-[0.25em] uppercase text-[#E6E1D6]/45",
-                  )}
-                >
-                  Engineering Systems
-                </span>
+            <span className="font-serif text-[1.25rem] font-medium leading-[1.1] sm:text-[1.3rem] lg:text-[1.45rem]">
+              Shreyas Agarwal
+            </span>
+            <span className="label text-[0.64rem] sm:text-[0.72rem]">
+              Data &amp; systems engineer
+            </span>
+          </Link>
+
+          <nav
+            aria-label="Primary"
+            className="hidden flex-1 items-center gap-6 border-l border-ink px-[1.4rem] sm:flex lg:gap-[2.4rem] lg:px-8"
+          >
+            {NAV.map((item) => (
+              <Link
+                key={item.key}
+                href={item.href}
+                aria-current={meta.nav === item.key ? "page" : undefined}
+                className={cn(
+                  "py-[0.35rem] font-medium hover:text-alert",
+                  meta.nav === item.key && "shadow-[inset_0_-2px_0_var(--color-ink)]",
+                )}
+              >
+                {item.label}
               </Link>
+            ))}
+          </nav>
 
-              {/* EDITORIAL NAVIGATION */}
-              <nav className="hidden md:flex items-center gap-10">
-                {nav.map((n) => {
-                  const isActive = n.to === currentNavTo;
-
-                  return (
-                    <Link
-                      key={n.to}
-                      href={n.to}
-                      className={cn(
-                        plexMono.className,
-                        "text-xs uppercase tracking-[0.2em] transition-colors relative py-1",
-                        isActive
-                          ? "text-[#E6E1D6] font-semibold"
-                          : "text-[#E6E1D6]/50 hover:text-[#E6E1D6]",
-                      )}
-                    >
-                      {n.label}
-                    </Link>
-                  );
-                })}
-              </nav>
-
-              {/* MOBILE MENU TOGGLE */}
-              <button
-                type="button"
-                className="md:hidden p-2 text-[#E6E1D6]/70 hover:text-[#E6E1D6] transition-colors"
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                aria-label="Toggle Menu"
-              >
-                {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-              </button>
-            </div>
-
-            {/* MOBILE NAVIGATION OVERLAY */}
-            <AnimatePresence>
-              {isMobileMenuOpen && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="border-t border-[#2C2E32]/70 bg-[#0B0D10] px-6 py-6 md:hidden"
-                >
-                  <nav className="flex flex-col gap-5">
-                    {nav.map((n) => {
-                      const isActive = n.to === currentNavTo;
-                      return (
-                        <Link
-                          key={n.to}
-                          href={n.to}
-                          onClick={() => setIsMobileMenuOpen(false)}
-                          className={cn(
-                            plexMono.className,
-                            "text-sm uppercase tracking-[0.2em] transition-colors",
-                            isActive ? "text-[#E6E1D6] font-semibold" : "text-[#E6E1D6]/50",
-                          )}
-                        >
-                          {n.label}
-                        </Link>
-                      );
-                    })}
-                  </nav>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* ── LAYER 2: RUNNING HEADER ── */}
-      <div className="border-b border-[#2C2E32] bg-[#0B0D10] px-4 py-2.5 text-[10px] md:px-8">
-        <div className="mx-auto flex max-w-7xl items-center justify-between font-mono uppercase tracking-[0.2em] text-[#E6E1D6]/60">
-          <div className="flex items-center gap-2">
-            <Link
-              href="/"
-              className={cn(
-                plexMono.className,
-                "text-[10px] tracking-[0.2em] font-medium text-[#E6E1D6]/70 hover:text-[#E6E1D6] transition-colors",
-              )}
-            >
-              SHREYAS AGARWAL
-            </Link>
+          <div className="flex flex-col justify-center border-l border-ink px-[0.9rem] sm:px-4 lg:px-[1.4rem]">
+            <span className="label text-[0.64rem] sm:text-[0.72rem]">Sheet</span>
+            <span className="whitespace-nowrap text-[0.85rem] font-medium sm:text-[0.95rem]">
+              <span className="sm:hidden">{meta.code}</span>
+              <span className="hidden sm:inline">{meta.sheet}</span>
+            </span>
           </div>
-          <div
-            className={cn(
-              plexMono.className,
-              "truncate text-right text-[10px] tracking-[0.15em] text-[#E6E1D6]/45 max-w-[60%] md:max-w-[70%]",
-            )}
+          <div className="hidden flex-col justify-center whitespace-nowrap border-l border-ink px-[1.4rem] lg:flex">
+            <span className="label">Revision</span>
+            <span className="text-[0.95rem] font-medium">{REVISION}</span>
+          </div>
+
+          <a
+            href="#contact"
+            className="hidden min-h-11 items-center gap-[0.6rem] whitespace-nowrap border-l border-ink bg-ink px-6 text-[0.95rem] font-semibold text-paper hover:text-signal sm:inline-flex lg:px-[2.4rem]"
           >
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={resolvedWorkTitle}
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                className="inline-block"
-              >
-                {resolvedWorkTitle}
-              </motion.span>
-            </AnimatePresence>
-          </div>
+            Get in touch →
+          </a>
+
+          <button
+            type="button"
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+            aria-controls={menuId}
+            onClick={() => setMenuOpen(true)}
+            className="flex w-[3.75rem] items-center justify-center border-l border-ink bg-ink text-paper sm:hidden"
+          >
+            <Menu size={22} aria-hidden="true" />
+          </button>
         </div>
+
+        {/* Ruler with a scroll-progress fill */}
+        <div
+          aria-hidden="true"
+          className="relative h-2 bg-[repeating-linear-gradient(90deg,var(--color-ink)_0_1px,transparent_1px_10%)] bg-[length:100%_50%] bg-top bg-no-repeat"
+        >
+          <div className="page-progress" />
+        </div>
+      </header>
+
+      {/* Phone menu */}
+      <div
+        id={menuId}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        hidden={!menuOpen}
+        className="fixed inset-0 z-50 flex-col gap-[0.2rem] bg-ink p-6 text-paper data-[open=true]:flex sm:hidden"
+        data-open={menuOpen}
+      >
+        <button
+          type="button"
+          onClick={() => setMenuOpen(false)}
+          className="mb-4 inline-flex min-h-11 items-center gap-2 self-end border border-paper px-4 font-mono text-[0.8rem] font-medium uppercase tracking-[0.08em]"
+        >
+          <X size={14} aria-hidden="true" />
+          Close
+        </button>
+        {[{ key: "home", href: "/", label: "Home" }, ...NAV].map((item) => (
+          <Link
+            key={item.key}
+            href={item.href}
+            onClick={() => setMenuOpen(false)}
+            className="border-b border-[#3a3a3a] py-[0.7rem] font-serif text-[2.2rem] text-paper"
+          >
+            {item.label}
+          </Link>
+        ))}
+        <a
+          href="#contact"
+          className="mt-6 inline-flex min-h-12 items-center justify-center bg-paper px-5 font-semibold text-ink"
+        >
+          Get in touch →
+        </a>
       </div>
-    </header>
+    </>
   );
 }
