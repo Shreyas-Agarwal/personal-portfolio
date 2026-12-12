@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
 import { getAllFieldNotes } from "@/lib/field-notes/loader";
@@ -12,57 +10,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
     "/about",
-    "/systems",
     "/works",
     "/works/publications",
     "/writing",
     "/writing/articles",
     "/writing/field-notes",
-    "/systems/workflow-architecture",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
     priority: route === "" ? 1.0 : 0.8,
   }));
-
-  // Dynamic docs (/systems/[slug])
-  const docsDir = path.join(process.cwd(), "content/docs");
-  const docRoutes = fs.existsSync(docsDir)
-    ? fs
-        .readdirSync(docsDir)
-        .filter((file) => file.endsWith(".md"))
-        .map((file) => {
-          const slug = file.replace(/\.md$/, "");
-          const filePath = path.join(docsDir, file);
-          const stats = fs.statSync(filePath);
-          return {
-            url: `${baseUrl}/systems/${slug}`,
-            lastModified: stats.mtime,
-            changeFrequency: "monthly" as const,
-            priority: 0.7,
-          };
-        })
-    : [];
-
-  // Dynamic ADRs (/systems/adr/[slug])
-  const adrDir = path.join(process.cwd(), "content/adr");
-  const adrRoutes = fs.existsSync(adrDir)
-    ? fs
-        .readdirSync(adrDir)
-        .filter((file) => file.endsWith(".md"))
-        .map((file) => {
-          const slug = file.replace(/\.md$/, "");
-          const filePath = path.join(adrDir, file);
-          const stats = fs.statSync(filePath);
-          return {
-            url: `${baseUrl}/systems/adr/${slug}`,
-            lastModified: stats.mtime,
-            changeFrequency: "monthly" as const,
-            priority: 0.6,
-          };
-        })
-    : [];
 
   // Dynamic publications (/works/publications/[id])
   const publicationRoutes = getAllPublications().map((pub) => ({
@@ -99,8 +57,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticRoutes,
-    ...docRoutes,
-    ...adrRoutes,
     ...publicationRoutes,
     ...articleRoutes,
     ...fieldNoteRoutes,

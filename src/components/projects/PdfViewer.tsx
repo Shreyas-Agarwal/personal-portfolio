@@ -25,7 +25,6 @@ export function PdfViewer({ url, title, projectId }: PdfViewerProps) {
   const viewerLabel = isAU ? "PRESENTATION_DOCUMENT_VIEWER" : "SYSTEM_ARCHITECTURE_SLIDES";
 
   return (
-    // biome-ignore lint/a11y/noStaticElementInteractions: Secure context menu interception
     <div
       onContextMenu={handleContextMenu}
       className="group relative flex flex-col overflow-hidden rounded-none border border-white/[0.08] bg-[#05070A] transition-all duration-300 hover:border-white/[0.15]"
