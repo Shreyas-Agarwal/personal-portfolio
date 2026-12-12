@@ -61,7 +61,10 @@ export function SectionRule({ className }: { className?: string }) {
   return (
     <div
       aria-hidden="true"
-      className={cn("mb-10 flex items-center gap-[0.7rem] sm:gap-[0.8rem] lg:mb-12", className)}
+      className={cn(
+        "mb-[2.2rem] flex items-center gap-[0.7rem] sm:mb-12 sm:gap-[0.8rem]",
+        className,
+      )}
     >
       <Node />
       <Stroke className="flex-1" />
@@ -81,4 +84,32 @@ export function Label({
   as?: "span" | "p" | "div" | "dt" | "figcaption";
 }) {
   return <Tag className={cn("label", className)}>{children}</Tag>;
+}
+
+/** Page-width container: edge padding 20px phone, 32px tablet, 48px desktop. */
+export function Wrap({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <div
+      className={cn("mx-auto px-5 sm:max-w-[60rem] sm:px-8 lg:max-w-[92rem] lg:px-12", className)}
+    >
+      {children}
+    </div>
+  );
+}
+
+/** A full-width band of the page with the standard vertical rhythm. */
+export function Band({
+  id,
+  children,
+  className,
+}: {
+  id?: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <section id={id} className={cn("py-14 sm:py-16 lg:py-[5.5rem]", className)}>
+      {children}
+    </section>
+  );
 }

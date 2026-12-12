@@ -2,9 +2,9 @@
 
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
-import { FigureOneFlow } from "@/components/sections/home-v2/FigureOneFlow";
 import { CONCEPTS_MAP } from "@/data/concepts";
 import { plexMono, serif } from "@/lib/fonts";
+import { FigureOneFlow } from "./FigureOneFlow";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 

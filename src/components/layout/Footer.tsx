@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { RegMark, SectionRule, Stroke } from "@/components/ui/sheet-marks";
+import { RegMark, SectionRule, Stroke, Wrap } from "@/components/ui/sheet-marks";
 import { getSheetMeta, REVISION } from "@/lib/sheet";
 
 const EMAIL = "shreyas.agarwal31@gmail.com";
@@ -14,8 +14,8 @@ export function Footer() {
   const meta = getSheetMeta(pathname);
 
   return (
-    <footer id="contact" className="pt-14 pb-8 lg:pt-[5.5rem] lg:pb-12 print:hidden">
-      <div className="mx-auto max-w-[92rem] px-5 sm:px-8 lg:px-12">
+    <footer id="contact" className="pt-14 pb-8 sm:pt-16 sm:pb-12 lg:pt-[5.5rem] print:hidden">
+      <Wrap>
         <SectionRule />
         <h2 className="max-w-[50rem] font-serif text-[2.3rem] font-normal leading-[1.1] tracking-[-0.015em] sm:text-[2.8rem] lg:text-[4rem] lg:leading-[1.08]">
           {meta.closing}
@@ -58,7 +58,7 @@ export function Footer() {
           </span>
           <span className="label">Built as a system, not a portfolio</span>
         </div>
-      </div>
+      </Wrap>
     </footer>
   );
 }

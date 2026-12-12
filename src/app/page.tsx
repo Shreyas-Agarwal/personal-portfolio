@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import { ClosingQuote } from "@/components/sections/home-v2/ClosingQuote";
-import { ConvergentSystemsBridge } from "@/components/sections/home-v2/ConvergentSystemsBridge";
-import { EditorialInterlude } from "@/components/sections/home-v2/EditorialInterlude";
-import { HeroV2 } from "@/components/sections/home-v2/HeroV2";
-import { InformationFlowFeature } from "@/components/sections/home-v2/InformationFlowFeature";
-import { ResearchProgramme } from "@/components/sections/home-v2/ResearchProgramme";
-import { TransitIntelligenceFeature } from "@/components/sections/home-v2/TransitIntelligenceFeature";
-import { DraftingGrid } from "@/components/ui/DraftingGrid";
-import { PaperInsert } from "@/components/ui/PaperInsert";
+import { Hero } from "@/components/sections/home/Hero";
+import { Networks } from "@/components/sections/home/Networks";
+import { Pipeline } from "@/components/sections/home/Pipeline";
+import { Stats } from "@/components/sections/home/Stats";
+import { Tiles } from "@/components/sections/home/Tiles";
+import { WorkRegister } from "@/components/sections/home/WorkRegister";
+import { WritingTeaser } from "@/components/sections/home/WritingTeaser";
 
 export const metadata: Metadata = {
   title: "Home",
@@ -22,28 +20,14 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="relative">
-      <DraftingGrid />
-      <HeroV2 />
-      <PaperInsert>
-        <EditorialInterlude
-          eyebrow="EDITORIAL"
-          headline="Data was never the destination."
-          body="It's the thing everything else has to move through — schedules, transactions, telemetry, conversation. Most of what I build exists to keep that movement honest: to notice the moment reality and the record of reality stop agreeing with each other."
-        />
-        <InformationFlowFeature />
-      </PaperInsert>
-      <TransitIntelligenceFeature />
-      <ResearchProgramme />
-
-      {/* Editorial bridge leading into the upcoming Biology/Ecology section */}
-      <PaperInsert>
-        <ConvergentSystemsBridge />
-      </PaperInsert>
-
-      <PaperInsert>
-        <ClosingQuote />
-      </PaperInsert>
-    </div>
+    <>
+      <Hero />
+      <Stats />
+      <WorkRegister />
+      <Pipeline />
+      <Tiles />
+      <Networks />
+      <WritingTeaser />
+    </>
   );
 }
