@@ -1,6 +1,7 @@
 "use client";
 
 import GiscusComments from "@giscus/react";
+import { useEffect, useState } from "react";
 
 interface CommentsProps {
   term: string;
@@ -13,6 +14,13 @@ const GISCUS_CATEGORY = process.env.NEXT_PUBLIC_GISCUS_CATEGORY;
 const GISCUS_CATEGORY_ID = process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID;
 
 export function Comments({ term, className }: CommentsProps) {
+  // Giscus loads the theme stylesheet by absolute URL, so build it from the page's own origin
+  // (works on localhost and on the deployed site alike). Until then the stock light theme shows.
+  const [theme, setTheme] = useState("light");
+  useEffect(() => {
+    setTheme(`${window.location.origin}/giscus-transparent.css`);
+  }, []);
+
   // Without the four NEXT_PUBLIC_GISCUS_* variables (see .env.example) the widget cannot load,
   // so say how to reach me instead of leaving the discussion slot empty.
   if (!GISCUS_REPO || !GISCUS_REPO_ID || !GISCUS_CATEGORY || !GISCUS_CATEGORY_ID) {
@@ -39,7 +47,7 @@ export function Comments({ term, className }: CommentsProps) {
         reactionsEnabled="1"
         emitMetadata="0"
         inputPosition="top"
-        theme="light"
+        theme={theme}
         lang="en"
         loading="lazy"
       />

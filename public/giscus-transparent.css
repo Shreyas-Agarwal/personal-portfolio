@@ -1,0 +1,24 @@
+/* Giscus theme for the site: the stock light theme with the backgrounds removed, so the
+   comment box sits straight on the page paper. Loaded by src/components/shared/Comments.tsx. */
+@import url("https://giscus.app/themes/light.css");
+
+main {
+  --color-canvas-default: transparent;
+  --color-canvas-overlay: transparent;
+  --color-canvas-inset: transparent;
+  --color-canvas-subtle: transparent;
+  --color-btn-bg: transparent;
+  --color-input-bg: transparent;
+  --color-fg-default: #161616;
+  --color-fg-muted: #5f5b53;
+  --color-border-default: #bdb8ab;
+  --color-border-muted: #d8d3c6;
+  --color-accent-fg: #1d4f9c;
+  --color-accent-emphasis: #1d4f9c;
+  background: transparent;
+}
+
+body,
+html {
+  background: transparent;
+}
