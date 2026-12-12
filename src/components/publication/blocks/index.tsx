@@ -70,7 +70,9 @@ export function Process({ children }: { children: ReactNode }) {
 
 export function Step({ title, children, n }: { title?: string; children: ReactNode; n?: number }) {
   return (
-    <div className={`my-4 border border-[#D9D0BC] bg-[#ECE5D4] p-5 shadow-sm text-[#1B1D1F] [&_p]:!text-[#1B1D1F] [&_span]:!text-[#1B1D1F] [&_strong]:!text-[#1B1D1F] [&_code]:!bg-[#E5DCCB] [&_code]:!text-[#DE4B31] [&_code]:border [&_code]:border-[#D9D0BC] [&_code]:rounded [&_code]:px-1.5 [&_code]:py-0.5 ${PAPER_CHILD_OVERRIDES}`}>
+    <div
+      className={`my-4 border border-[#D9D0BC] bg-[#ECE5D4] p-5 shadow-sm text-[#1B1D1F] [&_p]:!text-[#1B1D1F] [&_span]:!text-[#1B1D1F] [&_strong]:!text-[#1B1D1F] [&_code]:!bg-[#E5DCCB] [&_code]:!text-[#DE4B31] [&_code]:border [&_code]:border-[#D9D0BC] [&_code]:rounded [&_code]:px-1.5 [&_code]:py-0.5 ${PAPER_CHILD_OVERRIDES}`}
+    >
       {title && (
         <div className="mb-2 flex items-center gap-2">
           <span
@@ -126,7 +128,9 @@ export function Decision({
   const statusLabel = status ? ` · ${status.toUpperCase()}` : "";
 
   return (
-    <div className={`my-10 border border-[#D9D0BC] bg-[#ECE5D4] p-6 shadow-sm border-l-4 border-violet-800 text-[#1B1D1F] [&_p]:!text-[#1B1D1F] [&_span]:!text-[#1B1D1F] [&_strong]:!text-[#1B1D1F] [&_em]:!text-[#1B1D1F] [&_code]:!bg-[#E5DCCB] [&_code]:!text-[#DE4B31] [&_code]:border [&_code]:border-[#D9D0BC] [&_code]:rounded [&_code]:px-1.5 [&_code]:py-0.5 ${PAPER_CHILD_OVERRIDES}`}>
+    <div
+      className={`my-10 border border-[#D9D0BC] bg-[#ECE5D4] p-6 shadow-sm border-l-4 border-violet-800 text-[#1B1D1F] [&_p]:!text-[#1B1D1F] [&_span]:!text-[#1B1D1F] [&_strong]:!text-[#1B1D1F] [&_em]:!text-[#1B1D1F] [&_code]:!bg-[#E5DCCB] [&_code]:!text-[#DE4B31] [&_code]:border [&_code]:border-[#D9D0BC] [&_code]:rounded [&_code]:px-1.5 [&_code]:py-0.5 ${PAPER_CHILD_OVERRIDES}`}
+    >
       <div className="mb-4 flex items-center justify-between">
         <span
           className={`${plexMono.className} text-[9px] font-bold uppercase tracking-[0.22em] !text-[#1B1D1F]`}
@@ -188,7 +192,9 @@ export function Tradeoff({
   cost?: string;
 }) {
   return (
-    <div className={`my-10 border border-[#D9D0BC] bg-[#ECE5D4] p-6 shadow-sm border-l-4 border-[#1B1D1F] text-[#1B1D1F] [&_p]:!text-[#1B1D1F] [&_span]:!text-[#1B1D1F] [&_strong]:!text-[#1B1D1F] [&_em]:!text-[#1B1D1F] [&_code]:!bg-[#E5DCCB] [&_code]:!text-[#DE4B31] [&_code]:border [&_code]:border-[#D9D0BC] [&_code]:rounded [&_code]:px-1.5 [&_code]:py-0.5 ${PAPER_CHILD_OVERRIDES}`}>
+    <div
+      className={`my-10 border border-[#D9D0BC] bg-[#ECE5D4] p-6 shadow-sm border-l-4 border-[#1B1D1F] text-[#1B1D1F] [&_p]:!text-[#1B1D1F] [&_span]:!text-[#1B1D1F] [&_strong]:!text-[#1B1D1F] [&_em]:!text-[#1B1D1F] [&_code]:!bg-[#E5DCCB] [&_code]:!text-[#DE4B31] [&_code]:border [&_code]:border-[#D9D0BC] [&_code]:rounded [&_code]:px-1.5 [&_code]:py-0.5 ${PAPER_CHILD_OVERRIDES}`}
+    >
       <span
         className={`${plexMono.className} mb-4 block text-[9px] font-bold uppercase tracking-[0.22em] !text-[#1B1D1F]`}
       >
@@ -297,7 +303,9 @@ export function Figure({
   children: ReactNode;
 }) {
   return (
-    <figure className={`my-12 border border-[#D9D0BC] bg-[#ECE5D4] p-6 shadow-sm text-[#1B1D1F] [&_p]:!text-[#1B1D1F] [&_span]:!text-[#1B1D1F] [&_code]:!bg-[#E5DCCB] [&_code]:!text-[#DE4B31] [&_code]:border [&_code]:border-[#D9D0BC] [&_code]:rounded [&_code]:px-1.5 [&_code]:py-0.5 ${PAPER_CHILD_OVERRIDES}`}>
+    <figure
+      className={`my-12 border border-[#D9D0BC] bg-[#ECE5D4] p-6 shadow-sm text-[#1B1D1F] [&_p]:!text-[#1B1D1F] [&_span]:!text-[#1B1D1F] [&_code]:!bg-[#E5DCCB] [&_code]:!text-[#DE4B31] [&_code]:border [&_code]:border-[#D9D0BC] [&_code]:rounded [&_code]:px-1.5 [&_code]:py-0.5 ${PAPER_CHILD_OVERRIDES}`}
+    >
       <div className="mb-4 border-b border-[#D9D0BC] pb-3">
         <span
           className={`${plexMono.className} text-[10px] font-bold uppercase tracking-[0.22em] !text-[#1B1D1F]`}

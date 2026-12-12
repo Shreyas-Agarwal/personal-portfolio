@@ -14,7 +14,9 @@ export function WorksHero({ publicationCount }: WorksHeroProps) {
 
   return (
     <header className="space-y-6 border-b border-[#33373B] pb-12">
-      <span className={`${plexMono.className} text-xs font-semibold tracking-widest text-[#DE4B31] uppercase`}>
+      <span
+        className={`${plexMono.className} text-xs font-semibold tracking-widest text-[#DE4B31] uppercase`}
+      >
         Bodies of Work
       </span>
 
@@ -32,8 +34,8 @@ export function WorksHero({ publicationCount }: WorksHeroProps) {
       </p>
 
       <div className={`${plexMono.className} text-xs text-[#8A8F99] uppercase tracking-wider`}>
-        {researchPrograms.length} Research Programmes · {engagementCount} Professional Engagements
-        · {publicationCount} Publications
+        {researchPrograms.length} Research Programmes · {engagementCount} Professional Engagements ·{" "}
+        {publicationCount} Publications
       </div>
     </header>
   );

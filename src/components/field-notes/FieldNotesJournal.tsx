@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { plexMono, serif } from "@/lib/fonts";
 import type { FieldNote } from "@/lib/field-notes/types";
+import { plexMono, serif } from "@/lib/fonts";
 import { FieldNoteCard } from "./FieldNoteCard";
 
 function formatYearMonth(iso: string): { year: string; month: string } {
@@ -53,12 +53,14 @@ export function FieldNotesJournal({ notes }: FieldNotesJournalProps) {
           >
             Field Notes
           </span>
-          <h1 className={`${serif.className} text-4xl sm:text-5xl font-normal text-[#ECE5D4] leading-[1.1] tracking-tight`}>
+          <h1
+            className={`${serif.className} text-4xl sm:text-5xl font-normal text-[#ECE5D4] leading-[1.1] tracking-tight`}
+          >
             Field Notes
           </h1>
           <p className="text-base text-[#A0A5AD] leading-relaxed max-w-xl">
-            Short, unfinished observations from engineering, product, and systems work — a
-            notebook, not a publication.
+            Short, unfinished observations from engineering, product, and systems work — a notebook,
+            not a publication.
           </p>
           <p className={`${plexMono.className} text-xs text-[#8A8F99] uppercase tracking-wider`}>
             {notes.length} {notes.length === 1 ? "note" : "notes"}
@@ -93,7 +95,9 @@ export function FieldNotesJournal({ notes }: FieldNotesJournalProps) {
           <div className="space-y-12">
             {grouped.map(([year, entries]) => (
               <div key={year} className="space-y-1">
-                <div className={`${plexMono.className} text-xs text-[#8A8F99] uppercase tracking-wider mb-2`}>
+                <div
+                  className={`${plexMono.className} text-xs text-[#8A8F99] uppercase tracking-wider mb-2`}
+                >
                   {year}
                 </div>
                 <div className="divide-y divide-[#2C2E32]">

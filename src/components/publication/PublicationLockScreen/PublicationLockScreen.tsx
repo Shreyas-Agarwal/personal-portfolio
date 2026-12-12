@@ -39,8 +39,7 @@ export function PublicationLockScreen({ id, title }: PublicationLockScreenProps)
         </span>
         <h1 className={`${serif.className} mt-3 text-2xl text-[#ECE5D4] leading-snug`}>{title}</h1>
         <p className="mt-3 text-sm text-[#A0A5AD] leading-relaxed font-sans font-light">
-          This publication isn't generally available. Enter the passcode you were given to read
-          it.
+          This publication isn't generally available. Enter the passcode you were given to read it.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-3">

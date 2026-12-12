@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { plexMono } from "@/lib/fonts";
 import type { FieldNote } from "@/lib/field-notes/types";
+import { plexMono } from "@/lib/fonts";
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString("en-GB", {

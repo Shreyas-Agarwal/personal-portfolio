@@ -5,12 +5,7 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/h
 import { plexMono, serif } from "@/lib/fonts";
 
 export type RedPenType =
-  | "Open question"
-  | "Tradeoff"
-  | "Todo"
-  | "Revision note"
-  | "Architectural tension"
-  | "Unresolved";
+  "Open question" | "Tradeoff" | "Todo" | "Revision note" | "Architectural tension" | "Unresolved";
 
 interface RedPenNoteProps {
   type: RedPenType;

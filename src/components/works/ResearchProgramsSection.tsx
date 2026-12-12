@@ -8,7 +8,9 @@ export function ResearchProgramsSection() {
   return (
     <section className="space-y-14">
       <div className="flex items-baseline justify-between border-b border-[#33373B] pb-4">
-        <span className={`${plexMono.className} text-xs font-semibold tracking-widest text-[#DE4B31] uppercase`}>
+        <span
+          className={`${plexMono.className} text-xs font-semibold tracking-widest text-[#DE4B31] uppercase`}
+        >
           Research Programs
         </span>
         <span className={`${plexMono.className} text-xs text-[#8A8F99]`}>
@@ -23,10 +25,14 @@ export function ResearchProgramsSection() {
             className="grid gap-x-10 gap-y-8 md:grid-cols-[minmax(0,180px)_1fr] border-t border-[#33373B] pt-14 first:border-t-0 first:pt-0"
           >
             <div className="space-y-5">
-              <span className={`${serif.className} block text-6xl italic text-[#ECE5D4]/10 leading-none`}>
+              <span
+                className={`${serif.className} block text-6xl italic text-[#ECE5D4]/10 leading-none`}
+              >
                 {NUMERALS[i] ?? String(i + 1)}
               </span>
-              <dl className={`${plexMono.className} space-y-3 text-[10px] uppercase tracking-wider text-[#8A8F99]`}>
+              <dl
+                className={`${plexMono.className} space-y-3 text-[10px] uppercase tracking-wider text-[#8A8F99]`}
+              >
                 <div>
                   <dt className="text-[#8A8F99]/70">Status</dt>
                   <dd className="text-[#A0A5AD] mt-0.5">{program.status}</dd>
@@ -41,7 +47,9 @@ export function ResearchProgramsSection() {
             </div>
 
             <div className="space-y-6">
-              <h3 className={`${serif.className} text-3xl sm:text-4xl text-[#ECE5D4] leading-snug font-normal`}>
+              <h3
+                className={`${serif.className} text-3xl sm:text-4xl text-[#ECE5D4] leading-snug font-normal`}
+              >
                 {program.name}
               </h3>
 
@@ -77,7 +85,9 @@ export function ResearchProgramsSection() {
                 )}
 
                 {program.relatedTo && program.relatedTo.length > 0 && (
-                  <div className={`${plexMono.className} text-[10px] text-[#8A8F99]/80 uppercase tracking-wider`}>
+                  <div
+                    className={`${plexMono.className} text-[10px] text-[#8A8F99]/80 uppercase tracking-wider`}
+                  >
                     Connects to {program.relatedTo.join(" · ")}
                   </div>
                 )}

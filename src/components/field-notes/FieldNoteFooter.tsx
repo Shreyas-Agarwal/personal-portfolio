@@ -1,14 +1,8 @@
 import Link from "next/link";
-import { plexMono } from "@/lib/fonts";
 import type { FieldNote } from "@/lib/field-notes/types";
+import { plexMono } from "@/lib/fonts";
 
-function NavCard({
-  note,
-  direction,
-}: {
-  note: FieldNote;
-  direction: "prev" | "next";
-}) {
+function NavCard({ note, direction }: { note: FieldNote; direction: "prev" | "next" }) {
   const isPrev = direction === "prev";
 
   return (

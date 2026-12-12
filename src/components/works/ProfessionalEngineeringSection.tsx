@@ -5,7 +5,9 @@ export function ProfessionalEngineeringSection() {
   return (
     <section className="space-y-10">
       <div className="flex items-baseline justify-between border-b border-[#33373B] pb-4">
-        <span className={`${plexMono.className} text-xs font-semibold tracking-widest text-[#DE4B31] uppercase`}>
+        <span
+          className={`${plexMono.className} text-xs font-semibold tracking-widest text-[#DE4B31] uppercase`}
+        >
           Professional Engineering
         </span>
         <span className={`${plexMono.className} text-xs text-[#8A8F99]`}>
@@ -14,7 +16,9 @@ export function ProfessionalEngineeringSection() {
       </div>
 
       <div className="space-y-3">
-        <span className={`${plexMono.className} text-[10px] font-semibold tracking-widest text-[#8A8F99] uppercase`}>
+        <span
+          className={`${plexMono.className} text-[10px] font-semibold tracking-widest text-[#8A8F99] uppercase`}
+        >
           Engineering
         </span>
         <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
@@ -34,11 +38,15 @@ export function ProfessionalEngineeringSection() {
                 {engagement.abstract}
               </p>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className={`${plexMono.className} text-[10px] text-[#8A8F99] uppercase tracking-wider`}>
+                <span
+                  className={`${plexMono.className} text-[10px] text-[#8A8F99] uppercase tracking-wider`}
+                >
                   {engagement.domain}
                 </span>
                 {engagement.relatedTo && engagement.relatedTo.length > 0 && (
-                  <span className={`${plexMono.className} text-[10px] text-[#8A8F99]/70 uppercase tracking-wider`}>
+                  <span
+                    className={`${plexMono.className} text-[10px] text-[#8A8F99]/70 uppercase tracking-wider`}
+                  >
                     Connects to {engagement.relatedTo.join(" · ")}
                   </span>
                 )}
@@ -49,7 +57,9 @@ export function ProfessionalEngineeringSection() {
       </div>
 
       <div className="space-y-3 pt-4">
-        <span className={`${plexMono.className} text-[10px] font-semibold tracking-widest text-[#8A8F99] uppercase`}>
+        <span
+          className={`${plexMono.className} text-[10px] font-semibold tracking-widest text-[#8A8F99] uppercase`}
+        >
           Consulting
         </span>
         <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
@@ -59,7 +69,9 @@ export function ProfessionalEngineeringSection() {
               <p className="text-sm text-[#A0A5AD] leading-relaxed font-sans font-light">
                 {engagement.abstract}
               </p>
-              <span className={`${plexMono.className} text-[10px] text-[#8A8F99] uppercase tracking-wider`}>
+              <span
+                className={`${plexMono.className} text-[10px] text-[#8A8F99] uppercase tracking-wider`}
+              >
                 {engagement.domain}
               </span>
             </div>

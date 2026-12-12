@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { DraftingGrid } from "@/components/ui/DraftingGrid";
 import { plexMono, serif } from "@/lib/fonts";
 import type { PublicationManifest } from "@/lib/publication/types";
-import { DraftingGrid } from "@/components/ui/DraftingGrid";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Display labels for known publication types. Anything unlisted falls back
@@ -92,7 +92,9 @@ function PublicationCard({ pub }: { pub: PublicationManifest }) {
           {typeLabel(pub.type)}
         </span>
         {pub.program && (
-          <span className={`${plexMono.className} text-[10px] text-[#8A8F99] uppercase tracking-wider`}>
+          <span
+            className={`${plexMono.className} text-[10px] text-[#8A8F99] uppercase tracking-wider`}
+          >
             {pub.program}
           </span>
         )}
@@ -177,7 +179,13 @@ export function PublicationsLibrary({ publications }: PublicationsLibraryProps) 
       if (activeProgram && (pub.program ?? UNGROUPED_PROGRAM) !== activeProgram) return false;
       if (activeType && pub.type !== activeType) return false;
       if (q) {
-        const haystack = [pub.title, pub.subtitle, pub.abstract, pub.program, ...(pub.domains ?? [])]
+        const haystack = [
+          pub.title,
+          pub.subtitle,
+          pub.abstract,
+          pub.program,
+          ...(pub.domains ?? []),
+        ]
           .filter(Boolean)
           .join(" ")
           .toLowerCase();
@@ -235,9 +243,7 @@ export function PublicationsLibrary({ publications }: PublicationsLibraryProps) 
             and information architecture.
           </p>
 
-          <div
-            className={`${plexMono.className} text-xs text-[#8A8F99] uppercase tracking-wider`}
-          >
+          <div className={`${plexMono.className} text-xs text-[#8A8F99] uppercase tracking-wider`}>
             {publications.length} Publications · {programs.length} Research Programs · {yearRange}
           </div>
 
@@ -293,7 +299,10 @@ export function PublicationsLibrary({ publications }: PublicationsLibraryProps) 
               <h2
                 className={`${serif.className} text-2xl sm:text-3xl text-[#ECE5D4] leading-snug font-normal mb-3`}
               >
-                <Link href={`/works/publications/${featured.id}`} className="hover:text-[#DE4B31] transition-colors">
+                <Link
+                  href={`/works/publications/${featured.id}`}
+                  className="hover:text-[#DE4B31] transition-colors"
+                >
                   {featured.title}
                 </Link>
               </h2>

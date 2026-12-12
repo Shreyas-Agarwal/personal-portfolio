@@ -183,7 +183,10 @@ export default async function ProjectPublicationPage({ params, searchParams }: P
               manifest={manifest}
               current={current}
               basePath={basePath}
-              dryReadHref={withPublicationQuery(currentPath, { readerMode, extra: { view: "text" } })}
+              dryReadHref={withPublicationQuery(currentPath, {
+                readerMode,
+                extra: { view: "text" },
+              })}
               plainText={plainText}
               pdfTargetId="publication-pdf-source"
             />
@@ -192,7 +195,12 @@ export default async function ProjectPublicationPage({ params, searchParams }: P
           </div>
 
           <div className="print:hidden">
-            <PublicationFooter prev={prev} next={next} basePath={basePath} readerMode={readerMode} />
+            <PublicationFooter
+              prev={prev}
+              next={next}
+              basePath={basePath}
+              readerMode={readerMode}
+            />
 
             <Comments
               term={`publications/${id}${slug.length ? `/${slug.join("/")}` : ""}`}

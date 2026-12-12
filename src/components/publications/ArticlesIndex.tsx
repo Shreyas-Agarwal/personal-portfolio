@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { DraftingGrid } from "@/components/ui/DraftingGrid";
 import { plexMono, serif } from "@/lib/fonts";
 import { withPublicationQuery } from "@/lib/publication/query";
 import type { PublicationArticle } from "@/lib/publication/types";
-import { DraftingGrid } from "@/components/ui/DraftingGrid";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Display labels for known publication types — kept in sync with
@@ -137,7 +137,8 @@ export function ArticlesIndex({ articles }: ArticlesIndexProps) {
 
   const seriesList = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const a of articles) counts.set(a.publicationTitle, (counts.get(a.publicationTitle) ?? 0) + 1);
+    for (const a of articles)
+      counts.set(a.publicationTitle, (counts.get(a.publicationTitle) ?? 0) + 1);
     return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   }, [articles]);
 
@@ -158,7 +159,14 @@ export function ArticlesIndex({ articles }: ArticlesIndexProps) {
       if (activeSeries && a.publicationTitle !== activeSeries) return false;
       if (activeProgram && (a.program ?? UNGROUPED_PROGRAM) !== activeProgram) return false;
       if (q) {
-        const haystack = [a.title, a.publicationTitle, a.group, a.trackTitle, a.program, ...a.domains]
+        const haystack = [
+          a.title,
+          a.publicationTitle,
+          a.group,
+          a.trackTitle,
+          a.program,
+          ...a.domains,
+        ]
           .filter(Boolean)
           .join(" ")
           .toLowerCase();

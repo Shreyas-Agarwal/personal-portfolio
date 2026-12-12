@@ -125,8 +125,7 @@ export const changelog: ChangelogEntry[] = [
     revision: "r02",
     date: "2026-05-12",
     title: "Mobile-responsive header",
-    description:
-      "Made the header responsive on mobile and added new pages and research articles.",
+    description: "Made the header responsive on mobile and added new pages and research articles.",
     tags: ["design", "content"],
   },
   {

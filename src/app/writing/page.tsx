@@ -39,8 +39,8 @@ export default function WritingPage() {
             Writing
           </h1>
           <p className="text-lg text-[#A0A5AD] max-w-2xl leading-relaxed font-sans font-light">
-            Two registers of thinking, kept deliberately separate: finished essays — whole or by
-            the chapter — and the raw observations that come before them.
+            Two registers of thinking, kept deliberately separate: finished essays — whole or by the
+            chapter — and the raw observations that come before them.
           </p>
         </header>
 
@@ -59,13 +59,15 @@ export default function WritingPage() {
               <h2 className={`${serif.className} text-2xl text-[#ECE5D4]`}>
                 {publications.length} {publications.length === 1 ? "Publication" : "Publications"}
               </h2>
-              <p className={`${plexMono.className} text-xs text-[#8A8F99] uppercase tracking-wider`}>
+              <p
+                className={`${plexMono.className} text-xs text-[#8A8F99] uppercase tracking-wider`}
+              >
                 {articles.length} Individual Articles
               </p>
             </div>
             <p className="mt-3 text-sm text-[#A0A5AD] leading-relaxed font-sans font-light flex-1">
-              Case studies, research notes, and architecture notes — finished arguments, edited
-              and complete. Browse a whole publication, or jump straight to one of its chapters.
+              Case studies, research notes, and architecture notes — finished arguments, edited and
+              complete. Browse a whole publication, or jump straight to one of its chapters.
             </p>
             <div className="mt-6 flex flex-col gap-2.5">
               <Link

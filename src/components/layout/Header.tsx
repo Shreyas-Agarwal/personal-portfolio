@@ -22,8 +22,7 @@ const ROUTE_TITLE_MAP: Record<string, string> = {
   "/systems": "Systems Architecture",
   "/works/publications": "Engineering Library",
   "/about": "Author & Monograph",
-  "/works/publications/architecture-of-information-systems":
-    "Architecture of Information Systems",
+  "/works/publications/architecture-of-information-systems": "Architecture of Information Systems",
   "/works/publications/desktop-connector": "Desktop Synchronization Architecture",
   "/works/publications/bim-paradox": "The BIM Data Paradox",
   "/works/publications/semantic-models": "Canonical Semantic Models",

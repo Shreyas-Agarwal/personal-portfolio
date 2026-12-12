@@ -12,7 +12,9 @@ export function LibraryTeaser({ publicationCount }: LibraryTeaserProps) {
     <section className="border border-[#33373B] bg-[#24272A] rounded-sm p-8 sm:p-10">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
         <div className="space-y-3">
-          <span className={`${plexMono.className} text-xs font-semibold tracking-widest text-[#8A8F99] uppercase`}>
+          <span
+            className={`${plexMono.className} text-xs font-semibold tracking-widest text-[#8A8F99] uppercase`}
+          >
             Engineering Library
           </span>
           <h3 className={`${serif.className} text-2xl text-[#ECE5D4]`}>

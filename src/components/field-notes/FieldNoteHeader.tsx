@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useHeaderTitle } from "@/components/layout/HeaderContext";
-import { plexMono } from "@/lib/fonts";
 import type { FieldNote } from "@/lib/field-notes/types";
+import { plexMono } from "@/lib/fonts";
 
 function formatDate(iso: string): string {
   try {
@@ -31,7 +31,9 @@ export function FieldNoteHeader({ note }: { note: FieldNote }) {
         </Link>
       </div>
 
-      <h1 className={`${plexMono.className} mb-4 text-2xl font-medium leading-snug text-[#ECE5D4] md:text-3xl`}>
+      <h1
+        className={`${plexMono.className} mb-4 text-2xl font-medium leading-snug text-[#ECE5D4] md:text-3xl`}
+      >
         {note.title}
       </h1>
 

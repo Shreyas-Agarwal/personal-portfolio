@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { plexMono, serif } from "@/lib/fonts";
 import type { ChangelogEntry } from "@/lib/changelog";
+import { plexMono, serif } from "@/lib/fonts";
 import { ChangelogEntryCard } from "./ChangelogEntryCard";
 
 function formatYear(iso: string): string {
@@ -51,8 +51,8 @@ export function ChangelogList({ entries }: { entries: ChangelogEntry[] }) {
             Complete History
           </h1>
           <p className="text-base text-[#A0A5AD] leading-relaxed max-w-xl">
-            Every revision to this library, in order — what changed, and why. This site is
-            revised continuously, not shipped once.
+            Every revision to this library, in order — what changed, and why. This site is revised
+            continuously, not shipped once.
           </p>
           <p className={`${plexMono.className} text-xs text-[#8A8F99] uppercase tracking-wider`}>
             {entries.length} revisions · {entries[0]?.revision} is current

@@ -201,8 +201,8 @@ export function SystemsHero() {
           <p
             className={`${serif.className} mt-2 text-xl leading-relaxed tracking-tight text-[#E6E1D6]/55 md:text-[1.6rem]`}
           >
-            The more it feels like designing for coordination, visibility, operational clarity,
-            and organizational memory.
+            The more it feels like designing for coordination, visibility, operational clarity, and
+            organizational memory.
           </p>
         </motion.div>
 

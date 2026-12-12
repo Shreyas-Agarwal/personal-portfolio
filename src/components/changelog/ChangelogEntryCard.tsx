@@ -1,5 +1,5 @@
-import { plexMono } from "@/lib/fonts";
 import type { ChangelogEntry } from "@/lib/changelog";
+import { plexMono } from "@/lib/fonts";
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString("en-GB", {
@@ -28,9 +28,7 @@ export function ChangelogEntryCard({ entry }: { entry: ChangelogEntry }) {
         {entry.title}
       </h3>
 
-      <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-[#A0A5AD]">
-        {entry.description}
-      </p>
+      <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-[#A0A5AD]">{entry.description}</p>
 
       {entry.tags.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-1.5">

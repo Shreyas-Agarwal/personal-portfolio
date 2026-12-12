@@ -17,8 +17,8 @@
 
 import Link from "next/link";
 import { type ComponentPropsWithoutRef, isValidElement, type ReactNode } from "react";
-import { plexMono, serif } from "@/lib/fonts";
 import { MermaidDiagram } from "@/components/ui/mermaid-diagram";
+import { plexMono, serif } from "@/lib/fonts";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Headings
@@ -98,15 +98,7 @@ export function PubEm({ children }: { children?: ReactNode }) {
   return <em className="italic text-[#E6E1D6]/80">{children}</em>;
 }
 
-export function PubA({
-  href,
-  id,
-  children,
-}: {
-  href?: string;
-  id?: string;
-  children?: ReactNode;
-}) {
+export function PubA({ href, id, children }: { href?: string; id?: string; children?: ReactNode }) {
   const cls =
     "border-b border-[#E6E1D6]/25 text-[#E6E1D6]/80 transition-colors hover:border-[#DE4B31]/60 hover:text-[#E6E1D6]";
 
