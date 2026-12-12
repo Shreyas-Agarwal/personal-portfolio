@@ -1,37 +1,23 @@
 /**
- * PublicationMetadata — editorial metadata panel
- *
- * Compact right-rail masthead. Shows only: type label, author,
- * reading time, and revision. Nothing else.
+ * PublicationMetadata — the record card in the right rail.
  */
 
-import { plexMono } from "@/lib/fonts";
+import { Tag } from "@/components/writing/marks";
 import type { PublicationManifest } from "@/lib/publication/types";
 
 interface PublicationMetadataProps {
   manifest: PublicationManifest;
-}
-
-function MetaRow({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <span
-        className={`${plexMono.className} block text-[8px] uppercase tracking-[0.2em] text-[#E6E1D6]/20`}
-      >
-        {label}
-      </span>
-      <span className={`${plexMono.className} block text-[11px] tracking-wide text-[#E6E1D6]/55`}>
-        {value}
-      </span>
-    </div>
-  );
+  /** Canonical path of the page being read, for the "Cite as" line. */
+  currentPath: string;
+  /** Title of the part being read; omitted on the overview. */
+  partTitle?: string;
 }
 
 function formatDate(iso: string): string {
   try {
     return new Intl.DateTimeFormat("en-GB", {
       day: "numeric",
-      month: "long",
+      month: "short",
       year: "numeric",
     }).format(new Date(iso));
   } catch {
@@ -39,37 +25,93 @@ function formatDate(iso: string): string {
   }
 }
 
-export function PublicationMetadata({ manifest }: PublicationMetadataProps) {
+/** "Shreyas Agarwal" → "Agarwal, S." */
+function citeName(author: string): string {
+  const parts = author.trim().split(/\s+/);
+  if (parts.length < 2) return author;
+  const last = parts[parts.length - 1];
+  const initials = parts
+    .slice(0, -1)
+    .map((p) => `${p[0].toUpperCase()}.`)
+    .join(" ");
+  return `${last}, ${initials}`;
+}
+
+export function PublicationMetadata({
+  manifest,
+  currentPath,
+  partTitle,
+}: PublicationMetadataProps) {
+  const year = new Date(manifest.date).getFullYear();
+  const edition = [manifest.volume, manifest.revision].filter(Boolean).join(", ");
+  const cite = [
+    manifest.author ? `${citeName(manifest.author)} (${year}).` : `(${year}).`,
+    partTitle
+      ? `${partTitle}. ${manifest.title}${edition ? `, ${edition}` : ""}.`
+      : `${manifest.title}${edition ? `, ${edition}` : ""}.`,
+    `agarwal.systems${currentPath}`,
+  ].join(" ");
+
+  const rows: [string, React.ReactNode][] = [];
+  if (manifest.author) rows.push(["Author", manifest.author]);
+  rows.push(["Type", manifest.type.replace(/-/g, " ")]);
+  if (manifest.program) rows.push(["Program", manifest.program]);
+  if (edition)
+    rows.push(["Volume", [manifest.volume, manifest.revision].filter(Boolean).join(" · ")]);
+  rows.push(["Published", formatDate(manifest.date)]);
+  if (manifest.readingTime) rows.push(["Reading", manifest.readingTime]);
+  if (manifest.status) rows.push(["Status", manifest.status.replace(/-/g, " ")]);
+  if (manifest.domains.length > 0) {
+    rows.push([
+      "Tags",
+      <span key="tags" className="flex flex-wrap gap-[0.4rem]">
+        {manifest.domains.map((d) => (
+          <Tag key={d}>{d}</Tag>
+        ))}
+      </span>,
+    ]);
+  }
+
   return (
-    <div className="space-y-2.5">
-      {/* Type label — header */}
-      <div className="mb-4 border-b border-[#2C2E32] pb-3">
-        <span
-          className={`${plexMono.className} text-[9px] uppercase tracking-[0.25em] text-[#DE4B31]/70`}
-        >
-          {manifest.type.replace(/-/g, " ")}
-        </span>
-      </div>
+    <div>
+      <div className="border border-ink bg-paper p-5">
+        <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-[1.1rem] gap-y-2 text-[0.92rem]">
+          {rows.map(([label, value]) => (
+            <div key={label} className="contents">
+              <dt className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-3">
+                {label}
+              </dt>
+              <dd className="m-0">{value}</dd>
+            </div>
+          ))}
+          {manifest.github && (
+            <>
+              <dt className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-3">
+                Source
+              </dt>
+              <dd className="m-0">
+                <a
+                  href={manifest.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border-b border-pub"
+                >
+                  Repository ↗
+                </a>
+              </dd>
+            </>
+          )}
+        </dl>
 
-      {manifest.author && <MetaRow label="Author" value={manifest.author} />}
-      {manifest.readingTime && <MetaRow label="Reading time" value={manifest.readingTime} />}
-      <MetaRow label="Date" value={formatDate(manifest.date)} />
-      {manifest.revision && <MetaRow label="Revision" value={manifest.revision} />}
-
-      {/* GitHub link — kept if present */}
-      {manifest.github && (
-        <div className="border-t border-[#2C2E32] pt-3 mt-1">
-          <a
-            href={manifest.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${plexMono.className} flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-[#E6E1D6]/30 transition-colors hover:text-[#E6E1D6]/70`}
-          >
-            <span>Repository</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+        <div className="mt-5">
+          <span className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink">
+            Cite as
+          </span>
+          <div className="mt-[0.4rem] break-all border border-dashed border-[#8a857a] p-[0.7rem] font-mono text-[0.72rem] leading-[1.5] tracking-[0.02em] text-ink-2">
+            {cite}
+          </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }

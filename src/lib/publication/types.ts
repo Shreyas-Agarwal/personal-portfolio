@@ -19,12 +19,7 @@ export type PublicationType =
   | "rfc";
 
 export type PublicationStatus =
-  | "draft"
-  | "in-review"
-  | "accepted"
-  | "published"
-  | "superseded"
-  | "deprecated";
+  "draft" | "in-review" | "accepted" | "published" | "superseded" | "deprecated";
 
 // ── Sidebar structure ─────────────────────────────────────────────────────────
 

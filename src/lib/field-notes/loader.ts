@@ -28,6 +28,11 @@ function loadFieldNoteFile(filePath: string): FieldNote {
 
   return {
     ...frontmatter,
+    // YAML parses bare dates into Date objects; keep the ISO string the type promises.
+    date:
+      (frontmatter.date as unknown) instanceof Date
+        ? (frontmatter.date as unknown as Date).toISOString().slice(0, 10)
+        : String(frontmatter.date),
     slug,
     tags: frontmatter.tags ?? [],
     readingTime: computeReadingTime(content),

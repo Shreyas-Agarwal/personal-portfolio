@@ -1,11 +1,9 @@
+// Content for the case-study pages. The /works/[id] routes were removed pending a proper rebuild;
+// this data and the media under public/{images,videos,presentations} are kept for that.
+
 export interface ImpactMetric {
   label: string;
   value: string;
-}
-
-export interface AppliedSystem {
-  label: string;
-  href: string;
 }
 
 export interface Project {
@@ -30,8 +28,6 @@ export interface Project {
   imagePath?: string;
   /** Optional URL to a presentation or related document */
   presentationUrl?: string;
-  /** Systems this project implements or demonstrates */
-  appliedSystems?: AppliedSystem[];
 }
 
 export const projects: Project[] = (
@@ -297,12 +293,6 @@ class CryptographicStampingEngine {
       type: "technical",
       order: 6,
       techStack: ["Python", "Meta Cloud API", "Redis", "AutoGen", "Agno", "FastAPI"],
-      appliedSystems: [
-        {
-          label: "Frontend–Backend Responsibility Boundaries",
-          href: "/systems/analytics-semantic-layer-architecture",
-        },
-      ],
       impactMetrics: [
         { label: "LLM Token Cost Reduction", value: "~75%" },
         { label: "Direct API Data Exposure", value: "0% (Air-Gapped)" },
@@ -392,12 +382,6 @@ class MultiAgentGateway:
         "Redis",
         "Autodesk Cloud Webhooks",
         "Circuit Breaker Pattern",
-      ],
-      appliedSystems: [
-        {
-          label: "Analytics Semantic Execution Model",
-          href: "/systems/analytics-semantic-layer-architecture",
-        },
       ],
       impactMetrics: [
         { label: "Event Delivery Guarantee", value: "Zero-Loss (At-Least-Once)" },

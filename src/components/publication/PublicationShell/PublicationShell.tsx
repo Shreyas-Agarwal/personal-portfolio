@@ -1,23 +1,24 @@
 /**
- * PublicationShell — three-column publication layout
+ * PublicationShell — the reading layout under the Writing tab bar.
  *
- * Desktop:
- *   [220px sidebar] | [max-w-740px document] | [200px right rail]
+ * Desktop: sidebar | document | metadata + contents rail (2.4 / 6.2 / 3.2).
+ * Tablet and phone: one column; the sidebar becomes a Contents drawer and the
+ * rail follows the document.
  *
- * Reader mode (`readerMode`) drops the left sidebar column entirely and
- * gives the document column a little more breathing room — it's a pure
- * presentation switch driven by the `sidebar=false` query param on the
- * same canonical URL, not a different route.
+ * Reader mode (`?sidebar=false`) drops the sidebar column.
  */
 
 import type { ReactNode } from "react";
-import { ReadingProgressBar } from "../ReadingProgressBar";
+import { WritingTabs } from "@/components/writing/WritingTabs";
+import { cn } from "@/lib/utils";
 
 interface PublicationShellProps {
   sidebar: ReactNode;
   document: ReactNode;
   rightRail: ReactNode;
   readerMode?: boolean;
+  /** Which writing tab is lit: the overview is a publication, a part is an article. */
+  active: "publications" | "articles";
 }
 
 export function PublicationShell({
@@ -25,53 +26,28 @@ export function PublicationShell({
   document,
   rightRail,
   readerMode = false,
+  active,
 }: PublicationShellProps) {
-  const gridCols = readerMode ? "lg:grid-cols-[1fr_200px]" : "lg:grid-cols-[220px_1fr_200px]";
-  const contentMaxWidth = readerMode ? "max-w-[820px]" : "max-w-[740px]";
-
   return (
-    <div className="relative min-h-screen bg-[#1B1D1F] no-scrollbar print:bg-white">
-      {/* ── 2px Editorial Reading Progress Bar fixed at top of viewport ── */}
-      <div className="print:hidden">
-        <ReadingProgressBar />
-      </div>
+    <div className="relative bg-paper print:bg-white">
+      <WritingTabs active={active} />
 
-      {/* Subtle drafting grid — same as landing page */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 opacity-[0.03] print:hidden"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, #E6E1D6 1px, transparent 1px), linear-gradient(to bottom, #E6E1D6 1px, transparent 1px)",
-          backgroundSize: "34px 34px",
-        }}
-      />
-
-      <div className="relative z-10 mx-auto max-w-[1400px] px-4 md:px-8 print:max-w-none print:px-0">
-        <div className={`grid min-h-screen grid-cols-1 ${gridCols} lg:gap-0 print:!grid-cols-1`}>
-          {/* ── Left sidebar (omitted entirely in reader mode) ── */}
-          {!readerMode && (
-            <div className="lg:border-r lg:border-[#2C2E32] lg:py-14 lg:pr-6 print:hidden">
-              {sidebar}
-            </div>
+      <section className="mx-auto w-full px-5 pt-8 pb-14 sm:max-w-[60rem] sm:px-8 lg:max-w-[92rem] lg:px-12 lg:pt-[2.6rem] lg:pb-16 print:max-w-none print:p-0">
+        <div
+          className={cn(
+            "grid grid-cols-1 gap-10 lg:gap-14 print:!grid-cols-1",
+            readerMode
+              ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,3.2fr)] lg:[grid-template-columns:minmax(0,8.6fr)_minmax(0,3.2fr)]"
+              : "lg:[grid-template-columns:minmax(0,2.4fr)_minmax(0,6.2fr)_minmax(0,3.2fr)]",
           )}
+        >
+          {!readerMode && <div className="print:hidden">{sidebar}</div>}
 
-          {/* ── Center document column ── */}
-          <div className="py-14 lg:px-12 xl:px-16 print:py-0">
-            {/* `publication-print-content` forces readable black-on-white text
-                for every descendant when printing — the editorial palette
-                otherwise uses pale colors tuned for the dark theme only, and
-                touching every content component to make them print-safe
-                individually isn't worth it for a plain print output. */}
-            <div className={`mx-auto ${contentMaxWidth} publication-print-content`}>{document}</div>
-          </div>
+          <article className="publication-print-content min-w-0">{document}</article>
 
-          {/* ── Right rail: metadata + TOC ── */}
-          <div className="hidden lg:block lg:border-l lg:border-[#2C2E32] lg:py-14 lg:pl-6 print:hidden">
-            {rightRail}
-          </div>
+          <aside className="min-w-0 print:hidden">{rightRail}</aside>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

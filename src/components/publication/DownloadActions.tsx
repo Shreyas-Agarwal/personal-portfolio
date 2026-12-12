@@ -1,7 +1,5 @@
 "use client";
 
-import { plexMono } from "@/lib/fonts";
-
 interface DownloadActionsProps {
   plainText: string;
   filenameBase: string;
@@ -80,7 +78,7 @@ async function downloadPdf(targetId: string, filename: string) {
     // mostly-text page far better than lossless PNG ever will.
     const scale = 1.5;
     const canvas = await html2canvas(node, {
-      backgroundColor: "#1B1D1F",
+      backgroundColor: "#f4f1ea",
       scale,
       useCORS: true,
     });
@@ -131,22 +129,22 @@ export function DownloadActions({
   return (
     <div
       data-html2canvas-ignore="true"
-      className={`flex flex-wrap items-center gap-x-4 gap-y-1 ${className ?? ""}`}
+      className={`flex flex-wrap items-center gap-2 ${className ?? ""}`}
     >
       <button
         type="button"
         onClick={() => downloadTextFile(plainText, `${filenameBase}.txt`)}
-        className={`${plexMono.className} text-[10px] uppercase tracking-[0.18em] text-[#E6E1D6]/45 transition-colors hover:text-[#DE4B31]`}
+        className="inline-flex items-center border border-pub bg-pub-tint px-[0.7rem] py-[0.12rem] font-mono text-[0.7rem] uppercase tracking-[0.08em] text-pub hover:bg-paper-2"
       >
-        Download .txt
+        .txt
       </button>
       {pdfTargetId && (
         <button
           type="button"
           onClick={() => downloadPdf(pdfTargetId, `${filenameBase}.pdf`)}
-          className={`${plexMono.className} text-[10px] uppercase tracking-[0.18em] text-[#E6E1D6]/45 transition-colors hover:text-[#DE4B31]`}
+          className="inline-flex items-center border border-pub bg-pub-tint px-[0.7rem] py-[0.12rem] font-mono text-[0.7rem] uppercase tracking-[0.08em] text-pub hover:bg-paper-2"
         >
-          Download PDF
+          PDF
         </button>
       )}
     </div>

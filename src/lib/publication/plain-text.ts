@@ -39,9 +39,7 @@ function stripInlineMarkdown(text: string): string {
 }
 
 function isTableSeparatorRow(line: string): boolean {
-  return (
-    /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(line) && line.includes("-")
-  );
+  return /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(line) && line.includes("-");
 }
 
 function isTableRow(line: string): boolean {
@@ -78,7 +76,10 @@ export function parsePublicationPlainText(mdxSource: string): PublicationPlainBl
 
   const flushText = () => {
     if (textBuffer.length === 0) return;
-    const text = textBuffer.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+    const text = textBuffer
+      .join("\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
     if (text) blocks.push({ type: "text", text });
     textBuffer = [];
   };

@@ -57,5 +57,5 @@ export const publicationComponents = {
  * the correct document prose context.
  */
 export function PublicationContent({ children }: { children: ReactNode }) {
-  return <article className="min-h-[60vh]">{children}</article>;
+  return <div className="pub-doc min-h-[60vh]">{children}</div>;
 }

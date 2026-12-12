@@ -38,7 +38,7 @@ function extractString(node: unknown): string {
 
 function TerminalPrompt() {
   return (
-    <span className="mr-2 text-[#DE4B31] font-bold" aria-hidden="true">
+    <span className="mr-2 text-[#c8102e] font-bold" aria-hidden="true">
       $
     </span>
   );
@@ -63,13 +63,13 @@ function DiffLine({
         isAdd
           ? "bg-emerald-800/10 text-emerald-900 font-medium"
           : isRemove
-            ? "bg-[#DE4B31]/10 text-[#DE4B31] font-medium"
-            : "text-[#1B1D1F]/85"
+            ? "bg-[#c8102e]/10 text-[#c8102e] font-medium"
+            : "text-[#161616]/85"
       }`}
     >
       {showLineNumbers && (
         <span
-          className={`${plexMono.className} mr-5 w-6 shrink-0 select-none text-right text-[#1B1D1F]/30`}
+          className={`${plexMono.className} mr-5 w-6 shrink-0 select-none text-right text-[#161616]/30`}
           aria-hidden="true"
         >
           {lineNumber}
@@ -80,8 +80,8 @@ function DiffLine({
           isAdd
             ? "text-emerald-800 font-bold"
             : isRemove
-              ? "text-[#DE4B31] font-bold"
-              : "text-[#1B1D1F]/30"
+              ? "text-[#c8102e] font-bold"
+              : "text-[#161616]/30"
         }`}
         aria-hidden="true"
       >
@@ -106,29 +106,29 @@ export function CodeBlock({
   const lines = rawText ? rawText.split("\n") : [];
 
   return (
-    <div className="my-8 overflow-hidden border border-[#D9D0BC] bg-[#ECE5D4] shadow-sm">
+    <div className="my-8 overflow-hidden border border-[#161616] bg-[#ebe6da] ">
       {/* ── Header Bar (Paper Insert style) ── */}
-      <div className="flex items-center justify-between border-b border-[#D9D0BC] bg-[#E5DCCB] px-4 py-2.5">
+      <div className="flex items-center justify-between border-b border-[#161616] bg-[#e0dacb] px-4 py-2.5">
         <div className="flex items-center gap-3">
           {isTerminal ? (
             <div className="flex gap-1.5" aria-hidden="true">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#DE4B31]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#c8102e]" />
               <span className="h-2.5 w-2.5 rounded-full bg-amber-600" />
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-600" />
             </div>
           ) : (
             <span
-              className={`${plexMono.className} text-[9px] font-bold uppercase tracking-[0.18em] text-[#1B1D1F]/60`}
+              className={`${plexMono.className} text-[9px] font-bold uppercase tracking-[0.18em] text-[#161616]/60`}
             >
               {language}
             </span>
           )}
           {filename && (
             <>
-              <span className="text-[#1B1D1F]/25" aria-hidden="true">
+              <span className="text-[#161616]/25" aria-hidden="true">
                 /
               </span>
-              <span className={`${plexMono.className} text-[11px] font-semibold text-[#1B1D1F]/80`}>
+              <span className={`${plexMono.className} text-[11px] font-semibold text-[#161616]/80`}>
                 {filename}
               </span>
             </>
@@ -141,7 +141,7 @@ export function CodeBlock({
 
       {/* ── Code body (Paper Insert style) ── */}
       <pre
-        className={`${plexMono.className} overflow-x-auto bg-[#ECE5D4] p-5 text-[13px] leading-relaxed text-[#1B1D1F]/90`}
+        className={`${plexMono.className} overflow-x-auto bg-[#ebe6da] p-5 text-[13px] leading-relaxed text-[#161616]/90`}
       >
         <code className="flex flex-col gap-0 min-w-0">
           {lines.length > 0 ? (
@@ -163,11 +163,11 @@ export function CodeBlock({
               return (
                 <span
                   key={lineNum}
-                  className={`flex min-w-0 min-h-[1.5em] ${isHighlighted ? "bg-[#D9D0BC]/40" : ""}`}
+                  className={`flex min-w-0 min-h-[1.5em] ${isHighlighted ? "bg-[#161616]/40" : ""}`}
                 >
                   {showLineNumbers && (
                     <span
-                      className="mr-5 w-6 shrink-0 select-none text-right text-[#1B1D1F]/30"
+                      className="mr-5 w-6 shrink-0 select-none text-right text-[#161616]/30"
                       aria-hidden="true"
                     >
                       {lineNum}

@@ -7,6 +7,9 @@
 
 export type FieldNoteStatus = "draft" | "published";
 
+/** How far a note has travelled: a first observation, being tested, or turned into a publication. */
+export type FieldNoteStage = "seed" | "growing" | "grown";
+
 export interface FieldNoteFrontmatter {
   title: string;
   /** ISO 8601 date string */
@@ -21,6 +24,11 @@ export interface FieldNoteFrontmatter {
    * pipeline; not yet surfaced in the UI.
    */
   relatedPublication?: string;
+  /**
+   * Optional. "growing" marks a note that is being tested against real work.
+   * Without it, a note is a "seed"; with `relatedPublication` it is "grown".
+   */
+  stage?: "seed" | "growing";
 }
 
 export interface FieldNote extends FieldNoteFrontmatter {

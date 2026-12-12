@@ -1,45 +1,33 @@
 import type { Metadata } from "next";
-import { DraftingGrid } from "@/components/ui/DraftingGrid";
-import { Reveal } from "@/components/ui/Reveal";
-import { LibraryTeaser } from "@/components/works/LibraryTeaser";
-import { ProfessionalEngineeringSection } from "@/components/works/ProfessionalEngineeringSection";
-import { ResearchProgramsSection } from "@/components/works/ResearchProgramsSection";
-import { WorksHero } from "@/components/works/WorksHero";
-import { getAllPublications } from "@/lib/publication/loader";
+import { AiSection, DeliveredSection } from "@/components/sections/work/Cards";
+import { Cases } from "@/components/sections/work/Cases";
+import { CustomerStory } from "@/components/sections/work/CustomerStory";
+import { Hero } from "@/components/sections/work/Hero";
+import { OriginAndLabs } from "@/components/sections/work/OriginAndLabs";
+import { Register } from "@/components/sections/work/Register";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/works" },
   title: "Works",
   description:
-    "Research programmes, production engineering, and the publications that connect them.",
+    "Pipelines, engines and agents in production, one published customer story, and the research underneath.",
   openGraph: {
     title: "Works | Shreyas Agarwal",
     description:
-      "Two research programmes, a production engineering practice, and an engineering library — the bodies of work behind the case studies.",
+      "What I’ve built, filed by the problem it solved: data pipelines, a browser-native analytics engine, versioned quantities, and agents with a person at the gate.",
   },
 };
 
 export default function WorksPage() {
-  const publicationCount = getAllPublications().length;
-
   return (
-    <main className="min-h-screen bg-[#1B1D1F] text-[#ECE5D4] relative py-20 px-6 sm:px-12 lg:px-24 overflow-hidden">
-      <DraftingGrid />
-
-      <div className="max-w-6xl mx-auto relative z-10 space-y-24">
-        <WorksHero publicationCount={publicationCount} />
-
-        <Reveal>
-          <ResearchProgramsSection />
-        </Reveal>
-
-        <Reveal>
-          <ProfessionalEngineeringSection />
-        </Reveal>
-
-        <Reveal>
-          <LibraryTeaser publicationCount={publicationCount} />
-        </Reveal>
-      </div>
-    </main>
+    <>
+      <Hero />
+      <Register />
+      <Cases />
+      <AiSection />
+      <DeliveredSection />
+      <CustomerStory />
+      <OriginAndLabs />
+    </>
   );
 }

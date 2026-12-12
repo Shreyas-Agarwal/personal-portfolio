@@ -2,7 +2,6 @@
 
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState, useTransition } from "react";
-import { plexMono, serif } from "@/lib/fonts";
 import { unlockPublication } from "./actions";
 
 interface PublicationLockScreenProps {
@@ -30,17 +29,14 @@ export function PublicationLockScreen({ id, title }: PublicationLockScreenProps)
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-[#1B1D1F] px-6 text-[#ECE5D4]">
-      <div className="w-full max-w-sm border border-[#33373B] bg-[#24272A] rounded-sm p-8">
-        <span
-          className={`${plexMono.className} text-xs font-semibold tracking-widest text-[#DE4B31] uppercase`}
-        >
+    <main className="flex min-h-[70vh] items-center justify-center bg-paper px-5 py-16">
+      <div className="w-full max-w-sm border border-ink bg-paper p-8">
+        <span className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-alert">
           Private
         </span>
-        <h1 className={`${serif.className} mt-3 text-2xl text-[#ECE5D4] leading-snug`}>{title}</h1>
-        <p className="mt-3 text-sm text-[#A0A5AD] leading-relaxed font-sans font-light">
-          This publication isn't generally available. Enter the passcode you were given to read
-          it.
+        <h1 className="mt-3 font-serif text-[2rem] font-normal leading-[1.1] text-ink">{title}</h1>
+        <p className="mt-3 text-[0.98rem] leading-relaxed text-ink-2">
+          This publication isn't generally available. Enter the passcode you were given to read it.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-3">
@@ -52,15 +48,15 @@ export function PublicationLockScreen({ id, title }: PublicationLockScreenProps)
               setError(null);
             }}
             placeholder="Passcode"
-            className={`${plexMono.className} w-full border border-[#33373B] bg-[#1B1D1F] rounded-sm px-4 py-3 text-sm text-[#ECE5D4] placeholder:text-[#8A8F99] outline-none focus:border-[#DE4B31]/50 transition-colors`}
+            className="w-full border border-ink bg-paper px-4 py-3 font-mono text-sm text-ink outline-none placeholder:text-ink-3 focus:bg-paper-2"
           />
 
-          {error && <p className={`${plexMono.className} text-xs text-[#DE4B31]`}>{error}</p>}
+          {error && <p className="font-mono text-xs text-alert">{error}</p>}
 
           <button
             type="submit"
             disabled={isPending || !passcode}
-            className={`${plexMono.className} w-full border border-[#DE4B31]/40 bg-[#DE4B31]/10 text-[#DE4B31] rounded-sm px-4 py-3 text-xs uppercase tracking-wider transition-colors hover:bg-[#DE4B31]/20 disabled:cursor-not-allowed disabled:opacity-40`}
+            className="w-full bg-ink px-4 py-3 font-mono text-xs uppercase tracking-[0.1em] text-paper transition-colors hover:bg-ink-2 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {isPending ? "Checking…" : "Unlock"}
           </button>

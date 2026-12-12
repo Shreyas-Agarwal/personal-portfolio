@@ -1,27 +1,28 @@
 import type { Metadata } from "next";
-import { ConclusionSection } from "@/components/sections/about/Conclusion";
-import { ConfluenceSection } from "@/components/sections/about/Confluence";
-import { AboutHero } from "@/components/sections/about/Hero";
-import { PersonalFragmentsSection } from "@/components/sections/about/PersonalFragments";
+import { Chapters } from "@/components/sections/about/Chapters";
+import { Hero } from "@/components/sections/about/Hero";
+import { Now } from "@/components/sections/about/Now";
+import { Thread } from "@/components/sections/about/Thread";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About",
   description:
-    "The human layer behind the systems. Personal fragments, philosophies, and operational context.",
+    "A data and systems engineer in Kolkata, and the four parts of life that taught me how to build: movement, ecology, cities and fiction.",
   openGraph: {
     title: "About | Shreyas Agarwal",
     description:
-      "The human layer behind the systems. Personal fragments, philosophies, and operational context.",
+      "The best-coordinated system I know has two people, no plan and no words. The parts of my life that taught me how to build.",
   },
 };
 
-export default function Home() {
+export default function AboutPage() {
   return (
     <>
-      <AboutHero />
-      <PersonalFragmentsSection />
-      <ConfluenceSection />
-      <ConclusionSection />
+      <Hero />
+      <Chapters />
+      <Thread />
+      <Now />
     </>
   );
 }

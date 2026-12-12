@@ -29,8 +29,37 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
   --animate-flow-travel: flow-travel 4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* The sheet palette: warm paper, near-black ink, one yellow signal, one red alarm. */
+@theme {
+  --color-paper: #f4f1ea;
+  --color-paper-2: #ebe6da;
+  --color-ink: #161616;
+  --color-ink-2: #3d3a34;
+  --color-ink-3: #5f5b53;
+  --color-ink-4: #8a857a;
+  --color-signal: #ffd100;
+  --color-alert: #c8102e;
+  --color-bone: #e6e1d6;
+  --color-dark-label: #aaa497;
+  --color-dark-body: #c9c4b8;
+
+  /* Writing kinds: publications (blue), articles (teal), field notes (amber), each with a tint */
+  --color-pub: #1d4f9c;
+  --color-pub-tint: #dde7f5;
+  --color-art: #0b6b66;
+  --color-art-tint: #d5ebe7;
+  --color-note: #a85d0a;
+  --color-note-tint: #f5e3c4;
+  --color-tag-line: #bdb8ab;
+
+  /* Two layout breakpoints: tablet from 640px, desktop from 1100px. */
+  --breakpoint-lg: 68.75rem;
 }
 
 /* Field Journal homepage (/v2) — traveling flow-diagram dot */
@@ -52,35 +81,35 @@
 }
 
 :root {
-  --radius: 0.5rem;
-  /* Dark systems engineering theme */
-  --background: #0B0D10;
-  --foreground: oklch(0.94 0.005 285);
-  --card: #121417;
-  --card-foreground: oklch(0.94 0.005 285);
-  --popover: #121417;
-  --popover-foreground: oklch(0.94 0.005 285);
-  --primary: oklch(0.7 0.02 240); /* Restrained blue-gray accent */
-  --primary-foreground: #0B0D10;
-  --secondary: #1A1D23;
-  --secondary-foreground: oklch(0.8 0.01 240);
-  --muted: #1A1D23;
-  --muted-foreground: oklch(0.55 0.01 240);
-  --accent: oklch(0.7 0.02 240);
-  --accent-foreground: #0B0D10;
-  --destructive: oklch(0.62 0.22 27);
-  --destructive-foreground: oklch(0.98 0.005 285);
-  --border: #1F2228;
-  --input: #1F2228;
-  --ring: oklch(0.7 0.02 240);
-  --sidebar: #0E1013;
-  --sidebar-foreground: oklch(0.94 0.005 285);
-  --sidebar-primary: oklch(0.7 0.02 240);
-  --sidebar-primary-foreground: #0B0D10;
-  --sidebar-accent: #1A1D23;
-  --sidebar-accent-foreground: oklch(0.94 0.005 285);
-  --sidebar-border: #1F2228;
-  --sidebar-ring: oklch(0.7 0.02 240);
+  --radius: 0;
+  /* Paper-and-ink theme */
+  --background: #f4f1ea;
+  --foreground: #161616;
+  --card: #f4f1ea;
+  --card-foreground: #161616;
+  --popover: #f4f1ea;
+  --popover-foreground: #161616;
+  --primary: #161616;
+  --primary-foreground: #f4f1ea;
+  --secondary: #ebe6da;
+  --secondary-foreground: #161616;
+  --muted: #ebe6da;
+  --muted-foreground: #5f5b53;
+  --accent: #ffd100;
+  --accent-foreground: #161616;
+  --destructive: #c8102e;
+  --destructive-foreground: #f4f1ea;
+  --border: #161616;
+  --input: #161616;
+  --ring: #161616;
+  --sidebar: #ebe6da;
+  --sidebar-foreground: #161616;
+  --sidebar-primary: #161616;
+  --sidebar-primary-foreground: #f4f1ea;
+  --sidebar-accent: #ffd100;
+  --sidebar-accent-foreground: #161616;
+  --sidebar-border: #161616;
+  --sidebar-ring: #161616;
 }
 
 @layer base {
@@ -96,12 +125,32 @@
        the browser's scroll anchoring compensates for that layout shift by
        adjusting scrollY, which re-triggers the scroll handler and causes jitter. */
     overflow-anchor: none;
+    font-size: 16px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  /* Desktop scales the whole rem-based layout gently with the viewport. */
+  @media (min-width: 68.75rem) {
+    html {
+      font-size: clamp(16px, calc(0.55vw + 9px), 34px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-feature-settings: "cv11", "ss01";
+    line-height: 1.55;
+  }
+
+  a {
+    text-decoration: none;
   }
 
   /* Hide scrollbars for publication layout while preserving native scrolling */
@@ -114,8 +163,8 @@
   }
 
   ::selection {
-    background-color: color-mix(in oklab, var(--color-primary) 35%, transparent);
-    color: var(--color-foreground);
+    background-color: var(--color-signal);
+    color: var(--color-ink);
   }
 
   /* Manual browser printing (Ctrl+P) fallback — the actual "Download PDF"
@@ -132,4 +181,198 @@
       box-shadow: none !important;
     }
   }
+}
+
+/* ── Sheet marks: the drafting vocabulary used across the site ───────────── */
+@layer components {
+  /* Mono instrument label */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+  .on-dark .label {
+    color: var(--color-dark-label);
+  }
+
+  /* Process node (circle) and gate (diamond) */
+  .node-mark {
+    display: inline-block;
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+  }
+  .gate-mark {
+    display: inline-block;
+    flex: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    border: 1.5px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  /* Hatched stroke, used as a section divider */
+  .stroke-hatch {
+    height: 0.9rem;
+    background: repeating-linear-gradient(135deg, var(--color-ink) 0 1px, transparent 1px 5px);
+    clip-path: polygon(0 0, 100% 45%, 100% 55%, 0 100%);
+  }
+  .on-dark .stroke-hatch {
+    background: repeating-linear-gradient(135deg, var(--color-paper) 0 1px, transparent 1px 5px);
+  }
+
+  .hl {
+    background: var(--color-signal);
+    color: var(--color-ink);
+    padding: 0 0.25em;
+  }
+
+  .chip {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    border: 1px solid var(--color-ink);
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  /* Work-map nodes light up on hover and focus */
+  .map-node:hover circle,
+  .map-node:focus-visible circle {
+    fill: var(--color-signal);
+  }
+
+  /* Dark sheet inverts ink and paper */
+  .on-dark {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .on-dark a:hover {
+    color: var(--color-signal);
+  }
+}
+
+/* ── Motion: line draws, gate fades, keystone loss, scroll progress ──────── */
+.draw-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+.draw-out {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1s ease-out 1.55s forwards;
+}
+.fade-gate {
+  opacity: 0;
+  animation: fade-in 0.4s ease-out 1.4s forwards;
+}
+.keystone-gone {
+  animation: keystone 3s ease-in-out 1s infinite alternate;
+}
+.delay-1 { animation-delay: 0.06s; }
+.delay-2 { animation-delay: 0.12s; }
+.delay-3 { animation-delay: 0.18s; }
+.delay-4 { animation-delay: 0.24s; }
+.delay-5 { animation-delay: 0.3s; }
+.delay-6 { animation-delay: 0.36s; }
+
+.page-progress {
+  position: absolute;
+  inset: 0 0 50% 0;
+  background: var(--color-signal);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  .page-progress {
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+/* Work page: quicker entrance, plus the two "sweep" gates in the version figures */
+.draw-out-fast {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1s ease-out 0.6s forwards;
+}
+.fade-gate-fast {
+  opacity: 0;
+  animation: fade-in 0.4s ease-out 0.9s forwards;
+}
+.sweep-x {
+  animation: sweep-x 6s ease-in-out 1s infinite alternate;
+}
+.sweep-y {
+  animation: sweep-y 6s ease-in-out 1s infinite alternate;
+}
+
+/* About page: slower line draw, staggered, with a late-fading keystone and a swaying path */
+.about-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 2.4s cubic-bezier(0.3, 0.6, 0.3, 1) forwards;
+}
+.about-delay-2 { animation-delay: 0.25s; }
+.about-delay-3 { animation-delay: 0.5s; }
+.about-delay-4 { animation-delay: 0.75s; }
+.about-fade {
+  animation: about-fade 3.4s ease-in-out 1s infinite alternate;
+}
+.about-fade.about-late {
+  animation-delay: 1.6s;
+}
+.about-sway {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: about-sway 6s ease-in-out infinite alternate;
+}
+
+@keyframes sweep-x { 0%, 30% { transform: translateX(0); } 70%, 100% { transform: translateX(260px); } }
+@keyframes sweep-y { 0%, 30% { transform: translateY(0); } 70%, 100% { transform: translateY(60px); } }
+@keyframes about-fade { 0%, 35% { opacity: 1; } 70%, 100% { opacity: 0.08; } }
+@keyframes about-sway { to { transform: rotate(4deg); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fade-in { to { opacity: 1; } }
+@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes keystone { 0%, 30% { opacity: 1; } 70%, 100% { opacity: 0.1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .draw-line, .draw-out, .fade-gate, .keystone-gone, .draw-out-fast, .fade-gate-fast,
+  .sweep-x, .sweep-y, .about-line, .about-fade, .about-sway {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  .page-progress { animation: none; transform: scaleX(0); }
+}
+
+/* Publication reading pages: numbered section marks on h2 */
+.pub-doc { counter-reset: pub-sec; }
+.pub-h2 { counter-increment: pub-sec; }
+.pub-h2::before {
+  content: "§\00a0" counter(pub-sec);
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-pub);
+  white-space: nowrap;
+}
+.pub-h2 a { color: inherit; text-decoration: none; }
+
+/* Writing library: the half-filled "growing" note pulses */
+.lifecycle-grow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lifecycle-grow 4s ease-in-out 1s infinite alternate;
+}
+@keyframes lifecycle-grow { 0%, 25% { transform: scale(0.6); opacity: 0.4; } 75%, 100% { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .lifecycle-grow { animation: none; opacity: 1; }
 }
