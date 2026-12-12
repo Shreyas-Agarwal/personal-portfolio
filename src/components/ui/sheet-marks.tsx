@@ -113,3 +113,27 @@ export function Band({
     </section>
   );
 }
+
+/** Status chip. `live` is yellow; `demo` is dashed red. */
+export function Chip({
+  tone,
+  children,
+  className,
+}: {
+  tone?: "live" | "demo";
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <span
+      className={cn(
+        "chip whitespace-nowrap",
+        tone === "live" && "bg-signal",
+        tone === "demo" && "border-dashed border-alert text-alert",
+        className,
+      )}
+    >
+      {children}
+    </span>
+  );
+}

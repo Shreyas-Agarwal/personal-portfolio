@@ -1,96 +1,52 @@
-"use client";
+import { Label, Wrap } from "@/components/ui/sheet-marks";
+import { HeroMedium, HeroNarrow, HeroWide } from "./figures";
 
-import { ArrowDownRight } from "lucide-react";
-import Link from "next/link";
+const FACTS = [
+  { label: "Kolkata, India", dot: "#161616" },
+  { label: "Master’s research, ETH Zürich", dot: "#4a7a34" },
+  { label: "Competitive dancer", dot: "#d4672a" },
+  { label: "Reads fantasy for the worldbuilding", dot: "#6a3577" },
+];
 
-const fragments = ["SYSTEMS", "PHILOSOPHY", "FANTASY", "COORDINATION", "WORLDBUILDING", "MOVEMENT"];
-
-export function AboutHero() {
+export function Hero() {
   return (
-    <section
-      data-header-theme="light"
-      className="relative overflow-hidden bg-[#EAE6DF] px-6 pt-32 pb-24 md:px-12"
-    >
-      {/* Ambient Color Fields */}
-      <div className="absolute left-[-10%] top-[-10%] h-[420px] w-[420px] rounded-full bg-[#8DAA91]/10 blur-3xl" />
-      <div className="absolute bottom-[-20%] right-[-10%] h-[500px] w-[500px] rounded-full bg-[#6E7FA3]/10 blur-3xl" />
-
-      {/* Structural Rules */}
-      <div className="absolute top-0 left-1/3 h-full w-px bg-black/[0.04]" />
-      <div className="absolute top-0 left-2/3 h-full w-px bg-black/[0.04]" />
-
-      <div className="relative mx-auto max-w-7xl">
-        {/* Main Layout */}
-        <div className="grid gap-20 md:grid-cols-[1.1fr_0.9fr]">
-          {/* Left Column */}
-          <div className="max-w-4xl">
-            <h1 className="max-w-4xl text-[3rem] font-medium leading-[1.02] tracking-[-0.05em] text-black/90 md:text-[5.8rem]">
-              Systems are only one part of how I see the world.
-            </h1>
-
-            <div className="mt-10 max-w-2xl space-y-6">
-              <p className="text-xl font-light leading-relaxed text-black/65">
-                Outside operational systems and architectural thinking, I am deeply interested in
-                philosophy, fiction, movement, narrative structures, exploration, and the way people
-                coordinate around ideas.
-              </p>
-
-              <p className="max-w-xl text-sm leading-relaxed text-black/45">
-                The same curiosity that drives my interest in information flow and organizational
-                systems also appears in fantasy worlds, process philosophy, travel, dance, and the
-                strange ways humans create meaning collectively.
-              </p>
-            </div>
-
-            {/* CTA */}
-            <div className="mt-14">
-              <Link
-                href="#personal-fragments"
-                className="group inline-flex items-center gap-3 text-sm text-black/50 transition-colors hover:text-black"
-              >
-                Explore Personal Fragments
-                <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-y-0.5 group-hover:translate-x-0.5" />
-              </Link>
-            </div>
-          </div>
-
-          {/* Right Column */}
-          <div className="flex flex-col justify-between">
-            {/* Fragment Grid */}
-            <div>
-              <span className="mb-8 block font-mono text-[10px] tracking-[0.2em] text-black/22">
-                CURRENT_OBSESSIONS
-              </span>
-
-              <div className="flex flex-wrap gap-3">
-                {fragments.map((fragment) => (
-                  <div
-                    key={fragment}
-                    className="rounded-full border border-black/[0.08] bg-white/40 px-4 py-2 backdrop-blur-sm"
-                  >
-                    <span className="font-mono text-[10px] tracking-[0.16em] text-black/55">
-                      {fragment}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Observation Block */}
-            <div className="mt-24 rounded-[28px] border border-black/[0.08] bg-white/40 p-8 backdrop-blur-sm">
-              <span className="mb-5 block font-mono text-[10px] tracking-[0.2em] text-black/25">
-                PERSONAL_OBSERVATION
-              </span>
-
-              <p className="text-lg font-light leading-relaxed text-black/68">
-                I am less interested in mastering a single discipline, and more interested in
-                understanding how seemingly unrelated systems — technical, human, philosophical, or
-                fictional — begin to mirror each other under enough complexity.
-              </p>
-            </div>
-          </div>
+    <section className="pt-10 pb-8 sm:pt-14 sm:pb-10 lg:pt-20 lg:pb-12">
+      <Wrap>
+        <div className="mb-8 flex items-center gap-[0.8rem]">
+          <i aria-hidden="true" className="node-mark border-[#d4672a] bg-[#d4672a]" />
+          <Label>A-00 · About</Label>
         </div>
-      </div>
+        <h1 className="m-0 max-w-[66rem] font-serif text-[2.5rem] font-normal leading-[1.06] tracking-[-0.02em] sm:text-[3.5rem] sm:leading-[1.05] lg:text-[5rem] lg:leading-[1.03]">
+          The best-coordinated system I know has two people,{" "}
+          <em className="text-[#d4672a]">no plan</em> and no words.
+        </h1>
+        <p className="mt-8 mb-[2.4rem] max-w-[40rem] font-serif text-[1.15rem] leading-[1.4] text-ink-2 sm:text-[1.3rem] lg:max-w-[46rem] lg:text-[1.6rem]">
+          I’m Shreyas, a data and systems engineer in Kolkata. Before software, I studied how
+          ecological networks collapse. Outside it, I dance. This page is about the parts of my life
+          that taught me how to build.
+        </p>
+        <ul className="m-0 flex list-none flex-wrap gap-[0.7rem] p-0">
+          {FACTS.map((f) => (
+            <li
+              key={f.label}
+              className="flex items-center gap-[0.6rem] border border-ink px-4 py-[0.55rem] text-[0.95rem] font-medium"
+            >
+              <i
+                aria-hidden="true"
+                className="node-mark"
+                style={{ borderColor: f.dot, background: f.dot }}
+              />
+              {f.label}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-[2.4rem] sm:mt-12 lg:mt-16">
+          <HeroNarrow className="block w-full sm:hidden" />
+          <HeroMedium className="hidden w-full sm:block lg:hidden" />
+          <HeroWide className="hidden w-full lg:block" />
+        </div>
+      </Wrap>
     </section>
   );
 }

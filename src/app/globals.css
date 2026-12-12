@@ -47,6 +47,7 @@
   --color-alert: #c8102e;
   --color-bone: #e6e1d6;
   --color-dark-label: #aaa497;
+  --color-dark-body: #c9c4b8;
 
   /* Two layout breakpoints: tablet from 640px, desktop from 1100px. */
   --breakpoint-lg: 68.75rem;
@@ -284,13 +285,56 @@
   }
 }
 
+/* Work page: quicker entrance, plus the two "sweep" gates in the version figures */
+.draw-out-fast {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1s ease-out 0.6s forwards;
+}
+.fade-gate-fast {
+  opacity: 0;
+  animation: fade-in 0.4s ease-out 0.9s forwards;
+}
+.sweep-x {
+  animation: sweep-x 6s ease-in-out 1s infinite alternate;
+}
+.sweep-y {
+  animation: sweep-y 6s ease-in-out 1s infinite alternate;
+}
+
+/* About page: slower line draw, staggered, with a late-fading keystone and a swaying path */
+.about-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 2.4s cubic-bezier(0.3, 0.6, 0.3, 1) forwards;
+}
+.about-delay-2 { animation-delay: 0.25s; }
+.about-delay-3 { animation-delay: 0.5s; }
+.about-delay-4 { animation-delay: 0.75s; }
+.about-fade {
+  animation: about-fade 3.4s ease-in-out 1s infinite alternate;
+}
+.about-fade.about-late {
+  animation-delay: 1.6s;
+}
+.about-sway {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: about-sway 6s ease-in-out infinite alternate;
+}
+
+@keyframes sweep-x { 0%, 30% { transform: translateX(0); } 70%, 100% { transform: translateX(260px); } }
+@keyframes sweep-y { 0%, 30% { transform: translateY(0); } 70%, 100% { transform: translateY(60px); } }
+@keyframes about-fade { 0%, 35% { opacity: 1; } 70%, 100% { opacity: 0.08; } }
+@keyframes about-sway { to { transform: rotate(4deg); } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes fade-in { to { opacity: 1; } }
 @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes keystone { 0%, 30% { opacity: 1; } 70%, 100% { opacity: 0.1; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .draw-line, .draw-out, .fade-gate, .keystone-gone {
+  .draw-line, .draw-out, .fade-gate, .keystone-gone, .draw-out-fast, .fade-gate-fast,
+  .sweep-x, .sweep-y, .about-line, .about-fade, .about-sway {
     animation: none;
     stroke-dashoffset: 0;
     opacity: 1;

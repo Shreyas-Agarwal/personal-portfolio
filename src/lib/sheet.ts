@@ -23,6 +23,8 @@ export interface SheetMeta {
   closing: string;
   /** Whether the footer repeats the sheet code ("Sheet H-00 · Revision …") */
   showCodeInFooter: boolean;
+  /** Whether the footer opens with the node-stroke-gate rule (About does not) */
+  footerRule: boolean;
 }
 
 const DEFAULT_CLOSING = "Building something that has to keep working? Let’s talk.";
@@ -33,7 +35,15 @@ const sheet = (
   nav: NavKey | null,
   closing: string,
   showCodeInFooter = false,
-): SheetMeta => ({ sheet: `${code} · ${name}`, code, nav, closing, showCodeInFooter });
+  footerRule = true,
+): SheetMeta => ({
+  sheet: `${code} · ${name}`,
+  code,
+  nav,
+  closing,
+  showCodeInFooter,
+  footerRule,
+});
 
 export function getSheetMeta(pathname: string): SheetMeta {
   const path = pathname.replace(/\/+$/, "") || "/";
@@ -46,6 +56,7 @@ export function getSheetMeta(pathname: string): SheetMeta {
       "about",
       "Want to compare notes on systems, or on salsa? Either works.",
       true,
+      false,
     );
   if (path === "/works") return sheet("W-00", "Register", "work", DEFAULT_CLOSING, true);
   if (path.startsWith("/works/") && !path.startsWith("/works/publications"))

@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { RegMark, SectionRule, Stroke, Wrap } from "@/components/ui/sheet-marks";
 import { getSheetMeta, REVISION } from "@/lib/sheet";
+import { cn } from "@/lib/utils";
 
 const EMAIL = "shreyas.agarwal31@gmail.com";
 const GITHUB = "https://github.com/Shreyas-Agarwal";
@@ -14,9 +15,15 @@ export function Footer() {
   const meta = getSheetMeta(pathname);
 
   return (
-    <footer id="contact" className="pt-14 pb-8 sm:pt-16 sm:pb-12 lg:pt-[5.5rem] print:hidden">
+    <footer
+      id="contact"
+      className={cn(
+        "pt-14 pb-8 sm:pt-16 sm:pb-12 print:hidden",
+        meta.footerRule ? "lg:pt-[5.5rem]" : "pt-16 lg:pt-24",
+      )}
+    >
       <Wrap>
-        <SectionRule />
+        {meta.footerRule && <SectionRule />}
         <h2 className="max-w-[50rem] font-serif text-[2.3rem] font-normal leading-[1.1] tracking-[-0.015em] sm:text-[2.8rem] lg:text-[4rem] lg:leading-[1.08]">
           {meta.closing}
         </h2>
