@@ -14,7 +14,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { parseTocHeadings } from "./toc";
+import { parseTocHeadings, withoutRepeatedTitle } from "./toc";
 import type {
   PublicationArticle,
   PublicationDocument,
@@ -155,8 +155,10 @@ export async function loadPublicationDocument(
     readingTime,
   };
 
-  // TOC from the actual MDX source
-  const toc = parseTocHeadings(source_content);
+  const title = current.href === "" ? manifest.title : current.title;
+
+  // TOC from the MDX body as it will be rendered
+  const toc = parseTocHeadings(withoutRepeatedTitle(source_content, title));
 
   // Prev / next navigation from flattened sections
   const currentIndex = flat.findIndex((s) => s.id === current.id);
@@ -166,7 +168,7 @@ export async function loadPublicationDocument(
   return {
     manifest: resolvedManifest,
     current,
-    source: fileContent, // full MDX including frontmatter (passed to next-mdx renderer)
+    source: withoutRepeatedTitle(fileContent, title), // MDX with frontmatter, for next-mdx
     frontmatter,
     toc,
     prev,

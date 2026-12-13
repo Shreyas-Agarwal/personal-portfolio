@@ -24,14 +24,15 @@ import { plexMono, serif } from "@/lib/fonts";
 // Headings
 // ─────────────────────────────────────────────────────────────────────────────
 
+// The page header's title is the page's h1, so an h1 in the body is rendered as a section heading.
 export function PubH1({ children, id }: { children?: ReactNode; id?: string }) {
   return (
-    <h1
+    <h2
       id={id}
       className={`${serif.className} mt-12 mb-4 text-[2.4rem] font-normal leading-[1.1] tracking-[-0.01em] text-ink scroll-mt-24`}
     >
       {children}
-    </h1>
+    </h2>
   );
 }
 
