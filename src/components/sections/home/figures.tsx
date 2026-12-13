@@ -557,7 +557,7 @@ export function WorkMapWide({ className }: FigureProps) {
             Network collapse
           </text>
         </a>
-        <Link href="/works" className="map-node">
+        <Link href="/works#l01" className="map-node">
           <circle cx="84" cy="340" r="11" fill="#f4f1ea" stroke="#161616" strokeWidth="1.6" />
           <text x="84" y="374" fontWeight="600">
             L-01
@@ -694,7 +694,7 @@ export function WorkMapNarrow({ className }: FigureProps) {
             Networks
           </text>
         </a>
-        <Link href="/works">
+        <Link href="/works#l01">
           <circle cx="46" cy="470" r="12" fill="#f4f1ea" stroke="#161616" strokeWidth="1.6" />
           <text x="46" y="504" fontWeight="600">
             L-01

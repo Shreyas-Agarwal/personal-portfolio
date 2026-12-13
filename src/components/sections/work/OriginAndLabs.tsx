@@ -4,8 +4,9 @@ import { NetworkNarrow, NetworkWide } from "./figures";
 const LABS = [
   {
     tag: "L-01 · Transit Intelligence",
-    title: "Real-time transit observability",
-    body: "Live public-transit feeds treated as a system to monitor, not just a map to draw.",
+    title: "Weak points and knock-on delays",
+    body: "Zurich’s scheduled public transport treated as a system: what it cannot lose, and how a delay spreads.",
+    href: "#l01",
   },
   {
     tag: "L-01 · Go Event Lab",
@@ -53,6 +54,11 @@ export function OriginAndLabs() {
                 {l.title}
               </h3>
               <p className="m-0 text-[0.98rem] text-dark-body">{l.body}</p>
+              {l.href && (
+                <a href={l.href} className="label mt-[0.8rem] inline-block underline">
+                  Read sheet L-01 ↓
+                </a>
+              )}
             </div>
           ))}
         </div>

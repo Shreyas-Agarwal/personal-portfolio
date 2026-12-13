@@ -5,6 +5,7 @@ import { CustomerStory } from "@/components/sections/work/CustomerStory";
 import { Hero } from "@/components/sections/work/Hero";
 import { OriginAndLabs } from "@/components/sections/work/OriginAndLabs";
 import { Register } from "@/components/sections/work/Register";
+import { TransitIntelligence } from "@/components/sections/work/TransitIntelligence";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/works" },
@@ -28,6 +29,7 @@ export default function WorksPage() {
       <DeliveredSection />
       <CustomerStory />
       <OriginAndLabs />
+      <TransitIntelligence />
     </>
   );
 }

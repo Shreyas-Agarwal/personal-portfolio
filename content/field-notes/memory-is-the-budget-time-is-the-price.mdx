@@ -1,0 +1,29 @@
+---
+title: "Memory is the budget; time is the price you pay to stay inside it"
+date: 2026-12-13
+tags: ["data", "performance", "polars"]
+excerpt: "A pipeline that ran fine on test data got OOM-killed on the real feed. Fitting it into 3 GB cost almost nothing in time, which says something about where the work was actually going."
+status: published
+---
+
+My transit pipeline passed every test and then, on the real nationwide Swiss timetable, took my whole editor down with it. The Linux OOM killer doesn't negotiate: one of the tables had 49.8 million rows, every column was a string, and my code loaded all ten tables into memory before doing anything with them. Loading alone peaked around 7.5 GB. The first real join pushed it past 9 GB, on a laptop where Firefox and VS Code already held a third of the RAM.
+
+The tests had never caught it because the test fixtures had 2 million rows. Everything about the code was correct at that scale. The design just had a hidden assumption, "the data fits", that nothing ever forced me to state.
+
+The thing I want to write down is how the fixes ranked, because it wasn't what I expected.
+
+**Not loading things was free.** Switching from reading Parquet eagerly to scanning it lazily, and letting each stage pull only the columns it needs, removed the 7.5 GB load peak entirely. It added no time at all. Most of what I was holding in memory, I was never going to use.
+
+**Sorting everything at once was the real cost.** Building the graph means ordering each trip's stops and pairing consecutive ones, which meant sorting all 50 million rows globally. Even with a streaming engine that took 8 GB; at 6 GB it died. The fix was to split the trips into 16 buckets by hash and process one bucket at a time. A trip's rows all land in the same bucket, so pairing consecutive stops stays exact. Peak memory dropped to about 3 GB.
+
+The price was that the data gets scanned 16 times instead of once. I measured it: 10 seconds one-shot, 13 seconds bucketed. I had braced for a real tradeoff and got a rounding error. Memory dropped by more than half and runtime went up by 30%.
+
+**Don't carry what you've already written.** The last gap was dumb. After writing the Silver tables to disk, the pipeline still held them in memory while building the graph, about 1.5 GB of frames nobody would read again. Dropping them before the graph step is what got the full run under the limit.
+
+A few things I'd carry to the next one.
+
+Time and memory only trade off along the part of the work that is actually bounded by one of them. Sorting 50M rows is memory-bound, so chunking it converts memory into passes, and passes over local Parquet are cheap. If the same stage had been compute-bound, chunking would have just been slower.
+
+Set a hard cap and test under it. I ran every experiment under `systemd-run -p MemoryMax=3G`, so an overrun killed only that process. Without it, each failed experiment would have been another crashed desktop. A limit you can't enforce is a suggestion.
+
+And the new test that mattered wasn't a memory test. It was an equivalence test: the bucketed graph must match a plain one-pass computation on data where trips and routes straddle buckets. It caught a real bug in my merge step, where exploding route lists duplicated the trip counts. Optimizing for memory is mostly a way of rewriting code that already worked, so the safest thing you can have in hand is proof that the output didn't change.
