@@ -5,7 +5,7 @@ import { RegMark, SectionRule, Stroke, Wrap } from "@/components/ui/sheet-marks"
 import { getSheetMeta, REVISION } from "@/lib/sheet";
 import { cn } from "@/lib/utils";
 
-const EMAIL = "shareyas@agarwal.systems";
+const EMAIL = "shreyas@agarwal.systems";
 const GITHUB = "https://github.com/Shreyas-Agarwal";
 const LINKEDIN = "https://www.linkedin.com/in/shreyasagarwal01/";
 
