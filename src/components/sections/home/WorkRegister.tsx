@@ -57,7 +57,7 @@ const ENTRIES: Entry[] = [
     category: "Labs",
     title: "Transit Intelligence, Go Event Lab, Lakehouse Lab",
     chip: "R&D",
-    href: "/works",
+    href: "/works#l01",
   },
   {
     code: "W-01",

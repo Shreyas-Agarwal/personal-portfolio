@@ -158,7 +158,7 @@ export function TimelineWide({ className }: FigureProps) {
             N-01
           </text>
         </a>
-        <a href="#n01" className="map-node">
+        <a href="#l01" className="map-node">
           <circle cx="1330" cy="30" r="10" fill="#f4f1ea" stroke="#161616" strokeWidth="1.6" />
           <text
             x="1330"
@@ -329,7 +329,7 @@ export function TimelineMedium({ className }: FigureProps) {
             N-01
           </text>
         </a>
-        <a href="#n01" className="map-node">
+        <a href="#l01" className="map-node">
           <circle cx="722" cy="30" r="10" fill="#f4f1ea" stroke="#161616" strokeWidth="1.6" />
           <text
             x="722"

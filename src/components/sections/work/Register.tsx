@@ -68,7 +68,7 @@ const ENTRIES: Array<{
   },
   {
     code: "L-01",
-    href: "#n01",
+    href: "#l01",
     title: "Transit Intelligence, Go Event Lab, Lakehouse Lab",
     chip: "R&D",
   },
