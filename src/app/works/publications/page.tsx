@@ -9,6 +9,7 @@ import {
 } from "@/components/sections/writing/PublicationsBrowser";
 import { Label, Wrap } from "@/components/ui/sheet-marks";
 import { WritingTabs } from "@/components/writing/WritingTabs";
+import { openGraph } from "@/lib/og/metadata";
 import { getAllArticles, getAllPublications } from "@/lib/publication/loader";
 
 export const metadata: Metadata = {
@@ -16,10 +17,11 @@ export const metadata: Metadata = {
   title: "Publications",
   description:
     "Engineering case studies, technical specifications, and research notes on data systems, local-first computing, and architecture.",
-  openGraph: {
+  openGraph: openGraph({
+    url: "/works/publications",
     title: "Publications | Shreyas Agarwal",
     description: "Case studies, technical specifications, and architectural essays.",
-  },
+  }),
 };
 
 const monthYear = (iso: string) =>

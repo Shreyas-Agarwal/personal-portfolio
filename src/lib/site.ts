@@ -2,6 +2,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://agarwal.sy
   /\/$/,
   "",
 );
+export const SITE_HOST = new URL(SITE_URL).host;
 export const SITE_NAME = "Shreyas Agarwal";
 export const SITE_DESCRIPTION =
   "Portfolio and research archive of Shreyas Agarwal, specializing in data systems, operational architecture, and backend engineering.";
