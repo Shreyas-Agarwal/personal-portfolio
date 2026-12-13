@@ -1,0 +1,36 @@
+---
+title: "Ten times the data, the same 3 GB: scale breaks what you hold, not what you stream"
+date: 2026-12-13
+tags: ["data", "performance", "polars"]
+excerpt: "Going from one city to a whole country looked like it needed a new architecture. Measuring first showed the batch already fit; what didn't fit was everything that holds the full result."
+status: draft
+---
+
+After [fitting my transit pipeline into 3 GB](/writing/field-notes/memory-is-the-budget-time-is-the-price), the next step was the whole of Switzerland instead of one city, with any city selectable. My first reaction was that the 3 GB budget was finished and the architecture had to change: a bigger engine, maybe a database.
+
+Before arguing about it, I measured. The national feed has 49.75 million stop events and 3.05 million trips. I grouped every trip into its stop pattern, the ordered list of platforms it calls at, using the same 16 hash buckets as before, under the same hard cap. It took 6 seconds.
+
+That reframed the whole discussion. The pipeline had been scanning the national feed all along: validation and graph construction already read every one of those rows to build the Zurich network. Streaming over the input was never the problem.
+
+**What breaks is whatever holds the full result.** Reading the code with that in mind, the list of places that would not survive was short and specific:
+
+- one step that collects the filtered stop events into a single in-memory table;
+- an API that builds an object for every trip running on a given day;
+- a browser that would be asked to animate a whole country;
+- a centrality algorithm that is exact only up to 2,000 stations.
+
+Streaming cost grows with the input and stays bounded by the chunk. Holding cost grows with the output. A city's output was small enough that holding it never showed up as a design decision. At national scale, each of those four becomes one.
+
+**The fix was a representation, not infrastructure.** Those 3.05 million trips follow only 103,630 distinct patterns, about thirty times fewer. Store the pattern once and each trip as a pointer plus its times, and "every trip in this city today" stops being a scan over 50 million rows. It becomes a lookup in a small table. I had seriously considered adding DuckDB for its spill-to-disk joins, but once the data had the right shape there was nothing left for it to spill.
+
+The same idea decided how cities work. If every city is a separate pipeline output, storage and run time grow with the number of cities. If the national network is built once and a city is a boundary applied when someone asks for it, adding a city costs a config entry.
+
+**Turn the trick into a layout.** The bucketing that got the first version under 3 GB was something every stage redid for itself, re-scanning the full table once per bucket. Writing the stop events partitioned by that same bucket turns a workaround into the storage format: each later stage reads one partition and never sees the rest.
+
+A few things I'd keep.
+
+Measure before the architecture debate. Ten minutes of measurement turned "the architecture can't take this" into four named places in the code, which is a far better argument to have.
+
+Keep the limit as a design budget, not just a fact about the machine. 3 GB started as "what my laptop survives". It is now a rule for the pipeline, because a job that streams within a fixed budget takes the next, bigger network without a rewrite, and a job that relies on the machine being big enough does not.
+
+And when something doesn't fit, ask what is being held and whether it needs to be. Last time the answer was tables I'd already written. This time it was three million trips that were really a hundred thousand patterns.
