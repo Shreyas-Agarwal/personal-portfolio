@@ -94,8 +94,9 @@ export function TransitIntelligence() {
           body: (
             <>
               <span className="hl">43 of 1,528 stations</span> are single points of failure,
-              counting walks up to 250 m. In simulation, 53% of 5-minute holds in the morning peak
-              make no other trip late. At 8 minutes, only 21% do.
+              counting walks up to 250 m. Those 1,528 are the connected weekday network, out of
+              1,580 stations in all. In simulation, 53% of 5-minute holds in the morning peak make
+              no other trip late. At 8 minutes, only 21% do.
             </>
           ),
         },
@@ -103,7 +104,7 @@ export function TransitIntelligence() {
           label: "Not built",
           marker: "not-built",
           muted: true,
-          body: "Live data. All of it comes from the scheduled timetable for the year that ended on 12/12/2026, with no signals, track layout or passengers. Compare places with it; do not predict minutes.",
+          body: "Live data. All of it comes from the scheduled timetable for the year that ended on 12/12/2026 (snapshot of 10/12/2026), with no signals, track layout or passengers. Compare places with it; do not predict minutes.",
         },
       ]}
       figure={{
