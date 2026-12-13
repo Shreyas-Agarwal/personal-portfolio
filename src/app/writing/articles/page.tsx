@@ -4,6 +4,7 @@ import { IndexHero } from "@/components/sections/writing/IndexHero";
 import { plural, programOf } from "@/components/sections/writing/lib";
 import { Wrap } from "@/components/ui/sheet-marks";
 import { WritingTabs } from "@/components/writing/WritingTabs";
+import { openGraph } from "@/lib/og/metadata";
 import { getAllArticles, getAllPublications } from "@/lib/publication/loader";
 
 export const metadata: Metadata = {
@@ -11,11 +12,12 @@ export const metadata: Metadata = {
   title: "Articles",
   description:
     "Every individual article and chapter from every publication series, listed and searchable on its own.",
-  openGraph: {
+  openGraph: openGraph({
+    url: "/writing/articles",
     title: "Articles | Shreyas Agarwal",
     description:
       "Every individual article and chapter from every publication series, listed and searchable on its own.",
-  },
+  }),
 };
 
 export default function ArticlesPage() {

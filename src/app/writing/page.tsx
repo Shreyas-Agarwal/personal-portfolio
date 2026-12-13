@@ -8,17 +8,19 @@ import {
   ThreeWaysIn,
 } from "@/components/sections/writing/Library";
 import { WritingTabs } from "@/components/writing/WritingTabs";
+import { openGraph } from "@/lib/og/metadata";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/writing" },
   title: "Writing",
   description:
     "Publications, individual articles, and Field Notes — finished essays and ideas still in motion.",
-  openGraph: {
+  openGraph: openGraph({
+    url: "/writing",
     title: "Writing | Shreyas Agarwal",
     description:
       "Publications, individual articles, and Field Notes — finished essays and ideas still in motion.",
-  },
+  }),
 };
 
 export default function WritingPage() {

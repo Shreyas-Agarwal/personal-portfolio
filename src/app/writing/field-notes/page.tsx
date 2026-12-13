@@ -6,16 +6,18 @@ import { WritingTabs } from "@/components/writing/WritingTabs";
 import { getAllFieldNotes } from "@/lib/field-notes/loader";
 import { getNoteStage } from "@/lib/field-notes/stage";
 import type { FieldNoteStage } from "@/lib/field-notes/types";
+import { openGraph } from "@/lib/og/metadata";
 import { getAllPublications } from "@/lib/publication/loader";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/writing/field-notes" },
   title: "Field Notes",
   description: "Short, unfinished observations from engineering, product, and systems work.",
-  openGraph: {
+  openGraph: openGraph({
+    url: "/writing/field-notes",
     title: "Field Notes | Shreyas Agarwal",
     description: "Short, unfinished observations from engineering, product, and systems work.",
-  },
+  }),
 };
 
 export default function FieldNotesPage() {

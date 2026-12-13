@@ -8,12 +8,12 @@ const ROWS: Array<{ label: string; color?: string; body: React.ReactNode }> = [
   {
     label: "Dancing",
     color: "#8a3d12",
-    body: "[The style, and what you are working on, in one line]",
+    body: "Salsa, on the social floor and in competition.",
   },
   {
     label: "Reading",
     color: "#3e1d47",
-    body: "[A book, and the one thing you like about its world]",
+    body: "Fantasy, starting with the map at the front: who collects the taxes, and why the border sits there.",
   },
   {
     label: "Learning",

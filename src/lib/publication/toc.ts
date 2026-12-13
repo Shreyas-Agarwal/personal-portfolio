@@ -27,6 +27,16 @@ export function slugifyHeading(text: string): string {
 }
 
 /**
+ * Drops a body's opening `# heading` when it only repeats the title the page header shows.
+ * A heading that says something different stays, and renders as an h2.
+ */
+export function withoutRepeatedTitle(source: string, title: string): string {
+  return source.replace(/^# +(.+?)[ \t]*\r?\n/m, (line, heading: string) =>
+    heading.toLowerCase() === title.trim().toLowerCase() ? "" : line,
+  );
+}
+
+/**
  * Parses H1–H4 headings from raw MDX source.
  * Skips headings inside fenced code blocks.
  */

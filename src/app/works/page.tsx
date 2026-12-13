@@ -6,17 +6,19 @@ import { Hero } from "@/components/sections/work/Hero";
 import { OriginAndLabs } from "@/components/sections/work/OriginAndLabs";
 import { Register } from "@/components/sections/work/Register";
 import { TransitIntelligence } from "@/components/sections/work/TransitIntelligence";
+import { openGraph } from "@/lib/og/metadata";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/works" },
   title: "Works",
   description:
     "Pipelines, engines and agents in production, one published customer story, and the research underneath.",
-  openGraph: {
+  openGraph: openGraph({
+    url: "/works",
     title: "Works | Shreyas Agarwal",
     description:
       "What I’ve built, filed by the problem it solved: data pipelines, a browser-native analytics engine, versioned quantities, and agents with a person at the gate.",
-  },
+  }),
 };
 
 export default function WorksPage() {

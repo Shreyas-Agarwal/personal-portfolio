@@ -49,6 +49,7 @@ import { PublicationShell } from "@/components/publication/PublicationShell/Publ
 import { PublicationSidebar } from "@/components/publication/PublicationSidebar/PublicationSidebar";
 import { PublicationTOC } from "@/components/publication/PublicationTOC/PublicationTOC";
 import { Comments } from "@/components/shared/Comments";
+import { openGraph } from "@/lib/og/metadata";
 import { accessCookieName, isValidAccessToken } from "@/lib/publication/access";
 import {
   getAllPublications,
@@ -88,7 +89,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description,
       // ?view=text and ?sidebar=false are the same page: one canonical URL.
       alternates: { canonical: path },
-      openGraph: {
+      openGraph: openGraph({
+        card: path,
+        alt: title,
         type: "article",
         title,
         description,
@@ -96,7 +99,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         publishedTime: doc.manifest.date,
         authors: [doc.manifest.author ?? AUTHOR],
         tags: doc.manifest.domains,
-      },
+      }),
     };
   } catch (err) {
     console.error("METADATA LOAD ERROR:", err);

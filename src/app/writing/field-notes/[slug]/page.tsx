@@ -12,6 +12,7 @@ import { Wrap } from "@/components/ui/sheet-marks";
 import { WritingTabs } from "@/components/writing/WritingTabs";
 import { getAllFieldNotes, getFieldNote } from "@/lib/field-notes/loader";
 import { getNoteStage } from "@/lib/field-notes/stage";
+import { openGraph } from "@/lib/og/metadata";
 import { getAllPublications } from "@/lib/publication/loader";
 import { AUTHOR, absolute } from "@/lib/site";
 
@@ -28,14 +29,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: note.title,
       description: note.excerpt,
       alternates: { canonical: path },
-      openGraph: {
+      openGraph: openGraph({
+        card: path,
+        alt: note.title,
         type: "article",
         title: note.title,
         description: note.excerpt,
         url: path,
         publishedTime: note.date,
         tags: note.tags,
-      },
+      }),
     };
   } catch {
     return { title: "Not Found" };

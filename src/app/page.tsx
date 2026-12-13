@@ -6,17 +6,18 @@ import { Stats } from "@/components/sections/home/Stats";
 import { Tiles } from "@/components/sections/home/Tiles";
 import { WorkRegister } from "@/components/sections/home/WorkRegister";
 import { WritingTeaser } from "@/components/sections/home/WritingTeaser";
+import { openGraph } from "@/lib/og/metadata";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
-  title: "Home",
   description:
     "Product and Data Engineer building decision engines, automation pipelines, and platforms that keep operating under real-world constraints.",
-  openGraph: {
-    title: "Home | Shreyas Agarwal",
+  openGraph: openGraph({
+    url: "/",
+    title: "Shreyas Agarwal | Data & Systems Engineer",
     description:
       "Decision engines, data pipelines, AEC platforms. Case studies, simulations, and research.",
-  },
+  }),
 };
 
 export default function Home() {

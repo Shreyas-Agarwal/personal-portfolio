@@ -11,7 +11,6 @@ interface Entry {
   live?: boolean;
   /** In-page anchors stay plain; routes use next/link. Absent = not a link. */
   href?: string;
-  placeholder?: boolean;
 }
 
 const ENTRIES: Entry[] = [
@@ -48,9 +47,9 @@ const ENTRIES: Entry[] = [
   {
     code: "C-01",
     category: "Consulting",
-    title: "[Consulting: the problem, not the client]",
-    chip: "[ ]",
-    placeholder: true,
+    title: "DLF’s move to Autodesk Construction Cloud, presented at AU 2025",
+    chip: "Published",
+    href: "/works#c01",
   },
   {
     code: "L-01",
@@ -126,12 +125,7 @@ export function WorkRegister() {
                   <span className="label mb-[0.4rem] flex items-center gap-[0.6rem]">
                     {e.code} · {e.category}
                   </span>
-                  <span
-                    className={cn(
-                      "mb-2 block font-serif text-[1.2rem] leading-[1.3]",
-                      e.placeholder && "text-ink-4",
-                    )}
-                  >
+                  <span className="mb-2 block font-serif text-[1.2rem] leading-[1.3]">
                     {e.title}
                   </span>
                   <Chip entry={e} />
@@ -152,9 +146,7 @@ export function WorkRegister() {
                   )}
                 >
                   <span className="label !text-ink">{e.code}</span>
-                  <span className={cn("font-serif text-[1.2rem]", e.placeholder && "text-ink-4")}>
-                    {e.title}
-                  </span>
+                  <span className="font-serif text-[1.2rem]">{e.title}</span>
                   <Chip entry={e} />
                 </EntryLink>
               </li>
