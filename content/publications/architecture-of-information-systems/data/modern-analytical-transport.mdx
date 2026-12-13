@@ -61,7 +61,9 @@ for row in cursor.fetchmany(1000):
 
 # ADBC: the result set streams in as Arrow record batches — already columnar,
 # already in the client's memory in the format it will actually be used in
-reader = adbc_connection.execute_query("SELECT region, revenue FROM gold_revenue")
+cursor = adbc_connection.cursor()
+cursor.execute("SELECT region, revenue FROM gold_revenue")
+reader = cursor.fetch_record_batch()
 for batch in reader:  # pyarrow.RecordBatch — no row reconstruction needed
     process_batch(batch)
 ```

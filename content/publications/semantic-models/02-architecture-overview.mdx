@@ -79,10 +79,10 @@ interface ExecutionPipeline {
   userQuery: string;
   
   // Step 1: Disambiguate concepts using Prompt View
-  resolveConcepts(query: string): Promise<SemanticConcept[]>;
+  resolveConcepts(query: string): Promise<SemanticEntity[]>;
   
   // Step 2: Build deterministic SQL via Planner View
-  buildExecutableQuery(concepts: SemanticConcept[]): Promise<ExecutableQuery>;
+  buildExecutableQuery(concepts: SemanticEntity[]): Promise<ExecutableQuery>;
 }
 ```
 

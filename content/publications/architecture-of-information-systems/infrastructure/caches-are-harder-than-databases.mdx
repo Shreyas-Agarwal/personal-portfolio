@@ -80,6 +80,20 @@ changeStream.on('CustomerStatusChanged', async (event) => {
 });
 ```
 
+Deleting on an event does not by itself close the write-then-read race described above: a read that hits a lagging replica just after the delete can put the old value straight back. To close it, have invalidation record how new a fill must be, and reject anything older.
+
+```typescript filename="versioned-fill.ts"
+// On invalidation: remember the version that made the entry stale.
+await cache.set(`${key}:floor`, event.version);
+await cache.del(key);
+
+// On fill: accept only a row at least that new. The comparison and the
+// write must be one atomic step (in Redis, a Lua script).
+await cache.setIfAtLeast(key, `${key}:floor`, row.version, row);
+```
+
+Reading from the primary when filling also works, at the price of the load the replicas were there to absorb. A delayed second delete narrows the window without closing it.
+
 ---
 
 ## Queue Pressure's Quieter Cousin
@@ -95,7 +109,7 @@ There's a useful parallel to draw from **[a couple of chapters back](gateway-bac
 
 ## A More Important Lesson
 
-This article is not really about Redis or Memcached. It is about which side of a boundary is allowed to be wrong for a little while. This series has drawn that same line repeatedly, under different names: operational truth versus historical truth, the canonical model versus the vendor schema, the cache versus the source it's shadowing. Every one of those boundaries asks the same underlying question — when two representations of the same information can disagree, which one does the system trust, and for how long is the other one allowed to keep lying convincingly before it's corrected.
+The choice between Redis and Memcached matters less than which side of a boundary is allowed to be wrong for a little while. This series has drawn that same line repeatedly, under different names: operational truth versus historical truth, the canonical model versus the vendor schema, the cache versus the source it's shadowing. Every one of those boundaries asks the same underlying question — when two representations of the same information can disagree, which one does the system trust, and for how long is the other one allowed to keep lying convincingly before it's corrected.
 
 A database answers that question with decades of formal consistency guarantees. A cache answers it with whatever invalidation strategy someone happened to implement on a Tuesday. That gap is the entire reason caches are harder than the databases they sit in front of — not because the technology is more complex, but because the guarantees are almost always weaker than they look, right up until they're the reason a number was wrong.
 

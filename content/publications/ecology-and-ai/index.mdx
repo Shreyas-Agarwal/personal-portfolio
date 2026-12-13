@@ -12,7 +12,7 @@ readingTime: 10 min
 When most people think about intelligence, they imagine a brain: a centralized system, a decision-maker, something that observes the world, processes information, and produces behavior. Ecological systems do not work this way. A forest has no central controller. An ecosystem has no orchestrator. No organism possesses a complete understanding of the system it inhabits. And yet ecosystems adapt to environmental pressure, regulate resource flow, reorganize after disruption, maintain dynamic stability, distribute energy efficiently, and continuously evolve under changing conditions.
 
 <Callout type="note">
-  At sufficiently large scales, ecosystems begin behaving less like collections of organisms and more like distributed computational systems. This is not a metaphor — it is a structural reality emerging from network interactions.
+  At sufficiently large scales, ecosystems begin behaving less like collections of organisms and more like distributed computational systems. The comparison is more than a metaphor: the same network measures can be applied to both.
 </Callout>
 
 ## An Ecosystem Is a Network Before It Is a Landscape
@@ -31,7 +31,7 @@ At first glance, ecosystems do not appear computational. There are no CPUs, no m
 
 Every ecological interaction contains information. A flowering pattern signals pollinator availability. Predator presence alters prey behavior. Nutrient depletion reshapes competition. Climate shifts modify migration dynamics. Organisms continuously sense environmental conditions and update behavior accordingly, and the ecosystem itself becomes a massive distributed information-processing network.
 
-Importantly, no organism needs to understand the entire system — local interactions generate global behavior. This principle appears repeatedly across complex systems: neurons generate consciousness without global awareness, ant colonies optimize foraging without centralized planning, immune systems detect threats without a master controller, and ecosystems regulate themselves through decentralized adaptation. The computation emerges from interaction density.
+Importantly, no organism needs to understand the entire system — local interactions generate global behavior. This principle appears repeatedly across complex systems: individual neurons give rise to cognition without any of them having global awareness, ant colonies optimize foraging without centralized planning, immune systems detect threats without a master controller, and ecosystems regulate themselves through decentralized adaptation. The computation emerges from interaction density.
 
 ## Pollination Networks Are Distributed Coordination Systems
 
@@ -47,9 +47,9 @@ This is structurally similar to failures observed in distributed technological s
 
 One of the most unintuitive findings in ecological network science is that ecosystem stability is often less dependent on raw biodiversity and more dependent on interaction structure. At first glance, this seems counterintuitive — it is natural to assume that more species automatically means greater resilience. But ecological systems repeatedly demonstrate that the organization of interactions frequently matters more than the absolute number of organisms present.
 
-<Evidence n={1}>
-  During computational ecological-network analysis, one of the most striking observations was that fragmentation dynamics correlated far more strongly with interaction connectedness than with simple area size or species count alone. Smaller ecological regions did not necessarily produce weaker systems: network robustness depended more heavily on interaction redundancy, pollinator connectivity, trait diversity, and dependency concentration. Changes in altitude also altered pollinator composition and interaction dynamics significantly, reshaping the structure of the network itself.
-</Evidence>
+<Observation n={2}>
+  During computational ecological-network analysis, one of the most striking observations was that fragmentation dynamics correlated far more strongly with interaction connectedness than with simple area size or species count alone. Smaller ecological regions did not necessarily produce weaker systems: network robustness depended more heavily on interaction redundancy, pollinator connectivity, trait diversity, and dependency concentration. Changes in altitude also altered pollinator composition and interaction dynamics significantly, reshaping the structure of the network itself. Work on food webs points the same way: robustness to species loss rises with connectance ([Dunne et al., 2002](https://doi.org/10.1046/j.1461-0248.2002.00354.x)).
+</Observation>
 
 This is a critical distinction. An ecosystem with fewer species but stronger interaction redundancy can sometimes remain more stable than a larger but weakly connected network. The system behavior changed not simply because organisms changed, but because the topology of interactions changed. This is one of the central ideas in modern network science:
 
@@ -59,7 +59,7 @@ The same principle increasingly appears in technological systems. A distributed 
 
 ## Keystone Species and Critical Infrastructure
 
-Ecology contains a concept known as a keystone species. A keystone species is not necessarily the most abundant organism — its importance comes from network position. Removing a keystone species can destabilize entire ecosystems because too many interactions indirectly depend upon it. The interesting part is that ecosystems often appear stable before collapse begins, because ecological systems contain hidden dependency structures. The visible organism is rarely the true system; the interaction network is.
+Ecology contains a concept known as a keystone species, a term introduced by [Paine (1969)](https://doi.org/10.1086/282586). A keystone species is not necessarily the most abundant organism — its importance comes from network position. Removing a keystone species can destabilize entire ecosystems because too many interactions indirectly depend upon it. The interesting part is that ecosystems often appear stable before collapse begins, because ecological systems contain hidden dependency structures. The visible organism is rarely the true system; the interaction network is.
 
 <Callout type="warning">
   Modern technological infrastructure exhibits similar properties. A cloud provider outage can cascade across thousands of dependent services. A failure in a critical software library can destabilize enormous portions of digital infrastructure. A disruption in global semiconductor supply chains can affect entire industries. The fragility emerges from network topology, not from the individual components themselves.
@@ -69,7 +69,7 @@ This is one of the central lessons ecological systems teach us:
 
 > Resilience is a property of relationships, not merely components.
 
-Ecological-network research repeatedly validates this principle. Species-removal simulations often show that ecosystems do not collapse linearly — some species disappear with minimal system-wide effect, while others trigger disproportionate fragmentation because their interactions stabilize large portions of the network. This is particularly visible in pollination systems, where highly connected pollinator species act as structural bridges between otherwise weakly connected plant communities. Once these bridging interactions disappear, interaction pathways shrink, redundancy decreases, isolated subnetworks emerge, and collapse propagation accelerates.
+Ecological-network research repeatedly validates this principle. Species-removal simulations often show that ecosystems do not collapse linearly — some species disappear with minimal system-wide effect, while others trigger disproportionate fragmentation because their interactions stabilize large portions of the network. In simulations on two large plant-pollinator networks, removing the most-connected pollinators first cost plant diversity the fastest ([Memmott et al., 2004](https://doi.org/10.1098/rspb.2004.2909)). This is particularly visible in pollination systems, where highly connected pollinator species act as structural bridges between otherwise weakly connected plant communities. Once these bridging interactions disappear, interaction pathways shrink, redundancy decreases, isolated subnetworks emerge, and collapse propagation accelerates.
 
 Importantly, this fragmentation is often invisible initially. The ecosystem may still appear biologically diverse while internally becoming structurally fragile. This mirrors many modern computational systems: large infrastructures often appear robust externally while accumulating hidden dependency concentration internally. Cloud ecosystems, distributed AI pipelines, financial systems, and social-information networks increasingly exhibit the same topology-driven fragility dynamics observed in ecological systems.
 
@@ -89,9 +89,9 @@ Traditional engineering usually assumes optimization requires centralized contro
   </Step>
 </Process>
 
-The internet functions this way. Traffic systems function this way. Immune systems function this way. Swarm robotics functions this way. And increasingly, AI systems may begin functioning this way as well.
+Internet routing is a familiar example: no router holds a plan for the whole network, yet traffic finds a way around a failed link because each router reacts to what its neighbours report. AI systems may increasingly work this way too.
 
-## Ecological Collapse Is Often Nonlinear
+## Modelling Ecosystems as Networks
 
 One of the most important developments in modern ecology has been the application of graph theory and network science to ecosystem analysis. Traditionally, ecosystems were often studied descriptively: species lists, population measurements, habitat observations. But network-based ecological modeling revealed something deeper:
 
@@ -99,7 +99,7 @@ One of the most important developments in modern ecology has been the applicatio
 
 Once ecological interactions are represented mathematically as networks, entirely new properties become measurable: centrality, modularity, clustering, fragmentation, robustness, and failure propagation. This transition fundamentally changed how ecological stability is understood. The important insight is that collapse is often not caused by the loss of organisms alone — it is caused by the breakdown of interaction architecture. This is precisely why ecological-network analysis has become increasingly important in understanding biodiversity collapse, pollinator decline, and ecosystem resilience under climate pressure.
 
-## Ecological Collapse Is Often Nonlinear
+## Collapse Arrives Suddenly
 
 One of the most dangerous properties of ecological systems is that collapse is rarely gradual. Ecosystems can appear stable while internally accumulating fragility: interaction redundancy decreases, critical species weaken, dependency concentration increases, and environmental pressure accumulates. Then suddenly, extinction cascades begin, network fragmentation accelerates, and the system reorganizes into an entirely different equilibrium.
 

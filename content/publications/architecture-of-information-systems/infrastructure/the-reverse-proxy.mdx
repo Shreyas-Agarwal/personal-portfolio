@@ -88,7 +88,7 @@ The application never performs this routing — the edge gateway does. Traffic a
 #### 1. Response & Request Buffering
 The proxy reads the full client request payload before passing it to the backend application, and buffers the backend response before streaming it slowly to the client.
 
-#### 2. Load Balancing & Active Health Checking
+#### 2. Load Balancing & Passive Health Checking
 Monitors backend upstream health and dynamically reroutes traffic away from failing or degraded application pods.
 
 ```nginx filename="nginx-gateway.conf"
@@ -104,10 +104,15 @@ upstream backend_cluster {
 server {
     listen 443 ssl http2;
     server_name api.example.com;
+    ssl_certificate     /etc/nginx/tls/fullchain.pem;
+    ssl_certificate_key /etc/nginx/tls/privkey.pem;
 
     location / {
         limit_req zone=api_limit burst=20 nodelay;
         proxy_pass http://backend_cluster;
+        # Both lines are needed for upstream keepalive on most installed versions
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
         proxy_buffering on;
         proxy_buffer_size 8k;
     }
@@ -187,7 +192,7 @@ Reverse proxies continue the same philosophy. Isolation creates stability.
 
 ## A More Important Lesson
 
-This article is not really about Nginx, nor is it about Caddy. It is about trust boundaries. Healthy architectures carefully control how external traffic enters the system. The Internet is unpredictable; applications prefer predictability. The reverse proxy exists to reconcile those realities — it creates a checkpoint between external chaos and internal order. And in doing so, it becomes one of the most important components in modern infrastructure.
+Whether it is Nginx or Caddy, the proxy draws a trust boundary. Healthy architectures carefully control how external traffic enters the system. The Internet is unpredictable; applications prefer predictability. The reverse proxy exists to reconcile those realities — it creates a checkpoint between external chaos and internal order. And in doing so, it becomes one of the most important components in modern infrastructure.
 
 <Callout type="important">
   The reverse proxy is not a networking afterthought — it is the enforcement mechanism for the trust boundary between an unpredictable Internet and a system that depends on predictability to function.

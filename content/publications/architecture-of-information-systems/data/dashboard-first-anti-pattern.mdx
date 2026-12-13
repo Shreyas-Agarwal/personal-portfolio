@@ -76,7 +76,7 @@ Most teams evaluate a proposed Gold table by asking whether it can be built: doe
 Not "what does it display" — what decision, workflow, or automated process consumes it and acts on the result. A retention team pausing at-risk accounts. A finance team closing the books. A pricing engine adjusting a rate. If no one can name the action, the table is not Gold. It is Silver wearing a Gold label, dressed up for a screenshot.
 
 <Callout type="important">
-  A Gold semantic view earns its layer by serving a defined organizational action, not by being queryable or by matching a mockup's exact shape. If you cannot name the decision a table informs, it has not earned Gold — it has only earned to be pretty.
+  A Gold semantic view earns its layer by serving a defined organizational action, not by being queryable or by matching a mockup's exact shape. If you cannot name the decision a table informs, it has not earned Gold — it has only earned the right to be pretty.
 </Callout>
 
 This is a stricter bar than most data teams currently apply, and it will feel restrictive the first few times it's enforced — much like entity-centric modeling felt restrictive compared to the seductive flexibility of a generic schema. The restriction is the point. A Gold layer defined by action, rather than by visualization, has far fewer tables, and every one of them is answerable to a specific owner who can say why it exists.
@@ -106,7 +106,7 @@ This is the same shape of problem this series encountered when **[discussing unb
 
 ## A More Important Lesson
 
-This article is not really about dashboards, nor is it about semantic views. It is about which artifact gets to define the schema: the thing you can see, or the thing you can't. A mockup is visible, concrete, and easy to approve in a meeting. An organizational action — the decision someone makes, the workflow that fires, the process that adjusts — is invisible until you go looking for it, and going looking for it is exactly the step dashboard-first modeling skips.
+The question underneath dashboards and semantic views is which artifact gets to define the schema: the thing you can see, or the thing you can't. A mockup is visible, concrete, and easy to approve in a meeting. An organizational action — the decision someone makes, the workflow that fires, the process that adjusts — is invisible until you go looking for it, and going looking for it is exactly the step dashboard-first modeling skips.
 
 Every architecture this series has examined so far follows the same rule once you know to look for it: the layer that lets the visible, concrete artifact define the schema eventually loses control of its own meaning. The Gold layer is not exempt from that rule simply because it sits at the top of the pipeline instead of the bottom.
 

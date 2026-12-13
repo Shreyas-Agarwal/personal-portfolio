@@ -9,7 +9,7 @@ type: "research-series"
 
 Every production software system is constrained by the physics of information movement: how state is represented, where boundaries are drawn, how schemas evolve, and how underlying infrastructure responds to load.
 
-This publication collects twenty foundational essays organized across two complementary tracks: **Data Architecture** and **Infrastructure Systems**. With Article 20, the series is complete — closing with two synthesis essays that read each track back across everything the other eighteen established.
+This publication collects twenty foundational essays organized across two complementary tracks: **Data Architecture** and **Infrastructure Systems**. With Article 20, the series is complete — closing with two synthesis essays, one for each track, that read it back as a single argument.
 
 <Observation n={1}>
   An operational system is rarely constrained by computation alone. It is constrained by the movement of information between independent representations of reality — from the database record to the reverse proxy buffer.
@@ -49,7 +49,7 @@ Your application code is only a fraction of the runtime system. The network stac
 - **01. Application Code Is Not the System** — Why system availability depends on everything outside your application binary.
 - **02. Dependency Bleed** — How transitively imported dependencies compromise operational boundaries.
 - **03. Modern Memory Leaks** — Unbounded connection pools, context propagation, and silent resource exhaustion.
-- **04. Session State Costs** — The architectural trade-offs between stateful sessions and distributed token validation.
+- **04. Session State Costs** — What it costs to keep session state inside the runtime, and where it should live instead.
 - **05. The 4-Tuple Limit** — Port exhaustion, ephemeral socket limits, and NAT bottlenecks in microservices.
 - **06. The Reverse Proxy Gateway** — Why the reverse proxy is your actual application boundary.
 - **07. Backpressure & Graceful Degradation** — Teaching a gateway to reject legitimate load before an unbounded queue does it for you.

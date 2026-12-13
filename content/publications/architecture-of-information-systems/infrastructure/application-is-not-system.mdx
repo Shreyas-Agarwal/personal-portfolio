@@ -143,7 +143,7 @@ This is surprisingly common. Many incidents initially attributed to application 
 The code becomes the prime suspect simply because it is the most visible component.
 
 <Callout type="failure">
-  If any layer in the request path stalls, the user experiences failure regardless of how clean your application code is — a DNS timeout before the HTTP timeout window expires, TLS handshake latency from expired certificates, untrusted CA chains, or missing SNI headers, or proxy socket starvation when reverse proxy worker threads become saturated waiting on slow backends.
+  If any layer in the request path stalls, the user experiences failure regardless of how clean your application code is — a DNS timeout before the HTTP timeout window expires, TLS handshake failures from expired certificates, untrusted CA chains, or a missing SNI extension, or proxy socket starvation when reverse proxy worker threads become saturated waiting on slow backends.
 </Callout>
 
 <Decision n={1} status="accepted">
@@ -175,7 +175,7 @@ This pattern should be familiar by now. Architectures evolve when responsibiliti
 
 ## Looking Ahead
 
-So far, this series has examined two kinds of boundaries: first, the separation between operational systems and analytical systems, and then the separation between application code and the infrastructure delivering requests to it. The next boundary is less visible but often far more destructive.
+The next boundary is less visible but often far more destructive.
 
 Many modern analytics platforms depend on third-party systems:
 

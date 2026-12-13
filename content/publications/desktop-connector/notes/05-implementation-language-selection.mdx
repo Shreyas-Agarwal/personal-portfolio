@@ -22,7 +22,7 @@ The redesigned agent (Note 0002) introduces a requirement the existing implement
 <Process>
   <Step n={1} title="Dependency Management (Primary Factor)">
     **Go:** Standard library includes production-grade `crypto/ed25519` with zero external dependencies.
-    **Python:** Standard library covers only symmetric primitives. Asymmetric signing requires compiled native C extensions (`cryptography` package), re-introducing native bundling complexity.
+    **Python:** Standard library has no asymmetric signing. In practice it means a compiled extension (the `cryptography` package), re-introducing native bundling complexity.
   </Step>
   <Step n={2} title="Distribution & Antivirus Scrutiny">
     **Go:** Compiles to a single static native binary.
@@ -78,5 +78,5 @@ func SignRequest(privateKey ed25519.PrivateKey, payload []byte) string {
 ## Alternatives Considered
 
 - **Python with PyInstaller / cx_Freeze:** *Rejected* due to native C extension bundling complexity for Ed25519 and antivirus false positives.
-- **Rust:** *Rejected* as unnecessary overhead for an I/O-bound orchestration client with no zero-cost abstraction needs.
+- **Rust:** *Rejected* as unnecessary overhead for an I/O-bound orchestration client that does not need Rust's control over memory.
 - **Go:** *Accepted* for standard library cryptography, static binaries, and clean cross-compilation.

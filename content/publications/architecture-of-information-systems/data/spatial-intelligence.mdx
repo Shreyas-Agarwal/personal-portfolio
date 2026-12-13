@@ -5,7 +5,7 @@ date: "2026-07-01"
 
 # Spatial Intelligence: Maps Are Not Tables
 
-The previous article, **[Caches Are Far Harder Than Databases](../infrastructure/caches-are-harder-than-databases)**, closed by pointing at an unanswered question: once a layer starts lying about its own state, how does anyone actually find out? That question is worth answering properly, and it will be — but not yet. This series is about to change direction one more time, the same way it did when it first turned from data modeling toward infrastructure, and the observability question will get its real answer two chapters from now, once a more specialized topic has had room to breathe.
+The previous article, **[Caches Are Far Harder Than Databases](../infrastructure/caches-are-harder-than-databases)**, closed by pointing at an unanswered question: once a layer starts lying about its own state, how does anyone actually find out? That question is worth answering properly, and it will be — but not yet. This series is about to change direction one more time, the same way it did when it first turned from data modeling toward infrastructure, and the observability question will get its real answer in the next chapter, once a more specialized topic has had room to breathe.
 
 One of the more specialized systems I've worked on ingests a continuous stream of sparse GPS pings from vehicles in transit, and is asked, constantly, a version of the same question: *where is this vehicle relative to everything else that matters* — the route it should be on, the stops ahead of it, the other vehicles sharing its corridor. Every previous article in this series modeled data as rows, entities, and versioned records. None of that machinery answers "what's nearby," because "nearby" is not a column. It's geometry.
 
@@ -46,7 +46,7 @@ This is the mechanism behind spatial indexes in PostGIS (via GiST, Generalized S
 ```sql filename="postgis-spatial-index.sql"
 CREATE INDEX idx_vehicle_pings_geom ON vehicle_pings USING GIST (location);
 
--- Same intent as the naive query, but the planner walks a bounding-box
+-- A related question (points within a radius), but the planner walks a bounding-box
 -- tree instead of intersecting two independent scalar range scans.
 SELECT vehicle_id, ST_AsText(location)
 FROM vehicle_pings
@@ -110,7 +110,7 @@ A stop is "downstream" of another stop because a route connects them, not becaus
 
 ## A More Important Lesson
 
-This article is not really about R-Trees, quadtrees, or H3. It is about what happens when reality has more dimensions than your index has axes. A B-Tree assumes one ordering is enough because, for most operational data, it is — a customer ID, a timestamp, a status code all have one dimension worth indexing. Geography never had one dimension. It only looked that way because most systems that store coordinates never actually query them as geometry; they store them and let something else, usually a mapping API outside the database entirely, do the spatial reasoning. The moment a system needs to answer "what's nearby" at the speed and volume transit ingestion demands, that deferral stops being an option.
+R-Trees, quadtrees and H3 are three answers to one problem: what happens when reality has more dimensions than your index has axes. A B-Tree assumes one ordering is enough because, for most operational data, it is — a customer ID, a timestamp, a status code all have one dimension worth indexing. Geography never had one dimension. It only looked that way because most systems that store coordinates never actually query them as geometry; they store them and let something else, usually a mapping API outside the database entirely, do the spatial reasoning. The moment a system needs to answer "what's nearby" at the speed and volume transit ingestion demands, that deferral stops being an option.
 
 The deeper pattern is the one this series keeps returning to from a new angle every few chapters: an abstraction (the row, the scalar index, the single-dimension sort) holds exactly as long as the domain agrees to have one dimension worth caring about. Geography never agreed to that. It just took this long in the series for a domain to show up that said so directly.
 

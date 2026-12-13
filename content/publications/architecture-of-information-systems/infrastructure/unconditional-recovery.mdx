@@ -49,6 +49,8 @@ The distinction that matters most is between liveness and readiness, and conflat
 
 A newly restarted instance is a clean illustration of why the two have to be separate checks. The process is alive the instant it starts. It is not ready until its local caches are warm, its connections to shared state are established, and — reusing a signal this series has already named — its queue pressure, if it's a consumer, has drained below a safe threshold. An instance marked ready too early doesn't crash. It serves slow or wrong answers to real traffic while it's still catching up, which is a worse failure than simply refusing traffic for a few extra seconds.
 
+A probe only answers the question it asks. Neither of these will notice a cache that is confidently serving the wrong value from a healthy process. That takes a freshness measure, such as the age or source version of what is being served, checked against the source.
+
 ```yaml filename="health-probes.yaml"
 livenessProbe:
   httpGet: { path: /healthz, port: 8080 }
@@ -112,7 +114,7 @@ The naive reset strategy — try again after a fixed delay, and if it succeeds, 
 
 ## A More Important Lesson
 
-This article is not really about health checks or circuit breakers. It is about which half of resilience engineering gets the attention. Nearly every article in this track so far — application boundaries, dependency isolation, memory bounds, session state, socket limits, ingestion thresholds, cache correctness — has been about preventing a specific failure from happening. This is the first one that starts from the premise that prevention will, eventually, not be enough, and asks what the system owes its operators at that exact moment.
+Health checks and circuit breakers both point at which half of resilience engineering gets the attention. Nearly every article in this track so far — application boundaries, dependency isolation, memory bounds, session state, socket limits, ingestion thresholds, cache correctness — has been about preventing a specific failure from happening. This is the first one that starts from the premise that prevention will, eventually, not be enough, and asks what the system owes its operators at that exact moment.
 
 The answer turns out to be the same answer this series gave when it first separated compute from state: design the failure path in before you need it, not while you're standing in the middle of it.
 
@@ -120,7 +122,7 @@ The answer turns out to be the same answer this series gave when it first separa
 
 ## Looking Ahead
 
-This series is nearing the end of new ground to cover on either track, and the next two articles change shape accordingly. Rather than introducing a new mechanism, **[the next chapter turns backward](../data/analytics-maturity-curve)** — across every Data-track article this series has published, from the first schema decision to the spatial infrastructure two chapters ago — and asks what they add up to when read as one continuous argument rather than nine separate lessons.
+This series is nearing the end of new ground to cover on either track, and the next two articles change shape accordingly. Rather than introducing a new mechanism, **[the next chapter turns backward](../data/analytics-maturity-curve)** — across every Data-track article this series has published, from the first schema decision to the spatial infrastructure just before this one — and asks what they add up to when read as one continuous argument rather than nine separate lessons.
 
 ---
 

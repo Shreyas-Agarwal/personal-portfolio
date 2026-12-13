@@ -62,7 +62,7 @@ One of the central challenges explored throughout the project was context retent
 The project explored multiple approaches to contextual persistence, including rolling memory windows, state summarization, event prioritization, and layered contextual abstraction. The objective was not perfect memory retention, but operational continuity.
 
 <Observation n={1}>
-  Standard LLM agent pipelines suffer from context rot when fed long event logs. By structuring memory into state-aware contextual layers, agent reasoning remains deterministic and latency bounded.
+  Standard LLM agent pipelines suffer from context rot when fed long event logs. By structuring memory into state-aware contextual layers, the aim is for each agent to reason over a small, current context and for latency to stay bounded. This is a design hypothesis: it has not been measured here.
 </Observation>
 
 ---
@@ -88,7 +88,7 @@ interface AgentState {
 </Decision>
 
 <Tradeoff
-  gain="High throughput, low-latency multi-agent reasoning over continuous real-time data streams."
+  gain="Intended to give high-throughput, low-latency multi-agent reasoning over continuous real-time data streams."
   cost="Requires state decay tracking and event synchronization protocols across agent instances."
 />
 

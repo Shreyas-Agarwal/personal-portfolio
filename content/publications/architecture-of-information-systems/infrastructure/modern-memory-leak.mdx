@@ -114,7 +114,7 @@ Many engineers think of memory as a runtime concern. Architecturally, it is much
 
 <Process>
   <Step n={1} title="Inspect heap dumps and retainer trees">
-    Use Chrome DevTools / Go `pprof` heap profiles to find root paths holding unreachable objects.
+    Use Chrome DevTools / Go `pprof` heap profiles to find the root paths that keep unneeded objects reachable.
   </Step>
   <Step n={2} title="Audit context and listener lifetimes">
     Always invoke `cancel()` functions returned by `context.WithTimeout()` in Go, or remove event listeners in Node.js `finally` blocks.
@@ -132,7 +132,7 @@ Many engineers think of memory as a runtime concern. Architecturally, it is much
 
 ## A More Important Lesson
 
-This article is not really about JavaScript. Nor is it about Python. It is about accumulation. Throughout this series we have repeatedly encountered the same pattern: a system acquires something useful — flexibility, dependencies, business logic, runtime state — and then it continues accumulating: more flexibility, more dependencies, more logic, more state. Eventually the system spends more effort carrying complexity than delivering value.
+JavaScript and Python differ in the details, but both leaks are accumulation. Throughout this series we have repeatedly encountered the same pattern: a system acquires something useful — flexibility, dependencies, business logic, runtime state — and then it continues accumulating: more flexibility, more dependencies, more logic, more state. Eventually the system spends more effort carrying complexity than delivering value.
 
 <Callout type="failure">
   Modern memory leaks are simply another expression of this pattern. The runtime is not overwhelmed by a single object. It is overwhelmed by the weight of everything it never released.
@@ -140,7 +140,7 @@ This article is not really about JavaScript. Nor is it about Python. It is about
 
 ## Looking Ahead
 
-So far, this series has explored how complexity spreads through data models, infrastructure layers, dependencies, and runtimes. Next we return to the data layer, because most business systems share another architectural blind spot: they know what exists, but they do not know what changed. Traditional application tables are optimized around current state. Analytics systems increasingly require historical state. The distinction sounds subtle, but it fundamentally changes how data must be modeled, stored, and queried — continue to **[History Is a First-Class Feature](../data/history-as-feature)**.
+Next we return to the data layer, because most business systems share another architectural blind spot: they know what exists, but they do not know what changed. Traditional application tables are optimized around current state. Analytics systems increasingly require historical state. The distinction sounds subtle, but it fundamentally changes how data must be modeled, stored, and queried — continue to **[History Is a First-Class Feature](../data/history-as-feature)**.
 
 ---
 

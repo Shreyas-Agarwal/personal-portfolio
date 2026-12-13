@@ -5,7 +5,7 @@ date: "2026-07-01"
 
 # The 4-Tuple Limit
 
-High-throughput distributed microservices frequently run into mysterious connection failures under load (`EADDRNOTAVAIL` or socket connection timeouts). The root cause is almost always TCP socket 4-tuple exhaustion — but to understand why, it helps to step back to where this series left off.
+High-throughput distributed microservices frequently run into mysterious connection failures under load (`EADDRNOTAVAIL` or socket connection timeouts). A common root cause is TCP socket 4-tuple exhaustion — but to understand why, it helps to step back to where this series left off.
 
 In the previous article, **[The Hidden Cost of Moving Data](../data/cost-of-moving-data)**, we explored the hidden cost of moving data: serialization, network transport, execution boundaries. The central lesson was that information becomes expensive whenever it must travel. That observation naturally leads to another question — how does information actually enter a machine?
 
@@ -64,7 +64,7 @@ Destination Port: 443
 Together these four values uniquely identify the conversation. Not the application. Not the request. The connection itself.
 
 <Observation n={1}>
-  A TCP connection is uniquely identified by a 4-tuple: (Source IP, Source Port, Destination IP, Destination Port). Between a single client host and single destination IP:Port, there are at most ~64,000 ephemeral ports available.
+  A TCP connection is uniquely identified by a 4-tuple: (Source IP, Source Port, Destination IP, Destination Port). Between a single client host and single destination IP:Port, there are at most ~64,000 ephemeral ports available, and fewer by default: Linux uses 32768 to 60999, about 28,000. The limit applies per destination. A server accepting connections on one port is not capped this way, because each client brings its own address and port.
 </Observation>
 
 ---
@@ -183,7 +183,7 @@ Before APIs. Before databases. Before business logic. There is a socket. And the
 
 ## A More Important Lesson
 
-This article is not really about ports. Nor is it about Linux. It is about visibility.
+Running out of ports is, at heart, a visibility problem.
 
 Modern software stacks are layered with abstractions. Each layer simplifies something. Each layer also hides something. The challenge for architects is knowing where those hidden constraints live.
 

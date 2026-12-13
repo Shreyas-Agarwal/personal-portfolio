@@ -167,7 +167,7 @@ This may appear more complicated. In reality, it reduces complexity. Business lo
 
 ## A More Important Lesson
 
-This article is not really about dashboards. Nor is it about Power BI. It is about a pattern that appears repeatedly throughout systems architecture: a component succeeds, more responsibility gets assigned to it, more responsibility gets assigned again, and eventually the component becomes a bottleneck because it is carrying work it was never designed to perform.
+Power BI is only the example here. The subject is a pattern that appears repeatedly throughout systems architecture: a component succeeds, more responsibility gets assigned to it, more responsibility gets assigned again, and eventually the component becomes a bottleneck because it is carrying work it was never designed to perform.
 
 In **[Article 1](oltp-vs-olap)**, transactional databases became analytical bottlenecks. In **[Article 2](../infrastructure/application-is-not-system)**, application code became an architectural bottleneck for understanding production systems. Here, visualization platforms become bottlenecks for business modeling. The technologies differ. The pattern remains the same: architectures evolve when responsibilities become too large for a single layer to carry.
 

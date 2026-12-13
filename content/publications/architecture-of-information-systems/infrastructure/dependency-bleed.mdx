@@ -102,15 +102,20 @@ Fallback Response
 The dependency receives time to recover, the application preserves resources, and users receive predictable behavior. The objective is not perfection — the objective is controlled degradation.
 
 ```typescript filename="dependency-isolation.ts"
-// BAD: Direct un-isolated call blocks the main thread
+// BAD: the request hangs for as long as the slowest dependency does
 async function handleCheckout(order: Order) {
   await paymentGateway.charge(order); // Might hang for 30s!
   await analyticsTracker.log(order);  // Non-critical, but blocks response!
 }
 
-// GOOD: Isolated with timeout, fallback, and async execution
+// GOOD: bounded wait, explicit fallback, non-critical work off the request path
 async function handleCheckoutIsolated(order: Order) {
-  await withTimeout(paymentGateway.charge(order), 3000);
+  try {
+    // A timeout stops the waiting, not the charge. The key makes a retry safe.
+    await withTimeout(paymentGateway.charge(order, { idempotencyKey: order.id }), 3000);
+  } catch {
+    await markPaymentPending(order); // confirm or reconcile later
+  }
   enqueueBackgroundJob('logAnalytics', order); // Fire-and-forget background queue
 }
 ```
@@ -166,13 +171,9 @@ The objective is not eliminating dependencies — that is impossible. The object
 
 ## A More Important Lesson
 
-This article is not really about circuit breakers, nor is it about bulkheads. It is about expectations. Inexperienced architectures assume dependencies will succeed. Mature architectures assume dependencies will eventually fail.
+Circuit breakers and bulkheads follow from a change in expectations. Inexperienced architectures assume dependencies will succeed. Mature architectures assume dependencies will eventually fail.
 
-This shift mirrors the patterns we have already seen throughout this series: operational databases became analytical bottlenecks, visualization platforms became business-model bottlenecks, and external services eventually become reliability bottlenecks. The technologies change, but the pattern remains consistent — architectures evolve when optimistic assumptions encounter operational reality.
-
-<Callout type="historical">
-  So far, this series has explored the separation between operational and analytical systems, the separation between application code and infrastructure, the separation between vendor schemas and business definitions, and the separation between dependency failures and system failures.
-</Callout>
+This shift mirrors the patterns we have already seen throughout this series: operational databases became analytical bottlenecks, visualization platforms became business-model bottlenecks, and external services eventually become reliability bottlenecks.
 
 ## Looking Ahead
 

@@ -14,7 +14,7 @@ Modern software engineering worships elegance. We celebrate clean abstractions, 
 Biology disagrees. After nearly four billion years of continuous iteration, evolution has produced systems that are redundant, overlapping, inefficient, stochastic, deeply coupled, noisy, and frequently impossible to fully understand. And yet biological systems scale in ways our engineered systems still cannot — not despite their messiness, but because of it.
 
 <Callout type="note">
-  Software tends toward entropy: as codebases age, maintenance cost rises exponentially. Biological systems do the opposite — surviving millions of years of environmental shocks through continuous evolutionary adaptation, precisely because they never optimized for the clean-architecture ideals software engineers hold dear.
+  Software tends toward entropy: as codebases age, maintenance cost climbs faster than the system grows. Biological systems do the opposite — surviving millions of years of environmental shocks through continuous evolutionary adaptation, precisely because they never optimized for the clean-architecture ideals software engineers hold dear.
 </Callout>
 
 ## The Human Cell Is a Terrible Software Project
@@ -29,11 +29,11 @@ And yet cells survive damage, adapt to uncertainty, self-repair, reconfigure beh
 | :--- | :--- |
 | **Top-Down Design:** Fixed blueprints created by human engineers. | **Emergent Design:** Bottom-up selection driven by environmental fitness. |
 | **Fragile Interfaces:** Breaking changes propagate across dependencies. | **Modular Robustness:** Gene networks exhibit high mutation tolerance. |
-| **Accumulated Technical Debt:** Refactoring becomes exponentially harder over time. | **Pruning via Natural Selection:** Unfit pathways are continuously pruned. |
+| **Accumulated Technical Debt:** Refactoring gets harder the longer it is put off. | **Pruning via Natural Selection:** Unfit pathways are continuously pruned. |
 
 ## Software Optimizes for Control. Evolution Optimizes for Survival.
 
-This is the core divergence. Software engineering is fundamentally driven by human cognition: systems should be understandable. Evolution does not care whether a system is understandable — it only cares whether the system continues functioning long enough to reproduce. These are not the same optimization targets.
+This is the core divergence. Software engineering is fundamentally driven by human cognition: systems should be understandable. Selection does not favour understandability, only functioning long enough to reproduce. These are not the same optimization targets.
 
 Human engineers seek elegance, simplicity, maintainability, and predictability. Evolution seeks resilience, adaptability, fault tolerance, and survivability under uncertainty. These goals frequently conflict: a perfectly optimized biological system would likely be fragile, and a perfectly optimized ecosystem collapses the moment conditions change. Evolution instead prefers overlapping functionality, partial redundancy, loosely coordinated subsystems, probabilistic adaptation, and decentralized decision-making. Biological systems are inefficient by design because inefficiency creates resilience.
 
@@ -62,7 +62,7 @@ From a software perspective, this looks horrifying. From an evolutionary perspec
 
 Modern software systems struggle enormously with scale. As systems grow, dependencies multiply, state synchronization becomes harder, coupling increases, emergent failures appear, observability degrades, and architecture becomes brittle.
 
-Ironically, biology solved large-scale coordination problems hundreds of millions of years ago. The human body contains trillions of cells, decentralized signaling systems, distributed resource allocation, dynamic adaptation, autonomous local behavior, hierarchical control structures, and constant fault recovery — without a central orchestrator. There is no "main server" inside the body. Biological intelligence emerges from layered interactions between semi-autonomous systems operating simultaneously at multiple scales. That architecture is much closer to swarm systems, distributed consensus, emergent computation, and adaptive networks than to traditional deterministic software.
+Yet biology solved large-scale coordination problems hundreds of millions of years ago. The human body contains trillions of cells, decentralized signaling systems, distributed resource allocation, dynamic adaptation, autonomous local behavior, hierarchical control structures, and constant fault recovery — without a central orchestrator. There is no "main server" inside the body. Biological intelligence emerges from layered interactions between semi-autonomous systems operating simultaneously at multiple scales. That architecture is much closer to swarm systems, distributed consensus, emergent computation, and adaptive networks than to traditional deterministic software.
 
 ## Architectural Adaptation
 
@@ -80,7 +80,7 @@ Ironically, biology solved large-scale coordination problems hundreds of million
 
 ## The Software Industry's Hidden Assumption
 
-Most modern architecture assumes the environment is relatively stable. But evolution assumes the opposite: the environment will eventually become hostile. This single assumption changes everything.
+Most modern architecture assumes the environment is relatively stable. Evolved systems reflect the opposite history: the ones that survived are those that coped when the environment turned hostile. This single assumption changes everything.
 
 Software systems are often designed for ideal workflows, controlled inputs, expected scale patterns, and predictable dependencies. Biology assumes uncertainty, damage, mutation, competition, resource scarcity, incomplete information, and continuous environmental change. That is why biological systems appear "messy." They are not optimized for elegance. They are optimized for persistence.
 
@@ -96,9 +96,9 @@ But there is an important distinction: clean architecture helps humans build sys
 
 ## The Future May Look More Biological Than Mechanical
 
-As AI systems, distributed agents, and adaptive infrastructures become increasingly autonomous, software may begin converging toward biological patterns: emergent coordination, probabilistic behavior, redundancy, self-modification, adaptive routing, and decentralized intelligence. The future of large-scale systems may look less like mechanical engineering and more like ecology. And that shift has already begun.
+As AI systems, distributed agents, and adaptive infrastructures become increasingly autonomous, software may begin converging toward biological patterns: emergent coordination, probabilistic behavior, redundancy, self-modification, adaptive routing, and decentralized intelligence. That shift has already begun.
 
-Modern distributed architectures are slowly rediscovering ideas biology solved long ago: local autonomy, eventual consistency, adaptive signaling, probabilistic coordination, dynamic redundancy, and graceful degradation. Ironically, the closer our systems move toward true scale and autonomy, the less "engineered" they begin to appear.
+Modern distributed architectures are slowly rediscovering ideas biology solved long ago: local autonomy, eventual consistency, adaptive signaling, probabilistic coordination, dynamic redundancy, and graceful degradation. The closer our systems move toward true scale and autonomy, the less "engineered" they begin to appear.
 
 ## Biology Does Not Separate Compute From Infrastructure
 
@@ -136,10 +136,6 @@ The immune system is particularly interesting from a systems-engineering perspec
 
 Importantly, the immune system accepts false positives as a tradeoff for survival. This is deeply unintuitive to traditional engineering: software systems often prioritize precision, while biology frequently prioritizes survivability. The distinction matters — a perfectly precise immune system that reacts too slowly is lethal. Biological systems often tolerate inefficiency and occasional error because adaptation speed matters more than deterministic correctness.
 
-<Evidence n={1}>
-  The immune system continuously reconfigures itself through probabilistic signaling, local cellular reaction, and amplifying or suppressing feedback loops, deliberately tolerating false positives because a perfectly precise response that arrives too slowly is lethal.
-</Evidence>
-
 Modern AI systems may eventually face similar tradeoffs: precision versus adaptability, determinism versus exploration, optimization versus resilience.
 
 ## The Cost of Understandability
@@ -154,7 +150,7 @@ Software engineering often attempts to eliminate this complexity. But sufficient
   The software industry may eventually face the same uncomfortable reality biology already discovered: systems optimized for maximum adaptability may not remain fully interpretable.
 </Callout>
 
-## Evolution Never Uses Clean Architecture
+## What This Means for Software
 
 This is not an argument against software engineering discipline. Clean abstractions remain essential because human coordination depends on them. But biology demonstrates something important: the systems that survive longest under uncertainty are rarely the systems that appear most elegant. They are the systems that adapt continuously, tolerate ambiguity, absorb failure, decentralize control, and maintain resilience despite incomplete information.
 

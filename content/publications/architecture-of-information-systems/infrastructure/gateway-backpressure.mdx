@@ -132,7 +132,7 @@ The naive version of admission control is binary: accept everything, or reject e
 
 ## A More Important Lesson
 
-This article is not really about RabbitMQ or BullMQ. It is about where the decision to say no gets made. A system that only learns it's overloaded once a worker times out or a process is killed for exhausting memory has let the decision get made by the least convenient part of the stack, at the least convenient possible time. A system that watches queue pressure and enforces an ingestion threshold at the gateway has moved that same decision to the cheapest possible place to make it — the edge, before any resource has been committed.
+What RabbitMQ and BullMQ settings really control is where the decision to say no gets made. A system that only learns it's overloaded once a worker times out or a process is killed for exhausting memory has let the decision get made by the least convenient part of the stack, at the least convenient possible time. A system that watches queue pressure and enforces an ingestion threshold at the gateway has moved that same decision to the cheapest possible place to make it — the edge, before any resource has been committed.
 
 Every resilience pattern this series has covered shares this shape: contain the failure as close to the boundary as possible, rather than letting it propagate inward and become someone else's emergency.
 

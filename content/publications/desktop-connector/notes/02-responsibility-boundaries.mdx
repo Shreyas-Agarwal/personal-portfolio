@@ -13,7 +13,7 @@ readingTime: 7 min
 
 ## Context
 
-The existing desktop agent is implemented as a single monolithic module of approximately 1,300 lines of code. Within that one file, without internal package or module boundaries, 11 distinct responsibilities are combined into a single executable unit.
+The existing desktop agent is implemented as a single monolithic module of approximately 1,300 lines of code. Within that one file, without internal package or module boundaries, eight distinct responsibilities are combined into a single executable unit.
 
 <Observation n={1}>
   Concentrating unrelated responsibilities (CLI parsing, credential storage, sync planning, extraction, upload, retry logic, logging, process locking) into one file means a change to any single concern requires touching and re-testing the entire module.

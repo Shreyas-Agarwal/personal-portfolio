@@ -20,7 +20,7 @@ That last clause is the entire mechanism. The attacker doesn't need credentials 
 SQL injection and command injection get a request's data trusted when it shouldn't be. SSRF gets a request's *origin* trusted when it shouldn't be — and the reason that distinction matters is that huge amounts of internal infrastructure authenticate almost nothing beyond origin. A cloud instance metadata endpoint reachable at `169.254.169.254` typically requires no credential at all; it hands back temporary IAM credentials, instance configuration, sometimes user-data scripts, to whatever process asks, because the only thing standing between "asking" and "authorized to ask" is being able to reach that address — which, by design, only the instance itself can do. An internal admin panel, a metrics endpoint, a service mesh sidecar, a database exposed on a private subnet: each of these was very plausibly built with the assumption that anything able to reach it on the network had already cleared some other bar to get there. SSRF is what happens when that assumption turns out to be load-bearing and nobody load-tested it.
 
 <Callout type="historical">
-  A widely cited example of this exact chain — a web application vulnerability used to reach a cloud instance metadata endpoint, which returned credentials subsequently used to access stored data at scale — is the 2019 breach affecting a major U.S. financial institution. The specific mechanics, dates, and CVE identifiers involved should be independently verified against primary sources (court filings, the affected company's disclosures, CISA/NVD records) before being cited as fact in any published version of this essay.
+  The best-known example of this chain is the 2019 Capital One breach. An attacker abused a misconfigured web application firewall to reach the cloud instance metadata service, obtained temporary credentials for the firewall's role, and used them to copy data on roughly 100 million people in the US and 6 million in Canada ([analysis by Brian Krebs](https://krebsonsecurity.com/2019/08/what-we-can-learn-from-the-capital-one-hack/)). The US banking regulator later [fined the bank $80 million](https://www.occ.treas.gov/news-issuances/news-releases/2020/nr-occ-2020-101.html) for failures in how it managed the risks of moving to the cloud.
 </Callout>
 
 The pattern generalizes past cloud metadata. Anywhere a network boundary is the *only* thing enforcing "you're not supposed to be able to do this," a server that can be tricked into making requests from inside that boundary inherits everything the boundary was supposed to keep out. Internal Redis and Memcached instances with no auth configured, because "nothing outside the VPC can reach them." Internal Kubernetes API servers reachable from any pod on the cluster network. Internal build servers, internal package registries, internal CI runners — the entire category of infrastructure that gets provisioned with "it's on the private subnet" standing in for "it's authenticated."
@@ -30,7 +30,7 @@ The pattern generalizes past cloud metadata. Anywhere a network boundary is the 
 A naive defense — block requests to `127.0.0.1`, `169.254.169.254`, and RFC 1918 private ranges — is where most SSRF mitigation starts and, if it stops there, where it usually fails. The gap between a blocklist and the actual space of reachable destinations is large, and every entry in the list below is a documented technique, not a hypothetical:
 
 - **DNS rebinding.** A domain the allowlist check resolves to a public IP at validation time, then re-resolves to an internal IP at request time (attacker controls the DNS TTL and the authoritative nameserver). The check and the fetch are two different network calls; nothing guarantees they see the same address.
-- **Redirect chains.** The application validates the initial URL, gets a 200-clean public destination, and the HTTP client — configured to follow redirects, which is almost always the default — follows a `3xx` response to an internal address the validator never saw.
+- **Redirect chains.** The application validates the initial URL, which points at a public host, and the HTTP client — configured to follow redirects, which is almost always the default — follows a `3xx` response to an internal address the validator never saw.
 - **Alternate IP encodings.** Decimal, octal, and hexadecimal representations of an IP address (`2130706433` for `127.0.0.1`), IPv6 loopback and IPv4-mapped forms, or embedding credentials in the URL to confuse a naive parser — all of these can slip past a regex-based blocklist that only recognizes the canonical dotted-quad form.
 - **Protocol confusion.** An allowlist scoped to `http://` and `https://` doesn't stop a URL-fetching library that also honors `file://`, `gopher://`, or `dict://` schemes, each of which reaches a different class of internal resource than an HTTP request would.
 - **Blind SSRF.** Even when the response body is never returned to the attacker, timing differences between "connection refused," "connection timed out," and "got a response" are enough to map which internal hosts and ports exist — reconnaissance without ever seeing the actual data.
@@ -38,7 +38,7 @@ A naive defense — block requests to `127.0.0.1`, `169.254.169.254`, and RFC 19
 None of these are exotic. They're the standard toolkit, which is itself informative: SSRF is not a hard vulnerability to exploit once a URL-fetching feature exists. It's a vulnerability that's hard to *fully* close, because closing it requires the fetching code to reason correctly about DNS resolution timing, redirect behavior, IP address parsing, and protocol handling all at once — a wider surface than "check the domain looks okay."
 
 <Decision n={1} status="accepted">
-  **Treat the URL-fetching path as a network egress control problem, not an input-validation problem.** A denylist checked against the URL string before the request is made will always be racing against DNS rebinding and redirects that resolve differently at request time. The only mitigation that closes the actual gap is enforcing the restriction at the point of the outbound connection itself — a network-layer egress proxy or firewall rule that the fetching code cannot bypass by choosing a different code path, and that is re-checked at connection time, not validation time.
+  **Treat the URL-fetching path as a network egress control problem, not an input-validation problem.** A denylist checked against the URL string before the request is made will always be racing against DNS rebinding and redirects that resolve differently at request time. The mitigation that closes the gap is enforcing the restriction at the point of the outbound connection itself — a network-layer egress proxy or firewall rule that the fetching code cannot bypass by choosing a different code path, and that is re-checked at connection time, not validation time.
 </Decision>
 
 ## Why "Just Add a Denylist" Keeps Not Being Enough
@@ -50,6 +50,39 @@ The pattern that actually holds is inverting the whole approach: instead of aski
 <Callout type="note">
   SSRF surface is broader than the obvious "fetch this URL" feature. Any library that parses a format capable of referencing external resources can carry the same risk internally — PDF renderers that follow embedded links, XML parsers that resolve external entities (the related and equally well-documented XXE class), image libraries that follow embedded metadata references, webhook and callback-URL validators that ping the destination to confirm it's reachable before saving it. Each of these is, mechanically, the same server-makes-a-request-to-attacker-controlled-destination pattern, wearing a different feature's clothing.
 </Callout>
+
+The application can still do its part by resolving the name once, checking the address it is about to connect to, and refusing to follow redirects:
+
+```typescript filename="guarded-fetch.ts"
+import { lookup } from "node:dns";
+import { request } from "node:https";
+
+const ALLOWED_HOSTS = new Set(["images.example-cdn.com"]);
+
+export function guardedGet(raw: string) {
+  const url = new URL(raw);
+  if (url.protocol !== "https:" || !ALLOWED_HOSTS.has(url.hostname)) {
+    throw new Error("destination not allowed");
+  }
+  return request(url, {
+    // Runs when the socket opens, so the checked address is the one used.
+    lookup(hostname, options, callback) {
+      lookup(hostname, { family: 4 }, (err, address) => {
+        if (err) return callback(err, "", 4);
+        if (isPrivate(address)) return callback(new Error("private address"), "", 4);
+        if (options.all) return callback(null, [{ address, family: 4 }]);
+        callback(null, address, 4);
+      });
+    },
+  }); // node:https does not follow redirects on its own
+}
+
+function isPrivate(ip: string) {
+  return /^(0|10|127)\.|^169\.254\.|^192\.168\.|^172\.(1[6-9]|2\d|3[01])\./.test(ip);
+}
+```
+
+This is a second layer, not a replacement for the network rule: it protects only the code paths that remember to call it.
 
 ## Why This Reads as an Organizational Failure, Not Just a Coding Mistake
 

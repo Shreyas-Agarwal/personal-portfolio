@@ -37,7 +37,7 @@ interface JobDescriptor {
   collectionName: string;
   /** Short-lived presigned PUT URL issued specifically for this object key */
   uploadUrl: string;
-  /** Expected SHA-256 checksum after streaming */
+  /** The agent sends the SHA-256 of the payload with the upload */
   checksumAlgorithm: "sha256";
 }
 ```
@@ -53,7 +53,7 @@ interface JobDescriptor {
     Agent uploads manifest object last. Object storage `PUT` operations are atomic, preserving race-free completion signals.
   </Step>
   <Step n={4} title="Report Completion & Server Verification">
-    Agent sends completion status to server. Server performs `HEAD` request to verify object presence, size, and SHA-256 checksum before advancing the watermark.
+    Agent sends completion status to server. Server performs a `HEAD` request with checksum mode enabled to verify object presence, size, and SHA-256 checksum (which S3-compatible storage returns only if the object was uploaded with one) before advancing the watermark.
   </Step>
 </Process>
 
@@ -80,7 +80,7 @@ The server does not advance a company's stored watermark based on client self-re
 />
 
 - **Direct-to-object-storage streaming eliminates intermediate hops.**
-- **Atomic manifest-last pattern guarantees completeness without complex 2PC protocols.**
+- **Manifest-last signals that the agent finished, without a two-phase commit; the server check confirms the data arrived intact.**
 - **Server verification prevents corrupted watermark progression.**
 
 ## Alternatives Considered

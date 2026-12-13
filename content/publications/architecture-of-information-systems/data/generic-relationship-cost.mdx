@@ -94,7 +94,7 @@ CREATE TABLE entity_attribute_value (
     PRIMARY KEY (entity_id, attribute_name)
 );
 
--- Querying three attributes requires three self-joins:
+-- Querying three attributes requires two self-joins:
 SELECT 
     e1.entity_id,
     e1.attribute_value AS product_name,
@@ -116,13 +116,13 @@ The optimizer loses context. Indexes become less effective. Execution plans beco
 
 Relational query optimizers rely on column histograms, statistics, and typed indexes. In a generic EAV table:
 
-1. **Histograms are useless**: The database engine sees one `attribute_value` column containing strings, numbers, dates, and JSON.
+1. **Histograms say very little**: The database engine sees one `attribute_value` column containing strings, numbers, dates, and JSON.
 2. **Index selectivity collapses**: Standard B-Tree indexes cannot differentiate between high-cardinality IDs and low-cardinality status flags stored in the same column.
 3. **Type safety vanishes**: Type validation moves out of the engine and into fragile application code.
 
 <Tradeoff
   gain="Zero DDL migrations when adding new domain fields or entity types."
-  cost="Bypasses query optimizer, eliminates column-level constraints, and scales joins quadratically."
+  cost="Bypasses query optimizer, eliminates column-level constraints, and adds a join for every extra attribute."
 />
 
 ---
@@ -177,7 +177,7 @@ The schema becomes more opinionated, less generic, more explicit. This feels res
 
 ## A More Important Lesson
 
-This article is not really about EAV, nor is it about graph models. It is about a recurring architectural misconception:
+EAV and graph models both invite the same architectural misconception:
 
 > Flexibility is free.
 
@@ -192,10 +192,6 @@ Or
 > Do we want predictable performance?
 
 Most mature systems discover they cannot maximize both simultaneously.
-
-<Callout type="important">
-  Flexibility is not free. Every layer of abstraction conceals information, and every concealed detail reduces the system's ability to optimize itself.
-</Callout>
 
 ---
 

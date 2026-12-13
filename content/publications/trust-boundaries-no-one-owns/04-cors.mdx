@@ -25,7 +25,23 @@ That last point is the one worth sitting with rather than re-litigating, because
 
 Not every cross-origin request is subject to the same amount of browser scrutiny, and the distinction matters for understanding what CORS is actually checking and when. A "simple request" — a `GET`, `HEAD`, or `POST` using only a small set of allowed headers and content types the browser considers safe defaults — goes out immediately, exactly as it would same-origin; the browser only withholds the *response* from the calling script afterward if the CORS headers don't permit it. Anything outside that narrow definition — a `PUT` or `DELETE`, a custom header like `Authorization` or `X-CSRF-Token`, a `Content-Type` of `application/json` — triggers a "preflight": the browser sends an `OPTIONS` request first, asking the server to declare, via `Access-Control-Allow-Methods` and `Access-Control-Allow-Headers`, whether the actual request it's about to make would be permitted. Only if the preflight response says yes does the browser send the real request at all. This is why adding a custom header to an API call is a common way to accidentally discover that CORS was never configured for anything beyond simple requests — the preflight fails, and the real request never leaves the browser.
 
-Credentials add a second, separate axis to all of this. A cross-origin request that should carry cookies or HTTP auth headers requires the client to explicitly opt in (`credentials: 'include'` in a `fetch` call) and requires the server to respond with `Access-Control-Allow-Credentials: true` — and critically, the CORS specification refuses to let a server combine that with a wildcard `Access-Control-Allow-Origin: *`. A server that wants to allow credentialed cross-origin requests has to name specific origins, one at a time or checked against an allowlist, precisely because "any origin may read authenticated responses" is the exact combination that turns a permissive policy into a real vulnerability rather than a merely sloppy one. A server that reflects the incoming `Origin` header back as the allowed origin, on every request, technically satisfies that "name a specific origin" requirement on paper while defeating its purpose entirely — which is the single most common way real CORS misconfigurations actually get found.
+Credentials add a second, separate axis to all of this. A cross-origin request that should carry cookies or HTTP auth headers requires the client to explicitly opt in (`credentials: 'include'` in a `fetch` call) and requires the server to respond with `Access-Control-Allow-Credentials: true` — and critically, the CORS specification refuses to let a server combine that with a wildcard `Access-Control-Allow-Origin: *`. A server that wants to allow credentialed cross-origin requests has to name specific origins, one at a time or checked against an allowlist, precisely because "any origin may read authenticated responses" is the exact combination that turns a permissive policy into a real vulnerability rather than a merely sloppy one. A server that reflects the incoming `Origin` header back as the allowed origin, on every request, technically satisfies that "name a specific origin" requirement on paper while defeating its purpose entirely — which is a common form of real CORS misconfiguration.
+
+A policy that stays narrow compares the origin against an explicit list, and tells caches that the response depends on it:
+
+```typescript filename="cors-allowlist.ts"
+const ALLOWED = new Set(["https://app.example.com", "https://admin.example.com"]);
+
+function applyCors(origin: string | undefined, res: ServerResponse) {
+  // Without Vary, a shared cache can serve one origin's headers to another.
+  res.appendHeader("Vary", "Origin");
+  if (!origin || !ALLOWED.has(origin)) return; // no fallback: send no CORS headers
+  res.setHeader("Access-Control-Allow-Origin", origin);
+  res.setHeader("Access-Control-Allow-Credentials", "true");
+}
+```
+
+Credentials also depend on the cookie itself. If the calling page is on a different site, not just a different origin, the browser sends the cookie only when it is marked `SameSite=None; Secure`, which is the subject of [the previous essay](03-samesite-cookies).
 
 ## What `Access-Control-Allow-Origin: *` Actually Promises, and What It Doesn't
 
@@ -47,5 +63,3 @@ Nobody owns coming back to that header later. It isn't in most teams' definition
 ## The Part of This That Isn't New, and the Part That's Easy to Miss Anyway
 
 It's well established, at this point, that CORS misconfiguration gets miscategorized as "a security hole" when what actually failed was authentication or authorization on the server itself — that critique has been made often enough that restating it at length here would be retreading ground the security-writing genre this series is explicitly trying not to repeat. What's less often said clearly, because it's less quotable, is the practical corollary: fixing a CORS policy never fixes an authorization gap underneath it. A team that discovers a reflected-origin CORS misconfiguration, tightens the policy to an explicit allowlist, and considers the finding resolved has fixed the browser-readability problem — real, worth fixing — without necessarily asking the separate question of whether the endpoint the policy was protecting should have required stronger authentication in the first place, independent of which origins can read its responses. The two fixes get bundled together often enough, in incident writeups and in ticket titles, that it's worth keeping them conceptually apart: CORS controls who can *read a response through a browser*. It has never controlled who can *get* one.
-
-The trust boundary here is the one between "which origins were allowed to read this response when the policy was written" and "which origins should be allowed to read it now" — and for most APIs, the honest answer to who's kept those in sync is nobody, because the header shipped attached to a feature, not to a role.

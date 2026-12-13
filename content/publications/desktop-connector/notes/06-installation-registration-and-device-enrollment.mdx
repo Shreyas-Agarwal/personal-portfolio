@@ -34,10 +34,10 @@ The goal of this design: **One binary, one download link, for every customer —
     On first run, customer inputs the registration code. Agent generates a local Ed25519 keypair (`private.key` stays on local machine) and enumerates local company data files.
   </Step>
   <Step n={4} title="Server Registration Request">
-    Agent sends `POST /register` with `{ code, public_key, company_list, machine_metadata }`.
+    Agent sends `POST /register` with `{ registrationCode, publicKey, discoveredCompanies, machineMetadata }`.
   </Step>
   <Step n={5} title="Entitlement Verification & Key Binding">
-    Backend validates code, cross-checks reported companies against entitlement records, stores `public_key` bound to an `installation_id`, and invalidates the registration code.
+    Backend validates code, cross-checks reported companies against entitlement records, stores `publicKey` bound to an `installation_id`, and invalidates the registration code.
   </Step>
 </Process>
 

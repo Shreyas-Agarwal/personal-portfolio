@@ -8,7 +8,7 @@ readingTime: 12 min
 # Semantic Metadata Registry — Technical Specification
 
 <Callout type="important">
-  **Hard Prerequisite:** No Gold-level table gets authored until the full schema in §5 is finalized. Gold tables are downstream of every registry and projection in this document. Schema first, Gold tables second.
+  **Hard Prerequisite:** No Gold-level table gets authored until the full schema in §4 is finalized. Gold tables are downstream of every registry and projection in this document. Schema first, Gold tables second.
 </Callout>
 
 ## 1. The Core Tension & Fix
@@ -41,7 +41,7 @@ Analytics is about a dataset made of tables, relationships, entities, measures, 
 // Separation of Concept (what it means) from Mapping (where it lives)
 interface SemanticEntity {
   semanticId: string;
-  semantic: "measure" | "dimension" | "entity" | "date" | "currency" | "category" | "hierarchy";
+  semantic: SemanticKind; // defined in §4
   entityType?: "customer" | "vendor" | "product" | "order" | "invoice";
   businessMeaning: string; // e.g. "finance.revenue"
   synonyms: string[];
@@ -92,6 +92,7 @@ export type SemanticKind =
 export interface CapabilityMetadata {
   supportedAggregations: Array<"sum" | "avg" | "min" | "max" | "count" | "cardinality">;
   searchable: boolean;
+  groupable: boolean;
   supportsRange: boolean;
   supportsAliases: boolean;
   filterPriority?: number;

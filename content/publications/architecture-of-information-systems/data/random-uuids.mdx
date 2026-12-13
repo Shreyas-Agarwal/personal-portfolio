@@ -94,7 +94,7 @@ f7e991a2...
 The identifiers are intentionally random. Every new insert may belong anywhere inside the index — not at the end, not near recent records, anywhere. The storage engine must constantly reorganize pages to maintain index order.
 
 <Observation n={1}>
-  Random UUID inserts cause B-Tree page splits across the entire index tree. Because keys arrive out of order, write operations force random I/O disk page reads and writes, evicting warm pages from memory. The database loses locality: adjacent inserts are no longer adjacent on disk, cache efficiency declines, index maintenance increases, and disk activity increases. The physical cost of randomness begins accumulating.
+  Random UUID inserts cause B-Tree page splits at leaf pages scattered across the index. Because keys arrive out of order, write operations force random I/O disk page reads and writes, evicting warm pages from memory. The database loses locality: adjacent inserts are no longer adjacent on disk, cache efficiency declines, index maintenance increases, and disk activity increases. The physical cost of randomness begins accumulating.
 </Observation>
 
 ## The Page Split Problem
@@ -175,11 +175,11 @@ Because the timestamp prefix increases monotonically over time:
 - Index size stays compact, preventing premature I/O bottlenecks.
 
 <Decision n={1} status="accepted">
-  Standardize on UUIDv7 or ULID/TSID for clustered primary keys in relational databases, reserving UUIDv4 exclusively for non-indexed ephemeral tokens.
+  Standardize on UUIDv7 or ULID/TSID for B-tree-indexed primary keys (PostgreSQL 18 and later provide `uuidv7()` natively), reserving UUIDv4 exclusively for non-indexed ephemeral tokens.
 </Decision>
 
 <Tradeoff
-  gain="Restores sequential B-Tree write performance, eliminates page splits, and reduces index bloat by 40-60%."
+  gain="Restores sequential B-Tree write performance, keeps inserts at the right-hand edge of the index, which cuts page splits and index bloat."
   cost="Leaks generation timestamp in the primary key (if timestamp confidentiality is required)."
 />
 
@@ -208,7 +208,7 @@ A software abstraction quietly becomes a physical storage decision.
 
 ## A More Important Lesson
 
-This article is not really about UUIDs. Nor is it about PostgreSQL. It is about unintended consequences. Every layer of abstraction hides the mechanics beneath it: a UUID looks like a string, a database sees insertion patterns, a developer sees uniqueness, and a storage engine sees page splits.
+The UUID case is one instance of unintended consequences. Every layer of abstraction hides the mechanics beneath it: a UUID looks like a string, a database sees insertion patterns, a developer sees uniqueness, and a storage engine sees page splits.
 
 <Callout type="important">
   Neither perspective is wrong. The challenge is understanding both simultaneously. Architecture becomes significantly more effective when decisions are evaluated not only for their logical correctness, but also for their physical consequences.

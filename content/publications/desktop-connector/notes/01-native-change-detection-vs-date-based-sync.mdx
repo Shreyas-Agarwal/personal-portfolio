@@ -40,7 +40,7 @@ Concretely, under the observed grace-window configuration:
 
 The only remediation available is a full resync, which re-extracts every record in the fiscal year regardless of whether it changed.
 
-- **It does not scale with fiscal year size.** The cost of correcting one stale record is identical to the cost of a from-scratch extraction of the entire annual history.
+- **Its cost scales with the size of the fiscal year, not with the number of stale records.** The cost of correcting one stale record is identical to the cost of a from-scratch extraction of the entire annual history.
 - **It is not self-healing.** Detecting that a full resync is needed depends on a human noticing a downstream data discrepancy.
 
 ## Decision

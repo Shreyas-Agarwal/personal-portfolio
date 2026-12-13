@@ -2,7 +2,7 @@
 title: "Context Rot in Tool Protocols"
 description: "Analysis of context window saturation and token degradation in LLM tool interfaces."
 date: 2026-07-22
-readingTime: 17 min
+readingTime: 15 min
 ---
 
 # Context Rot in Tool Protocols
@@ -41,7 +41,7 @@ The model does not "understand everything equally." It allocates probabilistic a
 
 ## The Transformer Reality Most People Ignore
 
-To understand Context Rot, we need to understand one uncomfortable truth about transformers: **attention is not memory.** Attention is prioritization. A transformer does not "store" context in the human sense — it continuously computes token relationships across an attention graph. This creates several hard constraints.
+To understand Context Rot, we need to understand one uncomfortable truth about transformers: **attention is not memory.** Attention is prioritization. A transformer does not "store" context in the human sense. It does keep per-token keys and values (the KV cache), but every one of them competes for weight each time attention is computed. This creates several hard constraints.
 
 ### 1. Attention Dilution
 
@@ -57,7 +57,7 @@ The 2023 paper *Lost in the Middle: How Language Models Use Long Contexts*, by L
 
 > Models perform worst when critical information is buried in the middle of long contexts.
 
-Not the beginning. Not the end. The middle. This has terrifying implications for agentic systems, because where do massive tool schemas usually live? Right in the middle. A typical inference stack now looks something like this:
+Not the beginning. Not the end. The middle. The study measured question answering over documents, not tool schemas, so what follows is an inference. It matters for agentic systems because of where large tool schemas tend to sit: in the middle. A typical inference stack now looks something like this:
 
 ```text
 [SYSTEM PROMPT]
@@ -158,7 +158,7 @@ Do not preload every tool. Load tools *only when semantically relevant.* The mod
 </Decision>
 
 <Tradeoff
-  gain="Eliminates the bulk of tool-schema-driven context rot and improves tool invocation accuracy by shrinking the candidate set the model has to reason over."
+  gain="Should remove the bulk of tool-schema-driven context rot and improve tool invocation accuracy by shrinking the candidate set the model has to reason over."
   cost="Adds a discovery round-trip when the agent encounters an unfamiliar intent category, trading a small latency cost for a large attentional saving."
 />
 
@@ -240,9 +240,9 @@ Constitutional AI is usually framed as an alignment methodology. But technically
 
 Anthropic has repeatedly explored retrieval degradation, hallucination under long sequences, context prioritization, and instruction retention. This directly overlaps with the "Lost in the Middle" phenomenon.
 
-<Evidence n={1}>
+<Observation n={2}>
   A 200k-token context is meaningless if critical instructions become statistically diluted, attention quality collapses, or important information loses salience. This is the hidden challenge behind modern long-context systems.
-</Evidence>
+</Observation>
 
 ## Google DeepMind — Retrieval Architecture and Sparse Cognition
 
@@ -256,7 +256,7 @@ Google has heavily invested in semantic retrieval, indexed memory systems, chunk
 
 ### Sparse Attention Research
 
-DeepMind researchers have explored sparse transformers, mixture-of-experts systems, selective routing architectures, and locality-sensitive attention mechanisms. These approaches attempt to solve a core problem: not every token deserves equal attention. This becomes increasingly important as context grows. The future likely requires selective activation, attention routing, and dynamic prioritization — not universal token equality.
+Researchers at Google, DeepMind, OpenAI and elsewhere have explored sparse transformers, mixture-of-experts systems, selective routing architectures, and locality-sensitive attention mechanisms. These approaches attempt to solve a core problem: not every token deserves equal attention. This becomes increasingly important as context grows. The future likely requires selective activation, attention routing, and dynamic prioritization — not universal token equality.
 
 ## Microsoft AutoGen — Distributed Cognition
 
@@ -285,25 +285,13 @@ The framework ecosystem has already started evolving in response to Context Rot.
 
 The AI industry is quietly transitioning from "How do we give models more tools?" to "How do we determine what the model should ignore?" That is an enormously important shift, because intelligence is not merely capability acquisition, memory accumulation, or access expansion. It is also prioritization, abstraction, suppression, filtering, and relevance computation. Human cognition survives because it ignores almost everything. Future AI systems will likely require the same property.
 
-## The Actual Frontier Problem: Dynamic Relevance Computation
-
-The next great systems challenge is probably not larger context windows, more tools, or more memory. It is dynamic relevance computation — meaning what matters, when it matters, how strongly it matters, and what should disappear entirely. This is still largely unsolved, and it may become one of the defining AI architecture problems of the next decade.
-
 ## My Strong Suspicion About the Future
 
 The future probably does not look like one giant omniscient super-agent carrying infinite context. It probably looks more like an attentional operating system: dynamic context paging, semantic memory hierarchies, ephemeral tool activation, scoped reasoning domains, active relevance pruning, and attention-aware orchestration.
 
 AI systems will increasingly resemble operating systems, distributed schedulers, database query planners, and information routing engines — not just chatbots. And once you see that, much of the industry's direction suddenly becomes clearer. The AI ecosystem is slowly rediscovering decades of operating systems theory, distributed systems design, database indexing, compiler optimization, caching strategies, and information retrieval research — just through the lens of transformers instead of CPUs.
 
-## Final Thought
-
-MCP itself is not the problem. Standardized interoperability is probably necessary for the future of AI systems. The problem is architectural immaturity around context economics. The industry initially assumed every tool should always remain visible, every schema should remain active, and every capability should remain globally available. That assumption is beginning to collapse.
-
-<Callout type="historical">
-  The future belongs to systems that understand: capability without attentional discipline becomes self-sabotage. And that realization may define the next era of AI architecture.
-</Callout>
-
 ## Related Notes
 
 - [The Silicon Ceiling](./the-silicon-ceiling) — the broader argument about why transformer-based AI may face fundamental limits on the path to AGI
-- [Transformer Scaling Laws vs Quantum State Superposition](./transformer-vs-qubit) — the physics and hardware constraints underpinning why attention budgets are finite and scaling is not free
+- [Transformers vs Qubits](./transformer-vs-qubit) — the physics and hardware constraints underpinning why attention budgets are finite and scaling is not free

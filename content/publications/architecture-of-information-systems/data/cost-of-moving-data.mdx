@@ -178,7 +178,7 @@ There is a temptation to think of software as abstract. Code feels weightless, q
 
 ## A More Important Lesson
 
-This article is not really about databases, nor is it about serialization. It is about a recurring misconception. We often assume the value of information lies in storing it, or computing it. Increasingly, the cost lies in moving it.
+Behind the databases and serialization formats sits a recurring misconception. We often assume the value of information lies in storing it, or computing it. Increasingly, the cost lies in moving it.
 
 The modern data stack spends enormous effort transferring information between systems designed to understand it: databases, applications, warehouses, visualization platforms, machine learning pipelines. Each boundary introduces friction. Each transition introduces cost. The information remains identical, but the effort required to move it continues accumulating.
 
@@ -186,7 +186,7 @@ The modern data stack spends enormous effort transferring information between sy
 
 ## Looking Ahead
 
-So far, this series has explored how complexity emerges from storage, state, memory, and data movement. The next challenge takes us even closer to the physical foundations of computing, because before information can travel across services, APIs, and databases, it must first enter the machine.
+The next challenge takes us even closer to the physical foundations of computing, because before information can travel across services, APIs, and databases, it must first enter the machine.
 
 Every network request ultimately arrives through a surprisingly simple construct: a socket. Four values. Two endpoints. One connection. And together they govern nearly every interaction on the modern Internet — continue to **[The 4-Tuple Limit](../infrastructure/the-four-tuple)**.
 
