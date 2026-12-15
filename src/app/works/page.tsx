@@ -10,12 +10,12 @@ import { openGraph } from "@/lib/og/metadata";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/works" },
-  title: "Works",
+  title: "Works: pipelines, engines and agents",
   description:
     "Pipelines, engines and agents in production, one published customer story, and the research underneath.",
   openGraph: openGraph({
     url: "/works",
-    title: "Works | Shreyas Agarwal",
+    title: "Works: pipelines, engines and agents | Shreyas Agarwal",
     description:
       "What I’ve built, filed by the problem it solved: data pipelines, a browser-native analytics engine, versioned quantities, and agents with a person at the gate.",
   }),

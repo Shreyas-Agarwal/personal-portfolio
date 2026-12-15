@@ -14,12 +14,12 @@ import { getAllArticles, getAllPublications } from "@/lib/publication/loader";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/works/publications" },
-  title: "Publications",
+  title: "Publications and engineering case studies",
   description:
     "Engineering case studies, technical specifications, and research notes on data systems, local-first computing, and architecture.",
   openGraph: openGraph({
     url: "/works/publications",
-    title: "Publications | Shreyas Agarwal",
+    title: "Publications and engineering case studies | Shreyas Agarwal",
     description: "Case studies, technical specifications, and architectural essays.",
   }),
 };

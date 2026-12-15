@@ -7,11 +7,11 @@ import { Tiles } from "@/components/sections/home/Tiles";
 import { WorkRegister } from "@/components/sections/home/WorkRegister";
 import { WritingTeaser } from "@/components/sections/home/WritingTeaser";
 import { openGraph } from "@/lib/og/metadata";
+import { SITE_DESCRIPTION } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
-  description:
-    "Product and Data Engineer building decision engines, automation pipelines, and platforms that keep operating under real-world constraints.",
+  description: SITE_DESCRIPTION,
   openGraph: openGraph({
     url: "/",
     title: "Shreyas Agarwal | Data & Systems Engineer",

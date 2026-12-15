@@ -11,11 +11,11 @@ import { getAllPublications } from "@/lib/publication/loader";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/writing/field-notes" },
-  title: "Field Notes",
+  title: "Field notes on data and systems work",
   description: "Short, unfinished observations from engineering, product, and systems work.",
   openGraph: openGraph({
     url: "/writing/field-notes",
-    title: "Field Notes | Shreyas Agarwal",
+    title: "Field notes on data and systems work | Shreyas Agarwal",
     description: "Short, unfinished observations from engineering, product, and systems work.",
   }),
 };
