@@ -7,6 +7,7 @@
   "volume": "Volume I",
   "revision": "Revision 01",
   "date": "2026-08-06",
+  "updated": "2026-12-13",
   "program": "Process & Practice",
   "author": "Shreyas Agarwal",
   "domains": ["Application Security", "Systems Architecture", "Organizational Theory"],
@@ -20,31 +21,37 @@
     {
       "id": "ssrf",
       "title": "1. SSRF",
+      "description": "Server-side request forgery as an organizational failure: how attackers borrow a server's network position, and why denylists keep falling short.",
       "href": "01-ssrf"
     },
     {
       "id": "csrf",
       "title": "2. CSRF",
+      "description": "Cross-site request forgery: how browsers attach ambient credentials to requests anyone can trigger, double-submit cookies, and why checking the cookie never held.",
       "href": "02-csrf"
     },
     {
       "id": "samesite-cookies",
       "title": "3. SameSite Cookies",
+      "description": "SameSite cookies: why the old default existed, what Strict and Lax fix, where each breaks, and why browser vendors ended up owning the fix.",
       "href": "03-samesite-cookies"
     },
     {
       "id": "cors",
       "title": "4. CORS",
+      "description": "CORS as a relaxation of the same-origin policy: simple requests, preflights, credentials, and why Access-Control-Allow-Origin: * is rarely revisited.",
       "href": "04-cors"
     },
     {
       "id": "clickjacking",
       "title": "5. Clickjacking",
+      "description": "Clickjacking: invisible iframes that trick people into clicking, how X-Frame-Options and frame-ancestors defend against it, and the variants worth knowing.",
       "href": "05-clickjacking"
     },
     {
       "id": "csp",
       "title": "6. CSP",
+      "description": "Content Security Policy: what each directive decides, why policies go stale as applications change, and the difference between enforcing and report-only mode.",
       "href": "06-csp"
     }
   ]

@@ -37,6 +37,8 @@ export interface PublicationSection {
    * When omitted, the section is a non-navigable group header (label only).
    */
   href?: string;
+  /** One-sentence summary used as the page's meta description. */
+  description?: string;
   /** Optional group divider label above this section (e.g. "Architecture"). */
   group?: string;
   children?: PublicationSection[];
@@ -67,6 +69,8 @@ export interface PublicationManifest {
   revision?: string;
   /** ISO 8601 date string */
   date: string;
+  /** ISO 8601 date of the last substantive revision; defaults to `date`. */
+  updated?: string;
   /** Human-readable reading time, e.g. "24 min read" */
   readingTime?: string;
 
@@ -152,6 +156,10 @@ export interface PublicationArticle {
   domains: string[];
   /** ISO 8601 date, inherited from the parent publication. */
   date: string;
+  /** ISO 8601 date of the last substantive revision, inherited from the parent publication. */
+  updated: string;
+  /** One-sentence summary, when the series' manifest gives one. */
+  description?: string;
   /** Top-level track/group label, e.g. "Reality". */
   group?: string;
   /** Nearest parent section title, e.g. "I. Reality" — the article's immediate grouping. */

@@ -5,6 +5,7 @@
   "subtitle": "Engineering principles on data modeling, state boundaries, operational vs analytical schemas, and infrastructure dynamics.",
   "abstract": "A multi-part publication exploring how information moves, transforms, and persists in production software systems — from normalized OLTP schemas and medallion architectures to connection pool memory leaks and 4-tuple TCP limits.",
   "date": "2026-07-01",
+  "updated": "2026-12-13",
   "program": "Data & Information Systems",
   "author": "Shreyas Agarwal",
   "revision": "Revision 02",
@@ -19,56 +20,67 @@
       "id": "data-track",
       "title": "Data Architecture",
       "group": "Data Architecture",
+      "description": "Overview of the Data Architecture track: ten articles on how information is modeled, trusted, moved and stored, from operational schemas to the analytics maturity curve.",
       "href": "data/overview",
       "children": [
         {
           "id": "oltp-vs-olap",
           "title": "Operational vs Analytical Schemas",
+          "description": "Why the database that runs a business is the wrong place to understand it: OLTP versus OLAP workloads, normalization, analytical systems and medallion architecture.",
           "href": "data/oltp-vs-olap"
         },
         {
           "id": "canonical-business-model",
           "title": "Canonical Data Models",
+          "description": "Why analytics platforms need a canonical business model: keeping business logic out of dashboards and shielding reporting from operational schemas and vendor definitions.",
           "href": "data/canonical-business-model"
         },
         {
           "id": "generic-relationship-cost",
           "title": "Cost of Generic Relationships",
+          "description": "The structural cost of generic relationship graphs and entity-attribute-value models: how flexibility defeats the query optimizer and builds up performance debt.",
           "href": "data/generic-relationship-cost"
         },
         {
           "id": "history-as-feature",
           "title": "History as a First-Class Feature",
+          "description": "Why analytical systems become temporal systems: preserving history with append-only records and slowly changing dimensions, and the cost of answering what changed.",
           "href": "data/history-as-feature"
         },
         {
           "id": "cost-of-moving-data",
           "title": "The Hidden Cost of Moving Data",
+          "description": "The hidden cost of moving data between systems: serialization, network transport and execution boundaries, and why row formats become expensive for analytics.",
           "href": "data/cost-of-moving-data"
         },
         {
           "id": "random-uuids",
           "title": "Cost of Random UUID Keys",
+          "description": "How random UUIDv4 primary keys break index locality and cause page splits in B-tree databases, and why sequential identifiers behave better on disk.",
           "href": "data/random-uuids"
         },
         {
           "id": "dashboard-first-anti-pattern",
           "title": "The Dashboard-First Anti-Pattern",
+          "description": "How building dashboards before the data model creates metric hoarding and Gold-layer debt, and how to stop dashboards becoming products without purpose.",
           "href": "data/dashboard-first-anti-pattern"
         },
         {
           "id": "modern-analytical-transport",
           "title": "Arrow, ADBC & the Death of ODBC",
+          "description": "How Apache Arrow and ADBC remove the serialization tax of ODBC for analytical queries by sharing one columnar memory layout across languages and systems.",
           "href": "data/modern-analytical-transport"
         },
         {
           "id": "spatial-intelligence",
           "title": "Spatial Intelligence: Maps Are Not Tables",
+          "description": "Why B-trees fail on spatial data, and how R-trees, quadtrees and H3 index geometry for transit problems such as route reconstruction and delay propagation.",
           "href": "data/spatial-intelligence"
         },
         {
           "id": "analytics-maturity-curve",
           "title": "The Analytics Platform Maturity Curve",
+          "description": "A maturity curve for analytics platforms, from static reports and dashboards to semantic models and operational intelligence, traced across the data track.",
           "href": "data/analytics-maturity-curve"
         }
       ]
@@ -77,56 +89,67 @@
       "id": "infra-track",
       "title": "Infrastructure Systems",
       "group": "Infrastructure Systems",
+      "description": "Overview of the Infrastructure track: ten articles on keeping information available, fast and recoverable once schemas are deployed, from gateways to recovery.",
       "href": "infrastructure/overview",
       "children": [
         {
           "id": "application-is-not-system",
           "title": "Application Code Is Not the System",
+          "description": "Why a successful request depends on far more than your deployed code: DNS, TLS, reverse proxies and routing, and why outages are often not code bugs.",
           "href": "infrastructure/application-is-not-system"
         },
         {
           "id": "dependency-bleed",
           "title": "Dependency Bleed",
+          "description": "How failures in external dependencies spread through a system, and how circuit breakers, bulkheads and architectural isolation contain the damage.",
           "href": "infrastructure/dependency-bleed"
         },
         {
           "id": "modern-memory-leak",
           "title": "Modern Memory Leaks",
+          "description": "Memory leaks in garbage-collected runtimes: unresolved promises, ever-growing collections and event-loop pressure, and why streaming systems amplify them.",
           "href": "infrastructure/modern-memory-leak"
         },
         {
           "id": "session-state-has-a-cost",
           "title": "Session State Costs",
+          "description": "Why compute should be disposable but state should not: sticky sessions, stateful servers and horizontal scaling, with state moved into dedicated infrastructure.",
           "href": "infrastructure/session-state-has-a-cost"
         },
         {
           "id": "the-four-tuple",
           "title": "The 4-Tuple Limit",
+          "description": "How the TCP 4-tuple of source and destination IP and port limits concurrent connections, why it causes EADDRNOTAVAIL and port exhaustion, and why modern architectures hit it.",
           "href": "infrastructure/the-four-tuple"
         },
         {
           "id": "the-reverse-proxy",
           "title": "The Reverse Proxy Gateway",
+          "description": "Why a reverse proxy is the real application gateway: TLS termination, routing, slow-loris protection and shielding single-threaded runtimes from hostile traffic.",
           "href": "infrastructure/the-reverse-proxy"
         },
         {
           "id": "gateway-backpressure",
           "title": "Backpressure & Graceful Degradation",
+          "description": "How gateways should apply backpressure and degrade gracefully under load: bounded queues, ingestion thresholds and shedding traffic before a spike becomes an outage.",
           "href": "infrastructure/gateway-backpressure"
         },
         {
           "id": "caches-are-harder-than-databases",
           "title": "Caches Are Far Harder Than Databases",
+          "description": "Why caches are harder than databases: invalidation fan-out, two kinds of race condition, and the trade-offs of read-through, write-through and write-behind.",
           "href": "infrastructure/caches-are-harder-than-databases"
         },
         {
           "id": "unconditional-recovery",
           "title": "Designing for Unconditional Recovery",
+          "description": "Designing for recovery, not just prevention: health checks, readiness versus liveness, circuit breaker recovery and why statelessness is a precondition.",
           "href": "infrastructure/unconditional-recovery"
         },
         {
           "id": "stability-is-a-core-constraint",
           "title": "Stability Is a Core Constraint, Not a Post-Script",
+          "description": "The closing argument of the series: stability is a design-time constraint, not a backlog item, traced article by article across the data and infrastructure tracks.",
           "href": "infrastructure/stability-is-a-core-constraint"
         }
       ]

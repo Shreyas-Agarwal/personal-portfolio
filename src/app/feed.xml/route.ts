@@ -1,25 +1,10 @@
-import { getAllFieldNotes } from "@/lib/field-notes/loader";
-import {
-  getAllArticles,
-  getAllPublications,
-  loadPublicationDocument,
-  resolvePublicationSource,
-} from "@/lib/publication/loader";
-import {
-  blocksToPlainText,
-  type PublicationPlainBlock,
-  parsePublicationPlainText,
-} from "@/lib/publication/plain-text";
-import { AUTHOR, absolute, escapeXml, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import type { PublicationPlainBlock } from "@/lib/publication/plain-text";
+import { AUTHOR, escapeXml, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { type CorpusItem, loadCorpus } from "@/lib/writing-corpus";
 
 export const dynamic = "force-static";
 
-interface Item {
-  title: string;
-  url: string;
-  date: string;
-  summary?: string;
-  categories: string[];
+interface Item extends Omit<CorpusItem, "blocks"> {
   html: string;
 }
 
@@ -43,65 +28,11 @@ function blocksToHtml(blocks: PublicationPlainBlock[]): string {
     .join("");
 }
 
-async function publicationItems(): Promise<Item[]> {
-  const items: Item[] = [];
-
-  for (const pub of getAllPublications()) {
-    const source = resolvePublicationSource(pub.id);
-    try {
-      const doc = await loadPublicationDocument(source, []);
-      items.push({
-        title: pub.title,
-        url: absolute(`/works/publications/${pub.id}`),
-        date: pub.date,
-        summary: pub.abstract ?? pub.subtitle,
-        categories: pub.domains ?? [],
-        html: blocksToHtml(parsePublicationPlainText(doc.source)),
-      });
-    } catch {
-      // A publication whose overview cannot be loaded is simply left out of the feed.
-    }
-  }
-
-  for (const article of getAllArticles()) {
-    const slug = article.url
-      .replace(`/works/publications/${article.publicationId}/`, "")
-      .split("/");
-    try {
-      const doc = await loadPublicationDocument(
-        resolvePublicationSource(article.publicationId),
-        slug,
-      );
-      items.push({
-        title: `${article.title} — ${article.publicationTitle}`,
-        url: absolute(article.url),
-        date: article.date,
-        summary: blocksToPlainText(parsePublicationPlainText(doc.source)).slice(0, 280).trim(),
-        categories: article.domains,
-        html: blocksToHtml(parsePublicationPlainText(doc.source)),
-      });
-    } catch {
-      // Same: skip anything that fails to load rather than break the whole feed.
-    }
-  }
-  return items;
-}
-
-function noteItems(): Item[] {
-  return getAllFieldNotes().map((n) => ({
-    title: n.title,
-    url: absolute(`/writing/field-notes/${n.slug}`),
-    date: n.date,
-    summary: n.excerpt,
-    categories: n.tags,
-    html: blocksToHtml(parsePublicationPlainText(n.source)),
-  }));
-}
-
 export async function GET() {
-  const items = [...(await publicationItems()), ...noteItems()].sort((a, b) =>
-    a.date > b.date ? -1 : 1,
-  );
+  const items: Item[] = (await loadCorpus()).map(({ blocks, ...item }) => ({
+    ...item,
+    html: blocksToHtml(blocks),
+  }));
   const latest = items[0]?.date ?? new Date().toISOString();
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

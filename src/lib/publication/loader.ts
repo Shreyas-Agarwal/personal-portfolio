@@ -99,6 +99,7 @@ export function loadPublicationManifest(publicationRoot: string): PublicationMan
       volume: data.volume as string | undefined,
       revision: data.revision as string | undefined,
       date: (data.date as string) ?? new Date().toISOString().slice(0, 10),
+      updated: data.updated as string | undefined,
       domains: (data.domains as string[]) ?? [],
       author: data.author as string | undefined,
       github: data.github as string | undefined,
@@ -240,6 +241,8 @@ function collectArticles(
         program: manifest.program,
         domains: manifest.domains ?? [],
         date: manifest.date,
+        updated: manifest.updated ?? manifest.date,
+        description: s.description,
         group,
         trackTitle: inheritedTrack,
       });

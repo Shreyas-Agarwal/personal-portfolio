@@ -7,6 +7,7 @@
   "volume": "Volume II",
   "revision": "Revision 01",
   "date": "2026-08-04",
+  "updated": "2026-12-13",
   "program": "Data & Information Systems",
   "author": "Shreyas Agarwal",
   "domains": ["Systems Architecture", "Data Infrastructure", "Semantic Engineering"],
@@ -25,21 +26,25 @@
         {
           "id": "vision-paper",
           "title": "00 Vision Paper",
+          "description": "A vision paper on semantic models: why analytical systems re-encode business meaning in every dashboard, report and AI assistant, and the architecture that defines it once.",
           "href": "00-vision-paper"
         },
         {
           "id": "executive-proposal",
           "title": "01 Executive Proposal",
+          "description": "An executive proposal to define business meaning before Gold-layer tables exist: it costs days up front, while migrating afterwards costs months.",
           "href": "01-executive-proposal"
         },
         {
           "id": "architecture-overview",
           "title": "02 Architecture Overview",
+          "description": "Architecture overview of a semantic layer: four registries, a compiler with projection views, and an execution runtime with session isolation.",
           "href": "02-architecture-overview"
         },
         {
           "id": "technical-specification",
           "title": "03 Technical Specification",
+          "description": "Technical specification for a semantic layer: entity-first modeling, four registries, SemanticEntity and ColumnMapping schemas, tool codegen and the query planner.",
           "href": "03-technical-specification"
         }
       ]

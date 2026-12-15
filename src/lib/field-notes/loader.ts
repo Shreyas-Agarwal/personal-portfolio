@@ -20,6 +20,11 @@ function computeReadingTime(source: string): string {
   return `${minutes} min read`;
 }
 
+/** YAML parses bare dates into Date objects; the types promise ISO strings. */
+function isoDate(value: unknown): string {
+  return value instanceof Date ? value.toISOString().slice(0, 10) : String(value);
+}
+
 function loadFieldNoteFile(filePath: string): FieldNote {
   const raw = fs.readFileSync(filePath, "utf8");
   const { data, content } = matter(raw);
@@ -29,10 +34,8 @@ function loadFieldNoteFile(filePath: string): FieldNote {
   return {
     ...frontmatter,
     // YAML parses bare dates into Date objects; keep the ISO string the type promises.
-    date:
-      (frontmatter.date as unknown) instanceof Date
-        ? (frontmatter.date as unknown as Date).toISOString().slice(0, 10)
-        : String(frontmatter.date),
+    date: isoDate(frontmatter.date),
+    updated: frontmatter.updated ? isoDate(frontmatter.updated) : undefined,
     slug,
     tags: frontmatter.tags ?? [],
     readingTime: computeReadingTime(content),

@@ -14,6 +14,8 @@ export interface FieldNoteFrontmatter {
   title: string;
   /** ISO 8601 date string */
   date: string;
+  /** ISO 8601 date of the last substantive revision; defaults to `date`. */
+  updated?: string;
   tags?: string[];
   /** Short hook shown in list views. */
   excerpt?: string;

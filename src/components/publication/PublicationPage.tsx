@@ -88,7 +88,10 @@ export async function publicationMetadata(id: string, slug: string[] = []): Prom
     }
 
     const title = isIndex ? doc.manifest.title : `${doc.current.title} — ${doc.manifest.title}`;
-    const description = doc.manifest.abstract ?? doc.manifest.subtitle;
+    const description =
+      (isIndex ? undefined : doc.current.description) ??
+      doc.manifest.abstract ??
+      doc.manifest.subtitle;
     const path = `/works/publications/${id}${slug.length ? `/${slug.join("/")}` : ""}`;
     return {
       title,
@@ -103,6 +106,7 @@ export async function publicationMetadata(id: string, slug: string[] = []): Prom
         description,
         url: path,
         publishedTime: doc.manifest.date,
+        modifiedTime: doc.manifest.updated ?? doc.manifest.date,
         authors: [doc.manifest.author ?? AUTHOR],
         tags: doc.manifest.domains,
       }),
@@ -237,9 +241,10 @@ export async function PublicationPage({
     "@context": "https://schema.org",
     "@type": isIndexPage ? "Article" : "TechArticle",
     headline: isIndexPage ? manifest.title : `${current.title} — ${manifest.title}`,
-    description: manifest.abstract ?? manifest.subtitle,
+    description:
+      (isIndexPage ? undefined : current.description) ?? manifest.abstract ?? manifest.subtitle,
     datePublished: manifest.date,
-    dateModified: manifest.date,
+    dateModified: manifest.updated ?? manifest.date,
     author: { "@type": "Person", name: manifest.author ?? AUTHOR },
     keywords: manifest.domains,
     url: absolute(currentPath),

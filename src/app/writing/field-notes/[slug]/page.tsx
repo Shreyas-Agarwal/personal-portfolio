@@ -41,6 +41,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         description: note.excerpt,
         url: path,
         publishedTime: note.date,
+        modifiedTime: note.updated ?? note.date,
+        authors: [AUTHOR],
         tags: note.tags,
       }),
     };
@@ -89,7 +91,7 @@ export default async function FieldNotePage({ params }: PageProps) {
           headline: note.title,
           description: note.excerpt,
           datePublished: note.date,
-          dateModified: note.date,
+          dateModified: note.updated ?? note.date,
           author: { "@type": "Person", name: AUTHOR },
           keywords: note.tags,
           url: absolute(`/writing/field-notes/${note.slug}`),
