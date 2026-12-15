@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Wrap } from "@/components/ui/sheet-marks";
@@ -45,14 +46,19 @@ function PhotoSlot({
   if (src) {
     return (
       <figure className={`m-0 w-full ${className ?? ""}`}>
-        {/* biome-ignore lint/performance/noImgElement: static photograph */}
-        <img
-          src={src}
-          alt={label}
-          loading="lazy"
-          className="block aspect-[3/2] w-full border border-ink object-cover sm:aspect-[var(--photo-aspect)]"
-          style={{ ["--photo-aspect" as string]: aspect, objectPosition: position }}
-        />
+        <div
+          className="relative block aspect-[3/2] w-full border border-ink sm:aspect-[var(--photo-aspect)]"
+          style={{ ["--photo-aspect" as string]: aspect }}
+        >
+          <Image
+            src={src}
+            alt={label}
+            fill
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            className="object-cover"
+            style={{ objectPosition: position }}
+          />
+        </div>
         {credit && (
           <figcaption className="mt-2 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-ink-3">
             <a href={credit.href} target="_blank" rel="noopener noreferrer" className="underline">

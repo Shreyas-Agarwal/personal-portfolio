@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   // Allow .md and .mdx files to act as Next.js pages / imports
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   reactCompiler: true,
+  images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
     return [
       // Legacy journal URLs -> new Architecture of Information Systems publication
