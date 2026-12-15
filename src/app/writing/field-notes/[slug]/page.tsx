@@ -15,6 +15,7 @@ import { getNoteStage } from "@/lib/field-notes/stage";
 import { openGraph } from "@/lib/og/metadata";
 import { getAllPublications } from "@/lib/publication/loader";
 import { AUTHOR, absolute } from "@/lib/site";
+import { authorRef, breadcrumbs, graph, PERSON_ID } from "@/lib/structured-data";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -85,18 +86,29 @@ export default async function FieldNotePage({ params }: PageProps) {
   return (
     <>
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "BlogPosting",
-          headline: note.title,
-          description: note.excerpt,
-          datePublished: note.date,
-          dateModified: note.updated ?? note.date,
-          author: { "@type": "Person", name: AUTHOR },
-          keywords: note.tags,
-          url: absolute(`/writing/field-notes/${note.slug}`),
-          mainEntityOfPage: absolute(`/writing/field-notes/${note.slug}`),
-        }}
+        data={graph(
+          {
+            "@type": "BlogPosting",
+            "@id": `${absolute(`/writing/field-notes/${note.slug}`)}#article`,
+            headline: note.title,
+            description: note.excerpt,
+            datePublished: note.date,
+            dateModified: note.updated ?? note.date,
+            inLanguage: "en",
+            author: authorRef,
+            publisher: { "@id": PERSON_ID },
+            keywords: note.tags,
+            url: absolute(`/writing/field-notes/${note.slug}`),
+            mainEntityOfPage: absolute(`/writing/field-notes/${note.slug}`),
+            image: absolute(`/og/writing/field-notes/${note.slug}`),
+          },
+          breadcrumbs([
+            { name: "Home", path: "/" },
+            { name: "Writing", path: "/writing" },
+            { name: "Field notes", path: "/writing/field-notes" },
+            { name: note.title, path: `/writing/field-notes/${note.slug}` },
+          ]),
+        )}
       />
       <WritingTabs active="field-notes" />
       <Wrap className="pt-8 pb-16 sm:pt-10 lg:pb-20">

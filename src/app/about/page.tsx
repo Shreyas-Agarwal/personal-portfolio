@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import { Chapters } from "@/components/sections/about/Chapters";
 import { Hero } from "@/components/sections/about/Hero";
 import { Now } from "@/components/sections/about/Now";
 import { Thread } from "@/components/sections/about/Thread";
 import { openGraph } from "@/lib/og/metadata";
+import { absolute } from "@/lib/site";
+import { breadcrumbs, graph, PERSON_ID, personNode, websiteNode } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
@@ -21,6 +24,24 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
+      <JsonLd
+        data={graph(
+          websiteNode(),
+          personNode(),
+          {
+            "@type": "ProfilePage",
+            "@id": `${absolute("/about")}#profile`,
+            url: absolute("/about"),
+            name: "About Shreyas Agarwal",
+            isPartOf: { "@id": websiteNode()["@id"] },
+            mainEntity: { "@id": PERSON_ID },
+          },
+          breadcrumbs([
+            { name: "Home", path: "/" },
+            { name: "About", path: "/about" },
+          ]),
+        )}
+      />
       <Hero />
       <Chapters />
       <Thread />

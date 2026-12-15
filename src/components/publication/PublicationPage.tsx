@@ -61,6 +61,7 @@ import { blocksToPlainText, parsePublicationPlainText } from "@/lib/publication/
 import { isReaderMode, withPublicationQuery } from "@/lib/publication/query";
 import type { PublicationSection } from "@/lib/publication/types";
 import { AUTHOR, absolute } from "@/lib/site";
+import { authorRef, breadcrumbs, graph, PERSON_ID } from "@/lib/structured-data";
 
 export interface PublicationPageProps {
   id: string;
@@ -237,22 +238,37 @@ export async function PublicationPage({
   });
 
   const isIndexPage = slug.length === 0;
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": isIndexPage ? "Article" : "TechArticle",
-    headline: isIndexPage ? manifest.title : `${current.title} — ${manifest.title}`,
-    description:
-      (isIndexPage ? undefined : current.description) ?? manifest.abstract ?? manifest.subtitle,
-    datePublished: manifest.date,
-    dateModified: manifest.updated ?? manifest.date,
-    author: { "@type": "Person", name: manifest.author ?? AUTHOR },
-    keywords: manifest.domains,
-    url: absolute(currentPath),
-    mainEntityOfPage: absolute(currentPath),
-    isPartOf: isIndexPage
-      ? undefined
-      : { "@type": "CreativeWorkSeries", name: manifest.title, url: absolute(basePath) },
-  };
+  const pageTitle = isIndexPage ? manifest.title : `${current.title} — ${manifest.title}`;
+  const jsonLd = graph(
+    {
+      "@type": isIndexPage ? "Article" : "TechArticle",
+      "@id": `${absolute(currentPath)}#article`,
+      headline: pageTitle,
+      description:
+        (isIndexPage ? undefined : current.description) ?? manifest.abstract ?? manifest.subtitle,
+      datePublished: manifest.date,
+      dateModified: manifest.updated ?? manifest.date,
+      inLanguage: "en",
+      author:
+        manifest.author && manifest.author !== AUTHOR
+          ? { "@type": "Person", name: manifest.author }
+          : authorRef,
+      publisher: { "@id": PERSON_ID },
+      keywords: manifest.domains,
+      url: absolute(currentPath),
+      mainEntityOfPage: absolute(currentPath),
+      image: absolute(`/og${currentPath}`),
+      isPartOf: isIndexPage
+        ? undefined
+        : { "@type": "CreativeWorkSeries", name: manifest.title, url: absolute(basePath) },
+    },
+    breadcrumbs([
+      { name: "Home", path: "/" },
+      { name: "Publications", path: "/works/publications" },
+      { name: manifest.title, path: basePath },
+      ...(isIndexPage ? [] : [{ name: current.title, path: currentPath }]),
+    ]),
+  );
 
   return (
     <PublicationShell
