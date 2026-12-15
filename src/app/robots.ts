@@ -7,7 +7,7 @@ import { AI_CRAWLERS, SITE_URL } from "@/lib/site";
  * (a robots.txt rule would only advertise their URLs).
  */
 export default function robots(): MetadataRoute.Robots {
-  const disallow = ["/private/", "/api/"];
+  const disallow = ["/private/", "/api/", "/publication-live/"];
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow },
