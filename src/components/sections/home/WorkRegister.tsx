@@ -47,15 +47,16 @@ const ENTRIES: Entry[] = [
   {
     code: "C-01",
     category: "Consulting",
-    title: "DLF’s move to Autodesk Construction Cloud, presented at AU 2025",
+    title: "DLF’s move to Autodesk Construction Cloud: core implementation team",
     chip: "Published",
     href: "/works#c01",
   },
   {
     code: "L-01",
     category: "Labs",
-    title: "Transit Intelligence, Go Event Lab, Lakehouse Lab",
-    chip: "R&D",
+    title: "Transit Intelligence: every Swiss station, mapped on H3 hexagons",
+    chip: "Live",
+    live: true,
     href: "/works#l01",
   },
   {

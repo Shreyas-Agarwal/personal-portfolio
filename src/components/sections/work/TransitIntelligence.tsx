@@ -64,10 +64,10 @@ export function TransitIntelligence() {
     <CaseSheet
       id="l01"
       sheet="Sheet L-01 · Labs"
-      title="What a transit network cannot lose"
+      title="How far a transit network reaches, and what it cannot lose"
       facts={[
         { label: "Project", value: "Transit Intelligence" },
-        { label: "Setting", value: "Zurich, open timetable data" },
+        { label: "Setting", value: "All of Switzerland, open timetable data" },
         { label: "Site", value: <Out href={SITE}>transit.agarwal.systems</Out> },
         { label: "Source", value: <Out href={SOURCE}>GitHub</Out> },
         { label: "Status", value: <Chip tone="live">Live site</Chip> },
@@ -76,27 +76,28 @@ export function TransitIntelligence() {
         {
           label: "Situation",
           marker: "node",
-          body: "A transit map shows where the lines go. It does not show which stations the network cannot lose, or what one held tram does to the others.",
+          body: "A transit map shows where the lines go. It does not show how far you can get from a stop at 11 at night, which stations the network cannot lose, or what one held tram does to the others.",
         },
         {
           label: "Constraint",
           marker: "node",
-          body: "The national timetable, around 50 million stop times, processed on one machine with about 3 GB of memory.",
+          body: "The national timetable: 34,735 stations and every scheduled trip, processed on one machine with about 3 GB of memory. Every station is an origin, at 18 times of day and week.",
         },
         {
           label: "Decision",
           marker: "gate",
-          body: "Do the heavy work once, ahead of time. Publish small static files, and let the browser query them and replay delays itself.",
+          body: "A routing engine in Rust, checked against an independent search on 400 random timetables, does the heavy work once, ahead of time. The results go onto H3 hexagons and into small static files that the browser queries and replays itself.",
         },
         {
           label: "Result",
           marker: "signal",
           body: (
             <>
-              <span className="hl">43 of 1,528 stations</span> are single points of failure,
-              counting walks up to 250 m. Those 1,528 are the connected weekday network, out of
-              1,580 stations in all. In simulation, 53% of 5-minute holds in the morning peak make
-              no other trip late. At 8 minutes, only 21% do.
+              <span className="hl">208,410 journeys searched in 28 seconds.</span> At 23:00 on a
+              weekday, 40% of the stations with service at noon reach fewer than 10 places within an
+              hour. The median station in canton Zürich reaches 678 places in an hour; in Obwalden,
+              17. In Zürich, 43 of 1,528 stations are single points of failure, and a tram held ten
+              times longer passes on more than 300 times the lateness.
             </>
           ),
         },
@@ -104,7 +105,7 @@ export function TransitIntelligence() {
           label: "Not built",
           marker: "not-built",
           muted: true,
-          body: "Live data. All of it comes from the scheduled timetable for the year that ended on 12/12/2026 (snapshot of 10/12/2026), with no signals, track layout or passengers. Compare places with it; do not predict minutes.",
+          body: "Live data, and population. Everything comes from the scheduled timetable, with no signals, track layout or passengers, and a hexagon is weighted by land, not by the people living in it. That comes next. Compare places with it; do not predict minutes.",
         },
       ]}
       figure={{
