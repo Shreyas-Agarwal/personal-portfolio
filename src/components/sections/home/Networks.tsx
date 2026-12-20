@@ -17,9 +17,22 @@ export function Networks() {
               losses matter most, and where the tipping points sit, the thresholds past which a
               network cannot recover.
             </p>
-            <p className="mb-[1.6rem] font-serif text-[1.2rem] leading-[1.45] text-bone sm:mb-8 sm:text-[1.25rem] lg:text-[1.45rem]">
+            <p className="mb-4 font-serif text-[1.2rem] leading-[1.45] text-bone sm:mb-[1.2rem] sm:text-[1.25rem] lg:text-[1.45rem]">
               Every system on this page is built around the same question: what happens when a part
               goes missing?
+            </p>
+            <p className="mb-[1.6rem] font-serif text-[1.2rem] leading-[1.45] text-bone sm:mb-8 sm:text-[1.25rem] lg:text-[1.45rem]">
+              Today I ask it of Switzerland’s public transport.{" "}
+              <a
+                href="https://transit.agarwal.systems"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border-b border-paper hover:text-signal"
+              >
+                Transit Intelligence
+              </a>{" "}
+              maps how far every station reaches, hour by hour, on H3 hexagons, and what the network
+              cannot afford to lose.
             </p>
             <Link
               href="/works"

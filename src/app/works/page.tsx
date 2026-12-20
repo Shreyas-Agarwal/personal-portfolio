@@ -27,11 +27,11 @@ export default function WorksPage() {
       <Hero />
       <Register />
       <Cases />
+      <TransitIntelligence />
       <AiSection />
       <DeliveredSection />
       <CustomerStory />
       <OriginAndLabs />
-      <TransitIntelligence />
     </>
   );
 }

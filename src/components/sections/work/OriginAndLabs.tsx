@@ -4,8 +4,8 @@ import { NetworkNarrow, NetworkWide } from "./figures";
 const LABS = [
   {
     tag: "L-01 · Transit Intelligence",
-    title: "Weak points and knock-on delays",
-    body: "Zurich’s scheduled public transport treated as a system: what it cannot lose, and how a delay spreads.",
+    title: "Reach, weak points and knock-on delays",
+    body: "Switzerland’s scheduled public transport treated as a system: how far each station reaches, what the network cannot lose, and how a delay spreads.",
     href: "#l01",
   },
   {

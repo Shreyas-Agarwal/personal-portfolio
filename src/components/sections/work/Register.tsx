@@ -28,6 +28,13 @@ const ENTRIES: Array<{
     chip: "Pilot",
   },
   {
+    code: "L-01",
+    href: "#l01",
+    title: "Transit Intelligence: reachability for every Swiss station",
+    chip: "Live",
+    tone: "live",
+  },
+  {
     code: "A-01",
     href: "#a01",
     title: "An agent that builds dashboards, with a person at the gate",
@@ -65,12 +72,6 @@ const ENTRIES: Array<{
     href: "#n01",
     title: "Extinction dynamics in plant–insect networks",
     chip: "Complete",
-  },
-  {
-    code: "L-01",
-    href: "#l01",
-    title: "Transit Intelligence, Go Event Lab, Lakehouse Lab",
-    chip: "R&D",
   },
 ];
 
