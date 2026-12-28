@@ -60,6 +60,13 @@ const ENTRIES: Entry[] = [
     href: "/works#l01",
   },
   {
+    code: "L-02",
+    category: "Open source",
+    title: "Zugvogel: DuckDB inside React Native apps",
+    chip: "Beta",
+    href: "/works/zugvogel",
+  },
+  {
     code: "W-01",
     category: "Writing",
     title: "Architecture of Information Systems",
@@ -107,10 +114,10 @@ export function WorkRegister() {
             </h2>
             <p className="mt-[0.9rem] mb-[1.6rem] max-w-[34rem] text-ink-2 sm:mt-4 sm:mb-8">
               <span className="sm:hidden">
-                Seven bodies of work and the three ideas they share. Tap a node to jump to it.
+                Eight bodies of work and the three ideas they share. Tap a node to jump to it.
               </span>
               <span className="hidden sm:inline">
-                Seven bodies of work and the three ideas they share. The diamonds are the ideas;
+                Eight bodies of work and the three ideas they share. The diamonds are the ideas;
                 follow a line to see where each one was tested.
               </span>
             </p>

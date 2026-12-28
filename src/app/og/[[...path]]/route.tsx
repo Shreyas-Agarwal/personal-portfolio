@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getAllFieldNotes } from "@/lib/field-notes/loader";
 import { renderCard } from "@/lib/og/card";
 import { getAllArticles, getAllPublications } from "@/lib/publication/loader";
+import { ZUGVOGEL } from "@/lib/zugvogel";
 
 /**
  * Share-card images, at `/og` plus the path of the page they belong to. All are drawn at
@@ -22,6 +23,7 @@ function cards(): Card[] {
 
   return [
     { path: "", label: "Data & Systems Engineer", title: "Shreyas Agarwal" },
+    { path: ZUGVOGEL.path, label: "Open source", title: ZUGVOGEL.title },
     ...publications.map((p) => ({
       path: `/works/publications/${p.id}`,
       label: "Publication",

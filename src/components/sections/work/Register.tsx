@@ -73,6 +73,12 @@ const ENTRIES: Array<{
     title: "Extinction dynamics in plant–insect networks",
     chip: "Complete",
   },
+  {
+    code: "L-02",
+    href: "#l02",
+    title: "Zugvogel: DuckDB inside React Native apps",
+    chip: "Beta",
+  },
 ];
 
 export function Register() {

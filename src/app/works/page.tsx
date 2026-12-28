@@ -6,6 +6,7 @@ import { Hero } from "@/components/sections/work/Hero";
 import { OriginAndLabs } from "@/components/sections/work/OriginAndLabs";
 import { Register } from "@/components/sections/work/Register";
 import { TransitIntelligence } from "@/components/sections/work/TransitIntelligence";
+import { Zugvogel } from "@/components/sections/work/Zugvogel";
 import { openGraph } from "@/lib/og/metadata";
 
 export const metadata: Metadata = {
@@ -32,6 +33,7 @@ export default function WorksPage() {
       <DeliveredSection />
       <CustomerStory />
       <OriginAndLabs />
+      <Zugvogel />
     </>
   );
 }

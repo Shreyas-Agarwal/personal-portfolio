@@ -1,6 +1,7 @@
 import { getAllFieldNotes } from "@/lib/field-notes/loader";
 import { getAllArticles, getAllPublications } from "@/lib/publication/loader";
 import { absolute, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
+import { ZUGVOGEL } from "@/lib/zugvogel";
 
 export const dynamic = "force-static";
 
@@ -20,6 +21,10 @@ export function GET() {
     "server-rendered HTML with a canonical URL, and a plain-text version of any article is",
     "available by adding `?view=text`. The complete text of everything below is in",
     `[llms-full.txt](${absolute("/llms-full.txt")}).`,
+    "",
+    "## Projects",
+    "",
+    `- [${ZUGVOGEL.title}](${absolute(ZUGVOGEL.path)}): ${ZUGVOGEL.description}`,
     "",
     "## Publications",
     "",

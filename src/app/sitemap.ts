@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getAllFieldNotes } from "@/lib/field-notes/loader";
 import { getAllArticles, getAllPublications } from "@/lib/publication/loader";
 import { SITE_URL } from "@/lib/site";
+import { ZUGVOGEL } from "@/lib/zugvogel";
 
 /** ISO dates sort lexically, so the latest is the last. */
 const latest = (dates: string[]) => [...dates].sort().at(-1) ?? "";
@@ -24,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", priority: 1.0 },
     { path: "/about" },
     { path: "/works" },
+    { path: ZUGVOGEL.path, lastModified: ZUGVOGEL.updated },
     { path: "/works/publications", lastModified: lastWritten },
     { path: "/writing", lastModified: lastWritten },
     { path: "/writing/articles", lastModified: lastWritten },
