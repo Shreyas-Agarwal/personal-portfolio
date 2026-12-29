@@ -83,7 +83,7 @@ const FEATURES: Array<{ title: string; body: string }> = [
   },
   {
     title: "Already compiled",
-    body: "Android builds download DuckDB ready-made. Compiling it took more than 20 minutes in our CI.",
+    body: "Android builds download DuckDB ready-made. In our CI, a debug build for both processor types then took under 7 minutes with Gradle cached. A from-scratch release build that compiled DuckDB took over 20 minutes for just one.",
   },
 ];
 

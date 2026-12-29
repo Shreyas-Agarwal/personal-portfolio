@@ -27,7 +27,7 @@ export function Hero() {
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-[1.8rem] gap-y-[0.7rem]">
           <Legend variant="signal">In production</Legend>
-          <Legend>Pilot, delivered or complete</Legend>
+          <Legend>Pilot, beta, delivered or complete</Legend>
           <Legend variant="not-built">Demo</Legend>
         </div>
         <div className="mt-12 hidden sm:block">

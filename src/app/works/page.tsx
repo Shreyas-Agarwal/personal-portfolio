@@ -29,11 +29,11 @@ export default function WorksPage() {
       <Register />
       <Cases />
       <TransitIntelligence />
+      <Zugvogel />
       <AiSection />
       <DeliveredSection />
       <CustomerStory />
       <OriginAndLabs />
-      <Zugvogel />
     </>
   );
 }
