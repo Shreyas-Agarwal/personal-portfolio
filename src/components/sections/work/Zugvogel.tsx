@@ -80,8 +80,9 @@ export function Zugvogel() {
           marker: "signal",
           body: (
             <>
-              SQL on Parquet, CSV, JSON and SQLite files, on the phone, with DuckDB 2.0.1. Compiling
-              it took more than 20 minutes in CI; now the build downloads it.{" "}
+              SQL on Parquet, CSV, JSON and SQLite files, on the phone, with DuckDB 2.0.1. A CI
+              release build that compiled it from scratch took over 20 minutes per processor type.
+              With it downloaded, a debug build for both took under 7, with Gradle cached.{" "}
               <span className="hl">206 tests pass on a real phone</span>, and on the oldest and
               newest Android versions it supports.
             </>

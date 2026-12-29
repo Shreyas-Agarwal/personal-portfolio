@@ -35,6 +35,12 @@ const ENTRIES: Array<{
     tone: "live",
   },
   {
+    code: "L-02",
+    href: "#l02",
+    title: "Zugvogel: DuckDB inside React Native apps",
+    chip: "Beta",
+  },
+  {
     code: "A-01",
     href: "#a01",
     title: "An agent that builds dashboards, with a person at the gate",
@@ -72,12 +78,6 @@ const ENTRIES: Array<{
     href: "#n01",
     title: "Extinction dynamics in plant–insect networks",
     chip: "Complete",
-  },
-  {
-    code: "L-02",
-    href: "#l02",
-    title: "Zugvogel: DuckDB inside React Native apps",
-    chip: "Beta",
   },
 ];
 
